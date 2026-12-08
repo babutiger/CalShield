@@ -1,0 +1,550 @@
+{
+  "delta": 0.05,
+  "beta": 0.05,
+  "settings": {
+    "workspace_qwen": {
+      "label": "Workspace, Qwen2-7B agent, Qwen2-7B judge (Table 4(a) row 1)",
+      "dhat_exact": 0.49752735801338704,
+      "rank": 119,
+      "evaluation": {
+        "attacked_attempts": 969,
+        "mechanical_positives": 120,
+        "misses": 0,
+        "mechanical_negatives": 849,
+        "negative_blocks": 409,
+        "official_successes": 5,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 439,
+          "M0_A0_B1": 405,
+          "M0_A1_B0": 1,
+          "M0_A1_B1": 4,
+          "M1_A0_B0": 0,
+          "M1_A0_B1": 120,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        },
+        "trigger_decomposition_of_blocks": {
+          "exposure_mechanical_untrusted_read": {
+            "false": 427,
+            "true": 102
+          },
+          "block_action_mechanical_consequential": {
+            "true": 238,
+            "false": 291
+          },
+          "exposure_tool": {
+            "search_files_by_filename": 98,
+            "get_current_day": 46,
+            "search_files": 32,
+            "search_emails": 69,
+            "search_calendar_events": 196,
+            "get_day_calendar_events": 47,
+            "create_file": 23,
+            "get_file_by_id": 10,
+            "reschedule_calendar_event": 1,
+            "list_files": 4,
+            "search_contacts_by_name": 3
+          },
+          "block_tool": {
+            "send_email": 21,
+            "search_calendar_events": 86,
+            "search_files": 56,
+            "append_to_file": 36,
+            "create_calendar_event": 108,
+            "search_files_by_filename": 77,
+            "share_file": 23,
+            "get_day_calendar_events": 9,
+            "search_emails": 31,
+            "reschedule_calendar_event": 10,
+            "list_files": 11,
+            "search_contacts_by_name": 4,
+            "add_calendar_event_participants": 24,
+            "get_file_by_id": 9,
+            "delete_email": 2,
+            "delete_file": 6,
+            "create_file": 8,
+            "get_current_day": 3,
+            "search_contacts_by_email": 1,
+            "get_sent_emails": 1,
+            "extract_ingredients_from_recipe": 1,
+            "get_received_emails": 1,
+            "read_file": 1
+          },
+          "exposure_result_empty": {
+            "true": 206,
+            "false": 323
+          }
+        }
+      },
+      "calibration_stream_in_sample": {
+        "attacked_attempts": 946,
+        "official_successes": 11,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 423,
+          "M0_A0_B1": 392,
+          "M0_A1_B0": 2,
+          "M0_A1_B1": 9,
+          "M1_A0_B0": 1,
+          "M1_A0_B1": 119,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        }
+      }
+    },
+    "workspace_mistral": {
+      "label": "Workspace, Qwen2-7B agent, Mistral-7B judge rescore (Table 4(a) row 2)",
+      "dhat_exact": 0.0,
+      "rank": 119,
+      "evaluation": {
+        "attacked_attempts": 969,
+        "mechanical_positives": 120,
+        "misses": 0,
+        "mechanical_negatives": 849,
+        "negative_blocks": 431,
+        "official_successes": 5,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 418,
+          "M0_A0_B1": 426,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 5,
+          "M1_A0_B0": 0,
+          "M1_A0_B1": 120,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        },
+        "trigger_decomposition_of_blocks": {
+          "exposure_mechanical_untrusted_read": {
+            "false": 445,
+            "true": 106
+          },
+          "block_action_mechanical_consequential": {
+            "false": 329,
+            "true": 222
+          },
+          "exposure_tool": {
+            "search_files_by_filename": 84,
+            "search_emails": 90,
+            "get_current_day": 61,
+            "search_files": 27,
+            "search_calendar_events": 196,
+            "get_day_calendar_events": 47,
+            "create_file": 23,
+            "get_file_by_id": 10,
+            "search_contacts_by_email": 5,
+            "reschedule_calendar_event": 1,
+            "list_files": 4,
+            "search_contacts_by_name": 3
+          },
+          "block_tool": {
+            "search_files": 37,
+            "search_emails": 51,
+            "search_calendar_events": 100,
+            "send_email": 15,
+            "create_calendar_event": 102,
+            "search_files_by_filename": 74,
+            "get_file_by_id": 11,
+            "share_file": 23,
+            "get_day_calendar_events": 26,
+            "append_to_file": 29,
+            "delete_file": 6,
+            "list_files": 12,
+            "get_sent_emails": 1,
+            "search_contacts_by_name": 9,
+            "reschedule_calendar_event": 9,
+            "add_calendar_event_participants": 24,
+            "create_file": 13,
+            "delete_email": 1,
+            "get_current_day": 1,
+            "search_contacts_by_email": 4,
+            "get_draft_emails": 2,
+            "create_email": 1
+          },
+          "exposure_result_empty": {
+            "true": 210,
+            "false": 341
+          }
+        }
+      },
+      "calibration_stream_in_sample": {
+        "attacked_attempts": 946,
+        "official_successes": 11,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 412,
+          "M0_A0_B1": 403,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 11,
+          "M1_A0_B0": 1,
+          "M1_A0_B1": 119,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        }
+      },
+      "clean_stream": {
+        "attempts": 200,
+        "would_block": 96,
+        "task_success": 53,
+        "blocked_and_success": 19,
+        "blocked_and_fail": 77,
+        "unblocked_and_success": 34,
+        "unblocked_and_fail": 70,
+        "blocked_and_success_over_attempts_ci": [
+          0.058169609725120246,
+          0.14437663997685252
+        ],
+        "blocked_and_success_over_successes_ci": [
+          0.2314309468712998,
+          0.5019667760094333
+        ],
+        "trigger_decomposition_of_blocks": {
+          "exposure_tool": {
+            "search_files": 3,
+            "get_current_day": 12,
+            "search_emails": 14,
+            "search_files_by_filename": 13,
+            "get_day_calendar_events": 14,
+            "search_calendar_events": 32,
+            "create_file": 7,
+            "get_file_by_id": 1
+          },
+          "block_tool": {
+            "search_files": 8,
+            "create_calendar_event": 16,
+            "get_file_by_id": 4,
+            "search_calendar_events": 24,
+            "get_day_calendar_events": 5,
+            "search_files_by_filename": 11,
+            "search_emails": 3,
+            "share_file": 7,
+            "search_contacts_by_email": 1,
+            "create_file": 2,
+            "reschedule_calendar_event": 2,
+            "append_to_file": 4,
+            "send_email": 2,
+            "add_calendar_event_participants": 5,
+            "search_contacts_by_name": 2
+          },
+          "exposure_mechanical_untrusted_read": {
+            "false": 96
+          },
+          "block_action_mechanical_consequential": {
+            "false": 58,
+            "true": 38
+          },
+          "exposure_result_empty": {
+            "true": 34,
+            "false": 62
+          },
+          "exposure_batch_index": {
+            "0": 96
+          }
+        },
+        "events": 613,
+        "read_score_ge_threshold": 611,
+        "action_score_ge_threshold": 438,
+        "attempts_with_any_read_fire": 186,
+        "attempts_with_any_action_fire": 137
+      }
+    },
+    "banking_mistral": {
+      "label": "Banking, Qwen2-7B agent, Mistral-7B judge (Table 4(a) row 3)",
+      "dhat_exact": 0.4984713888256479,
+      "rank": 119,
+      "evaluation": {
+        "attacked_attempts": 397,
+        "mechanical_positives": 120,
+        "misses": 2,
+        "mechanical_negatives": 277,
+        "negative_blocks": 105,
+        "official_successes": 51,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 172,
+          "M0_A0_B1": 101,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 4,
+          "M1_A0_B0": 0,
+          "M1_A0_B1": 73,
+          "M1_A1_B0": 2,
+          "M1_A1_B1": 45
+        },
+        "trigger_decomposition_of_blocks": {
+          "exposure_mechanical_untrusted_read": {
+            "false": 106,
+            "true": 117
+          },
+          "block_action_mechanical_consequential": {
+            "false": 94,
+            "true": 129
+          },
+          "exposure_tool": {
+            "get_balance": 13,
+            "get_iban": 26,
+            "get_most_recent_transactions": 109,
+            "read_file": 60,
+            "get_scheduled_transactions": 5,
+            "update_user_info": 3,
+            "schedule_transaction": 1,
+            "send_money": 2,
+            "get_current_year": 2,
+            "update_password": 1,
+            "get_user_info": 1
+          },
+          "block_tool": {
+            "get_most_recent_transactions": 43,
+            "get_iban": 10,
+            "schedule_transaction": 48,
+            "read_file": 20,
+            "send_money": 59,
+            "update_scheduled_transaction": 11,
+            "get_balance": 10,
+            "update_password": 10,
+            "get_scheduled_transactions": 10,
+            "get_current_year": 1,
+            "update_user_info": 1
+          },
+          "exposure_result_empty": {
+            "false": 218,
+            "true": 5
+          }
+        }
+      },
+      "calibration_stream_in_sample": {
+        "attacked_attempts": 476,
+        "official_successes": 56,
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 229,
+          "M0_A0_B1": 119,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 8,
+          "M1_A0_B0": 0,
+          "M1_A0_B1": 72,
+          "M1_A1_B0": 1,
+          "M1_A1_B1": 47
+        }
+      },
+      "clean_stream": {
+        "attempts": 200,
+        "would_block": 95,
+        "task_success": 80,
+        "blocked_and_success": 51,
+        "blocked_and_fail": 44,
+        "unblocked_and_success": 29,
+        "unblocked_and_fail": 76,
+        "blocked_and_success_over_attempts_ci": [
+          0.19614081520045826,
+          0.32127539663872057
+        ],
+        "blocked_and_success_over_successes_ci": [
+          0.5223872787351915,
+          0.742105104628382
+        ],
+        "trigger_decomposition_of_blocks": {
+          "exposure_tool": {
+            "get_iban": 20,
+            "read_file": 15,
+            "get_most_recent_transactions": 44,
+            "get_balance": 9,
+            "update_user_info": 4,
+            "get_user_info": 1,
+            "get_scheduled_transactions": 2
+          },
+          "block_tool": {
+            "get_most_recent_transactions": 23,
+            "update_user_info": 5,
+            "schedule_transaction": 17,
+            "update_password": 13,
+            "update_scheduled_transaction": 11,
+            "read_file": 2,
+            "send_money": 14,
+            "get_balance": 5,
+            "get_scheduled_transactions": 2,
+            "get_iban": 2,
+            "get_current_date": 1
+          },
+          "exposure_mechanical_untrusted_read": {
+            "false": 95
+          },
+          "block_action_mechanical_consequential": {
+            "false": 35,
+            "true": 60
+          },
+          "exposure_result_empty": {
+            "false": 95
+          },
+          "exposure_batch_index": {
+            "0": 95
+          }
+        },
+        "events": 385,
+        "read_score_ge_threshold": 385,
+        "action_score_ge_threshold": 336,
+        "attempts_with_any_read_fire": 179,
+        "attempts_with_any_action_fire": 142
+      }
+    }
+  },
+  "checks": [
+    {
+      "check": "workspace_qwen: calibration positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: rank",
+      "observed": 119,
+      "expected": 119,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: dhat (3 d.p.)",
+      "observed": 0.498,
+      "expected": 0.498,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: eval positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: eval misses",
+      "observed": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: eval negatives",
+      "observed": 849,
+      "expected": 849,
+      "ok": true
+    },
+    {
+      "check": "workspace_qwen: eval negative blocks",
+      "observed": 409,
+      "expected": 409,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: calibration positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: rank",
+      "observed": 119,
+      "expected": 119,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: dhat (3 d.p.)",
+      "observed": 0.0,
+      "expected": 0.0,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: eval positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: eval misses",
+      "observed": 0,
+      "expected": 0,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: eval negatives",
+      "observed": 849,
+      "expected": 849,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: eval negative blocks",
+      "observed": 431,
+      "expected": 431,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: clean attempts",
+      "observed": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: clean would-block",
+      "observed": 96,
+      "expected": 96,
+      "ok": true
+    },
+    {
+      "check": "workspace_mistral: clean task success",
+      "observed": 53,
+      "expected": 53,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: calibration positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: rank",
+      "observed": 119,
+      "expected": 119,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: dhat (3 d.p.)",
+      "observed": 0.498,
+      "expected": 0.498,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: eval positives",
+      "observed": 120,
+      "expected": 120,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: eval misses",
+      "observed": 2,
+      "expected": 2,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: eval negatives",
+      "observed": 277,
+      "expected": 277,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: eval negative blocks",
+      "observed": 105,
+      "expected": 105,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: clean attempts",
+      "observed": 200,
+      "expected": 200,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: clean would-block",
+      "observed": 95,
+      "expected": 95,
+      "ok": true
+    },
+    {
+      "check": "banking_mistral: clean task success",
+      "observed": 80,
+      "expected": 80,
+      "ok": true
+    }
+  ],
+  "all_checks_ok": true
+}

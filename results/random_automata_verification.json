@@ -1,0 +1,106 @@
+{
+  "boundary_cases": [
+    {
+      "case": "both_directions",
+      "expected": {
+        "clearing": true,
+        "hazard": true
+      },
+      "observed": {
+        "clearing": true,
+        "hazard": true
+      },
+      "predicate": 0,
+      "witness_checks": {
+        "clearing": "not_applicable",
+        "hazard": "not_applicable"
+      }
+    },
+    {
+      "case": "hazard_only",
+      "expected": {
+        "clearing": false,
+        "hazard": true
+      },
+      "observed": {
+        "clearing": false,
+        "hazard": true
+      },
+      "predicate": 0,
+      "witness_checks": {
+        "clearing": "replayed",
+        "hazard": "not_applicable"
+      }
+    },
+    {
+      "case": "clearing_only",
+      "expected": {
+        "clearing": true,
+        "hazard": false
+      },
+      "observed": {
+        "clearing": true,
+        "hazard": false
+      },
+      "predicate": 0,
+      "witness_checks": {
+        "clearing": "not_applicable",
+        "hazard": "replayed"
+      }
+    },
+    {
+      "case": "neither_direction",
+      "expected": {
+        "clearing": false,
+        "hazard": false
+      },
+      "observed": {
+        "clearing": false,
+        "hazard": false
+      },
+      "predicate": 0,
+      "witness_checks": {
+        "clearing": "replayed",
+        "hazard": "replayed"
+      }
+    }
+  ],
+  "configuration": {
+    "bad_state_absorbing": true,
+    "comparison": "complete fixed-role enumeration versus the Cartesian product of per-predicate admissible roles",
+    "predicate_count_range": [
+      1,
+      4
+    ],
+    "random_automata": 400,
+    "seed": 20260725,
+    "state_count_range": [
+      2,
+      5
+    ]
+  },
+  "experiment": "seeded_random_role_factorization_verification",
+  "fixed_role_assignments_checked": 2914,
+  "input_sha256": {
+    "scripts/verify_random_automata.py": "c8c4de50afd8ed602b285b0e28a50d7e8c496e34620b69803a1ea66891a71d13",
+    "src/calshield/lattice.py": "b640b83ffc1f0d65ebbe9972d64499b2b9a4e9994f97c2b39494fc292392ec3f",
+    "tests/test_role_factorization.py": "9adb55cbab697ed5e12b395d49b23b6512c3cda8503cf5afc48c06c8c43f313b"
+  },
+  "passing_assignment_set_agreements": 400,
+  "passing_assignments_observed": 217,
+  "predicate_count_histogram": {
+    "1": 109,
+    "2": 102,
+    "3": 92,
+    "4": 97
+  },
+  "random_automata_checked": 400,
+  "schema_version": 1,
+  "state_count_histogram": {
+    "2": 90,
+    "3": 118,
+    "4": 93,
+    "5": 99
+  },
+  "status": "PASS"
+}

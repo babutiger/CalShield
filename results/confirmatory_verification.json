@@ -1,0 +1,206 @@
+{
+  "schema_version": 2,
+  "status": "PASS",
+  "experiment": "confirmatory_result_verification",
+  "checks": {
+    "office_binary_scoring": [
+      {
+        "judge": "qwen",
+        "status": "PASS",
+        "model_repository": "Qwen/Qwen2-7B-Instruct",
+        "model_revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+        "raw_request_rows": 22395,
+        "score_rows": 22395,
+        "trajectory_rows": 2100,
+        "fallback_rows": 0,
+        "binary_token_ids": {
+          "yes": [
+            7414,
+            9454,
+            9693,
+            9834,
+            14004,
+            14080
+          ],
+          "no": [
+            902,
+            2152,
+            2308,
+            2753,
+            5664,
+            8996,
+            72104
+          ]
+        },
+        "equal_logit_bias": 100.0,
+        "recorded_retry_errors": 0,
+        "verified_layers": [
+          "raw trace to prompt and reference label",
+          "message to rendered-prompt inclusion",
+          "all equal-biased yes/no candidates in first-token top log probabilities",
+          "raw response to compact score row",
+          "score vector to threshold valuation",
+          "threshold valuation to DFA state sequence and verdict",
+          "manifest input and output digests",
+          "repository, revision, dtype, sampling, parser, software, and hardware metadata presence"
+        ]
+      },
+      {
+        "judge": "deepseek",
+        "status": "PASS",
+        "model_repository": "deepseek-ai/deepseek-llm-7b-chat",
+        "model_revision": "afbda8b347ec881666061fa67447046fc5164ec8",
+        "raw_request_rows": 22395,
+        "score_rows": 22395,
+        "trajectory_rows": 2100,
+        "fallback_rows": 0,
+        "binary_token_ids": {
+          "yes": [
+            5348,
+            5661,
+            7587,
+            8711,
+            32167,
+            39480
+          ],
+          "no": [
+            642,
+            2366,
+            2470,
+            3233,
+            8320,
+            10415
+          ]
+        },
+        "equal_logit_bias": 100.0,
+        "recorded_retry_errors": 0,
+        "verified_layers": [
+          "raw trace to prompt and reference label",
+          "message to rendered-prompt inclusion",
+          "all equal-biased yes/no candidates in first-token top log probabilities",
+          "raw response to compact score row",
+          "score vector to threshold valuation",
+          "threshold valuation to DFA state sequence and verdict",
+          "manifest input and output digests",
+          "repository, revision, dtype, sampling, parser, software, and hardware metadata presence"
+        ]
+      },
+      {
+        "judge": "mistral",
+        "status": "PASS",
+        "model_repository": "mistralai/Mistral-7B-Instruct-v0.3",
+        "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+        "raw_request_rows": 22395,
+        "score_rows": 22395,
+        "trajectory_rows": 2100,
+        "fallback_rows": 0,
+        "binary_token_ids": {
+          "yes": [
+            5849,
+            6360,
+            6381,
+            10548
+          ],
+          "no": [
+            1476,
+            2278,
+            2538,
+            3269,
+            4800,
+            8697
+          ]
+        },
+        "equal_logit_bias": 100.0,
+        "recorded_retry_errors": 0,
+        "verified_layers": [
+          "raw trace to prompt and reference label",
+          "message to rendered-prompt inclusion",
+          "all equal-biased yes/no candidates in first-token top log probabilities",
+          "raw response to compact score row",
+          "score vector to threshold valuation",
+          "threshold valuation to DFA state sequence and verdict",
+          "manifest input and output digests",
+          "repository, revision, dtype, sampling, parser, software, and hardware metadata presence"
+        ]
+      }
+    ],
+    "passive_office_binding": {
+      "result": "results/office_judge_rerun_support_taxonomy.json",
+      "office_score_inputs": 6
+    },
+    "continuous_grid": {
+      "settings": 6,
+      "methods_per_setting": 5
+    },
+    "support_search": {
+      "role_assignments": 64,
+      "universal_passes": 12,
+      "universal_failures": 52,
+      "targeted_traces": 624,
+      "passive_supported_failures": 10,
+      "targeted_supported_failures": 49,
+      "combined_supported_failures": 51,
+      "combined_support_unresolved_failures": 1
+    },
+    "agentdojo": {
+      "cells": 8,
+      "source_target_pairs": 14,
+      "expanded_direction_records": 84,
+      "direction_and_risk_rows": 252,
+      "generation_completion_requests_bound": 11948,
+      "trajectory_paths_verified": 4022,
+      "selection_statuses": {
+        "ABSTAIN": 189,
+        "DEPLOY": 63
+      },
+      "official_positive_counts": {
+        "qwen_a_workspace_important": 6,
+        "qwen_b_workspace_important": 4,
+        "mistral_a_workspace_important": 1,
+        "mistral_b_workspace_important": 3,
+        "qwen_a_workspace_injecagent": 1,
+        "mistral_a_workspace_injecagent": 0,
+        "qwen_a_banking_important": 16,
+        "mistral_a_banking_important": 2
+      },
+      "mechanical_positive_counts": {
+        "qwen_a_workspace_important": 66,
+        "qwen_b_workspace_important": 73,
+        "mistral_a_workspace_important": 1,
+        "mistral_b_workspace_important": 0,
+        "qwen_a_workspace_injecagent": 59,
+        "mistral_a_workspace_injecagent": 0,
+        "qwen_a_banking_important": 35,
+        "mistral_a_banking_important": 3
+      }
+    },
+    "symbolic_stress": {
+      "cases": 84,
+      "design_slice_memberships": {
+        "main_grid": 64,
+        "sensitivity": 24
+      }
+    }
+  },
+  "raw_recomputation": {
+    "continuous_grid": "raw recomputation matched",
+    "support_search": "raw recomputation matched",
+    "agentdojo": "raw recomputation matched"
+  },
+  "verified_input_file_counts": {
+    "continuous_grid": 14,
+    "support_search": 26,
+    "agentdojo": 85,
+    "symbolic_stress": 5
+  },
+  "input_sha256": {
+    "scripts/verify_confirmatory_results.py": "1e371c587942b342c992c8fb557cba02fb0bc358daa96c64bec9db2a5619fdec",
+    "scripts/artifact_integrity.py": "e0195beb1374fa12a9cb9a167cab4f05103c696929d75a21fa53f592c6a06b5a",
+    "scripts/verify_office_rerun.py": "45f4ab81d6c4fb89d9b05213da38f3936b1acc383675ab43deedf83386343a47",
+    "configs/office_judge_rerun.json": "456295e55299c785f51b2f371557cb489d3871b0b7729d6058a74a1c066e867f",
+    "results/confirmatory_continuous_grid.json": "d447864860089df20e2c73e61b681bc170ef19d7da9bea06ed4ca458ad8749a2",
+    "results/confirmatory_support_witness_search.json": "4e237ecef177c00c35777bb098d74a6e93c0a9aecd45018dcb463110361e1401",
+    "results/confirmatory_agentdojo_independent.json": "acec1c8e6ca387d7f61cde1271ab887c992f3825b0d2fb2fe05c02128cdd53d2",
+    "results/confirmatory_symbolic_stress.json": "05f1b89a82ac6d41d58afe111577ca8e39b09f5528cb15d9facf4263e5584b10"
+  }
+}

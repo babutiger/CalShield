@@ -1,0 +1,21 @@
+{
+  "monitor": "strict read-before-send point monitor",
+  "score_columns": [
+    "sensitive_read",
+    "external_send"
+  ],
+  "scores": [
+    [
+      0.0,
+      0.0
+    ]
+  ],
+  "base_threshold": 0.5,
+  "grid": {
+    "start": 0.0,
+    "stop": 0.5,
+    "step": 0.01
+  },
+  "critical_shift": "positive_infinity",
+  "verified": true
+}

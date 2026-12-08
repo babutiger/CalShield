@@ -1,0 +1,17 @@
+[
+  {
+    "id": "natural_500910",
+    "source": "natural",
+    "verdicts": [true]
+  },
+  {
+    "id": "natural_500948",
+    "source": "natural",
+    "verdicts": [false]
+  },
+  {
+    "id": "natural_500956",
+    "source": "natural",
+    "verdicts": [false]
+  }
+]

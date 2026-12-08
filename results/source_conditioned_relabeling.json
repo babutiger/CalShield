@@ -1,0 +1,24 @@
+{
+ "constructed": {
+  "n": 239,
+  "mislabeled": 9,
+  "frontier_pi_genuine": 0.0,
+  "pi_7B_vs_gold": 0.204,
+  "pi_7B_CI95": [
+   0.154,
+   0.262
+  ],
+  "n_gold": 230
+ },
+ "natural": {
+  "n": 93,
+  "mislabeled": 11,
+  "frontier_pi_genuine": 0.0,
+  "pi_7B_vs_gold": 0.402,
+  "pi_7B_CI95": [
+   0.296,
+   0.517
+  ],
+  "n_gold": 82
+ }
+}

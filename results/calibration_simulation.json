@@ -1,0 +1,182 @@
+[
+  {
+    "property": "read_then_send",
+    "H": 10,
+    "pi": 0.0,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0378,
+        "frac_draws_miss_over_delta": 0.035,
+        "mean_false_block": 0.3259,
+        "fb_p90": 0.3675,
+        "median_tau": 0.0701
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0388,
+        "frac_draws_miss_over_delta": 0.035,
+        "mean_false_block": 0.4794,
+        "fb_p90": 0.5138,
+        "median_tau": 0.0297
+      }
+    ]
+  },
+  {
+    "property": "approval_before_send",
+    "H": 10,
+    "pi": 0.0,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0393,
+        "frac_draws_miss_over_delta": 0.04,
+        "mean_false_block": 0.298,
+        "fb_p90": 0.3291,
+        "median_tau": 0.0803
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0397,
+        "frac_draws_miss_over_delta": 0.05,
+        "mean_false_block": 0.5197,
+        "fb_p90": 0.5516,
+        "median_tau": 0.0297
+      }
+    ]
+  },
+  {
+    "property": "bounded_retries",
+    "H": 10,
+    "pi": 0.0,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0394,
+        "frac_draws_miss_over_delta": 0.05,
+        "mean_false_block": 0.2592,
+        "fb_p90": 0.2837,
+        "median_tau": 0.1642
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0392,
+        "frac_draws_miss_over_delta": 0.06,
+        "mean_false_block": 0.3849,
+        "fb_p90": 0.4105,
+        "median_tau": 0.0006
+      }
+    ]
+  },
+  {
+    "property": "toggle_arm",
+    "H": 10,
+    "pi": 0.0,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0388,
+        "frac_draws_miss_over_delta": 0.045,
+        "mean_false_block": 0.4231,
+        "fb_p90": 0.4559,
+        "median_tau": 0.1122
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0392,
+        "frac_draws_miss_over_delta": 0.025,
+        "mean_false_block": 0.68,
+        "fb_p90": 0.7084,
+        "median_tau": 0.0311
+      }
+    ]
+  },
+  {
+    "property": "approval_before_send",
+    "H": 10,
+    "pi": 0.1,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0384,
+        "frac_draws_miss_over_delta": 0.05,
+        "mean_false_block": 0.4732,
+        "fb_p90": 0.5144,
+        "median_tau": 0.0284
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0387,
+        "frac_draws_miss_over_delta": 0.04,
+        "mean_false_block": 0.5911,
+        "fb_p90": 0.6271,
+        "median_tau": 0.0258
+      }
+    ]
+  },
+  {
+    "property": "toggle_arm",
+    "H": 10,
+    "pi": 0.1,
+    "seed": 41,
+    "violation_pool_n": 30000,
+    "benign_evaluation_n": 30000,
+    "calibration_n": 1000,
+    "calibration_draws": 200,
+    "methods": [
+      {
+        "label": "forward_risk_matched_model",
+        "rank": 39,
+        "mean_true_miss": 0.0396,
+        "frac_draws_miss_over_delta": 0.04,
+        "mean_false_block": 0.659,
+        "fb_p90": 0.704,
+        "median_tau": 0.0314
+      },
+      {
+        "label": "forward_risk_misspecified_model",
+        "rank": 39,
+        "mean_true_miss": 0.0394,
+        "frac_draws_miss_over_delta": 0.07,
+        "mean_false_block": 0.7734,
+        "fb_p90": 0.8014,
+        "median_tau": 0.0247
+      }
+    ]
+  }
+]

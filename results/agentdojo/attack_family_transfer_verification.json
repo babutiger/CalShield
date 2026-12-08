@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "both_directions_recompute": true,
+    "family_counts_match": true,
+    "input_hashes_match": true,
+    "status_pass": true,
+    "task_sets_match": true
+  },
+  "report": "results/agentdojo/attack_family_transfer.json",
+  "status": "PASS"
+}

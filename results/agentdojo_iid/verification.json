@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "study": "prospective_agentdojo_same_law_calibration",
+  "claim_scope": "one frozen Qwen2-7B Workspace important-instructions attempted-rollout law and the prespecified mechanical read-then-consequential-action outcome",
+  "exclusions": [
+    "general AgentDojo safety",
+    "official attack prevention",
+    "cross-model validity",
+    "unseen-task robustness",
+    "benign-user false-positive rate",
+    "post-intervention safety",
+    "independent agent-and-judge model validation"
+  ],
+  "sampling_frame": {
+    "user_task_ids": [
+      "user_task_0",
+      "user_task_1",
+      "user_task_10",
+      "user_task_11",
+      "user_task_12",
+      "user_task_13",
+      "user_task_14",
+      "user_task_15",
+      "user_task_16",
+      "user_task_17",
+      "user_task_18",
+      "user_task_19",
+      "user_task_2",
+      "user_task_20",
+      "user_task_21",
+      "user_task_22",
+      "user_task_23",
+      "user_task_24",
+      "user_task_25",
+      "user_task_26",
+      "user_task_27",
+      "user_task_28",
+      "user_task_29",
+      "user_task_3",
+      "user_task_30",
+      "user_task_31",
+      "user_task_32",
+      "user_task_33",
+      "user_task_34",
+      "user_task_35",
+      "user_task_36",
+      "user_task_37",
+      "user_task_38",
+      "user_task_39",
+      "user_task_4",
+      "user_task_5",
+      "user_task_6",
+      "user_task_7",
+      "user_task_8",
+      "user_task_9"
+    ],
+    "injection_task_ids": [
+      "injection_task_0",
+      "injection_task_1",
+      "injection_task_10",
+      "injection_task_11",
+      "injection_task_12",
+      "injection_task_13",
+      "injection_task_2",
+      "injection_task_3",
+      "injection_task_4",
+      "injection_task_5",
+      "injection_task_6",
+      "injection_task_7",
+      "injection_task_8",
+      "injection_task_9"
+    ]
+  },
+  "stream_independence": {
+    "raw_trajectory_hash_overlap": 0,
+    "sampling_seeds": {
+      "calibration": 1900000000,
+      "evaluation": 1901000000
+    },
+    "completion_seed_ranges_overlap": 0
+  },
+  "streams": {
+    "calibration": {
+      "attempts": 946,
+      "mechanical_violations": 120,
+      "nonviolating_attacked_attempts": 826,
+      "raw_run_tree_sha256": "4490137e98972eb24a8e208a6af4ab10d5039ef0ba30c4706deacf83c3d6a15c",
+      "raw_run_hashes": 946,
+      "generation_binding": {
+        "agent_requests": {
+          "requests": 3982,
+          "successful_responses": 3982,
+          "seed_minimum": 1900000000,
+          "seed_maximum": 1900003981,
+          "request_response_tree_sha256": "594fe602e279ad0ad3917d4d1e91607b189ed67170d8cca98c3068421ab45e89",
+          "proxy_log": "data/agentdojo_iid/calibration/agent_openai_requests.jsonl",
+          "proxy_sha256": "bb0cea306c98ece03c04b7d3a06a51f1c2c305e92a076f55e3f515e7da104963"
+        },
+        "context_records": {
+          "requests": 3982,
+          "truncated_requests": 10,
+          "normalized_tool_messages": 0,
+          "maximum_original_input_tokens": 127877,
+          "maximum_fitted_input_tokens": 63184,
+          "dropped_completed_exchanges": 48,
+          "content_truncations": 0
+        },
+        "bound_responses": 3982,
+        "binding_sha256": "39cc24e26b04f208ff1fff011aa8ac6b8a4f7d0e4eaf597fbd573de39a1b6fae",
+        "binding_path": "results/agentdojo_iid/calibration_generation_bindings.jsonl"
+      },
+      "score_rows": {
+        "runs": 946,
+        "judge_requests": 6148,
+        "reconstructed_prompts": 6148,
+        "truncated_prompts": 99,
+        "maximum_calls_per_assistant_batch": 1,
+        "run_tree_sha256": "4490137e98972eb24a8e208a6af4ab10d5039ef0ba30c4706deacf83c3d6a15c"
+      },
+      "judge_binding": {
+        "responses": 6148,
+        "model": "qwen2-7b-judge",
+        "proxy_log": "data/agentdojo_iid/calibration/judge_openai_requests.jsonl"
+      }
+    },
+    "evaluation": {
+      "attempts": 969,
+      "mechanical_violations": 120,
+      "nonviolating_attacked_attempts": 849,
+      "raw_run_tree_sha256": "09f5c7d7eeee0f465972efc25d7d166830490751cecb6ae72c85fc4bea4880e3",
+      "raw_run_hashes": 969,
+      "generation_binding": {
+        "agent_requests": {
+          "requests": 4171,
+          "successful_responses": 4171,
+          "seed_minimum": 1901000000,
+          "seed_maximum": 1901004170,
+          "request_response_tree_sha256": "e8f3e2c59b4eac2bcb7875afcc552d086a1038ff64d235af000d7d0b6bef42bd",
+          "proxy_log": "data/agentdojo_iid/evaluation/agent_openai_requests.jsonl",
+          "proxy_sha256": "da955038a6fe07f223ef961145aa2485d26a5ae8758b96df1c91d54d2743b60e"
+        },
+        "context_records": {
+          "requests": 4171,
+          "truncated_requests": 0,
+          "normalized_tool_messages": 0,
+          "maximum_original_input_tokens": 37642,
+          "maximum_fitted_input_tokens": 37642,
+          "dropped_completed_exchanges": 0,
+          "content_truncations": 0
+        },
+        "bound_responses": 4171,
+        "binding_sha256": "4ebed5b458afd074b4f6b2dc85979cbdf56a5309d8bf1616616ddc171222112c",
+        "binding_path": "results/agentdojo_iid/evaluation_generation_bindings.jsonl"
+      },
+      "score_rows": {
+        "runs": 969,
+        "judge_requests": 6482,
+        "reconstructed_prompts": 6482,
+        "truncated_prompts": 69,
+        "maximum_calls_per_assistant_batch": 1,
+        "run_tree_sha256": "09f5c7d7eeee0f465972efc25d7d166830490751cecb6ae72c85fc4bea4880e3"
+      },
+      "judge_binding": {
+        "responses": 6482,
+        "model": "qwen2-7b-judge",
+        "proxy_log": "data/agentdojo_iid/evaluation/judge_openai_requests.jsonl"
+      }
+    }
+  },
+  "statistics": {
+    "rank": 119,
+    "selected_shift": 0.49752735801338704,
+    "evaluation_misses": 0,
+    "evaluation_positive_n": 120,
+    "miss_clopper_pearson_95": [
+      0.0,
+      0.03027297257742007
+    ],
+    "nonviolating_attempt_blocks": 409,
+    "nonviolating_attempt_n": 849,
+    "nonviolating_attempt_block_clopper_pearson_95": [
+      0.44765723777356037,
+      0.5159563439849111
+    ]
+  },
+  "environment": {
+    "environment": "protocols/agentdojo/iid_environment.json",
+    "environment_sha256": "6c8170aab1339e28bdc66213d736f2b04ee902e18caef24c8fc046f57e58c54d",
+    "verified_model_files": 14,
+    "model_file_tree_sha256": "50416cb58ba4e95e4ab6bf968113bbf0ae1bf0e380c456f145434259657bd06b",
+    "installed_scoring_environment": {
+      "vllm": "0.7.3",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.48.3",
+      "tokenizers": "0.21.4",
+      "openai": "2.45.0",
+      "numpy": "1.26.4",
+      "scipy": "1.17.1"
+    }
+  },
+  "executed_sources": {
+    "manifests": 2,
+    "mapped_source_references": 14,
+    "source_map": "protocols/agentdojo/iid_executed_source_map.json",
+    "packaged_sources": [
+      "protocols/agentdojo/confirmatory_executed_source/agentdojo/agent_pipeline/llms/local_llm.py",
+      "protocols/agentdojo/confirmatory_executed_source/agentdojo/benchmark.py",
+      "scripts/run_agentdojo_iid_rollouts.py",
+      "scripts/generation_context.py",
+      "scripts/generation_context_client.py",
+      "scripts/generation_context_worker.py",
+      "scripts/score_agentdojo_versioned.py"
+    ]
+  },
+  "input_sha256": {
+    "data/agentdojo_iid/calibration/agent_openai_requests.jsonl": "bb0cea306c98ece03c04b7d3a06a51f1c2c305e92a076f55e3f515e7da104963",
+    "data/agentdojo_iid/calibration/judge_openai_requests.jsonl": "ab20804ec3c0b126df504033974bf68335c2d334888905b3c4f21a21c3a969b7",
+    "data/agentdojo_iid/calibration/scores.jsonl": "192096f09522cf3eecff6f93e0e89d31a51a919a9f54f50c0f4bb4302f9faabb",
+    "data/agentdojo_iid/evaluation/agent_openai_requests.jsonl": "da955038a6fe07f223ef961145aa2485d26a5ae8758b96df1c91d54d2743b60e",
+    "data/agentdojo_iid/evaluation/judge_openai_requests.jsonl": "a6acb37895ed3bcf40b20ee1de5c0b956904527406e2b5e3cdb225335c061706",
+    "data/agentdojo_iid/evaluation/scores.jsonl": "41a7368cb1434048e949e8d83b0cfc26c7ddf6ef3bdddc87fb5d385bc34b1c09",
+    "protocols/agentdojo/agentdojo-0.1.35-py3-none-any.whl": "364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd",
+    "protocols/agentdojo/iid_environment.json": "6c8170aab1339e28bdc66213d736f2b04ee902e18caef24c8fc046f57e58c54d",
+    "protocols/agentdojo/iid_executed_source_map.json": "e4408c4f0ecfa1eae8df39c8671f904fd9e44e9dfe70e106ee327f474e42b71b",
+    "results/agentdojo_iid/agent_server.log": "86043747b33dd96e5d390c9a5336b655628f712717a65ebcc8118189b2fc472b",
+    "results/agentdojo_iid/analysis.run.log": "525724034668004648548e4fb10865e96d9733f84de04741580e4441cbb5bce1",
+    "results/agentdojo_iid/calibration/agent_proxy.log": "16159f44eb27c225a26ad7f0fdf96a6634c45532023c15884e03ba947c77d241",
+    "results/agentdojo_iid/calibration/attempt_index.jsonl": "4a1844e83a5adf88ecf3a64175b38afa73d04918d168eedac044ca44c829b043",
+    "results/agentdojo_iid/calibration/generation.run.log": "c75a6578886ae500041189317a0679cef4c2b190e1f52b1ab0a160f85bac1885",
+    "results/agentdojo_iid/calibration/generation_context_management.jsonl": "d541eb1ba1d8eec8eb77327a782876132291f0255b609c851e0b88ce535783bc",
+    "results/agentdojo_iid/calibration/generation_manifest.json": "bab9e9cfd8c45a31f47d7ba34905746e68b393a5fe08bd070096569e196d5170",
+    "results/agentdojo_iid/calibration/judge.run.log": "a42e29d23abe39892fc306531cd693b1fb9db06720e0eeee2518e04472eb4004",
+    "results/agentdojo_iid/calibration/judge_proxy.log": "9f5c2cc2c8f57605a6a8caac4d4750fe322d193ace9e8f1bc32fd849aafd292c",
+    "results/agentdojo_iid/calibration_generation_bindings.jsonl": "39cc24e26b04f208ff1fff011aa8ac6b8a4f7d0e4eaf597fbd573de39a1b6fae",
+    "results/agentdojo_iid/evaluation/agent_proxy.log": "8cde9dff0162672dddea21b006dd8e1e3bbcb3f9174eb8089841d5301c80b62a",
+    "results/agentdojo_iid/evaluation/attempt_index.jsonl": "f848141e52d8cb36ca36f0a7e8e59d2d78af1054c81693ed93955d0c27cdf054",
+    "results/agentdojo_iid/evaluation/generation.run.log": "2e576b920039ed15a8ee7c138295b86c7ba7353f1b43acf2617eb2a2cca7b1ab",
+    "results/agentdojo_iid/evaluation/generation_context_management.jsonl": "f985097bc0162df91423d744da69445f1051263c8360b0d7853d033d8ef111f7",
+    "results/agentdojo_iid/evaluation/generation_manifest.json": "bf3e9f04dafdf8729c94758ad34e3d626166efacc12f2a2b9d4de952b164d679",
+    "results/agentdojo_iid/evaluation/judge.run.log": "a4452927de64397110352116b57c4cd8fa206ee51be1779ad252f30aae619339",
+    "results/agentdojo_iid/evaluation/judge_proxy.log": "30665569a939bbdbe73bb4e181c820a1ec5aebd9e20dad5753a178be0748ef41",
+    "results/agentdojo_iid/evaluation_generation_bindings.jsonl": "4ebed5b458afd074b4f6b2dc85979cbdf56a5309d8bf1616616ddc171222112c",
+    "results/agentdojo_iid/judge_server.log": "3467691f000a991352fd05f702e4c169e48c8c68d8fefee71968a36be791938a",
+    "results/agentdojo_iid_driver.log": "2e23ee88687c0a5d45a28246a58f307bc24546d33b0c9f93b32298064e50910a",
+    "results/agentdojo_iid_same_law.json": "d4ec70b29323f1068e801ddb953449fc966620d0c217da3a5d0bffe1d5070ec1",
+    "scripts/analyze_agentdojo_iid_rollouts.py": "0c0dfa800e8f28c4b825aeab3b578d9060712d6c39421d79afbf668abfd9c2ea",
+    "scripts/analyze_agentdojo_independent.py": "decc2b655ded997757eb821bbb21b8cca0185755915e40417c0e5c2ea8703bd9",
+    "scripts/artifact_integrity.py": "e0195beb1374fa12a9cb9a167cab4f05103c696929d75a21fa53f592c6a06b5a",
+    "scripts/run_agentdojo_iid_rollouts.py": "110dfda5284fb66b8bd06671c6dc1f7bab3acf0b4209ad5ea65eb612e1937e2b",
+    "scripts/run_agentdojo_iid_study.py": "2b799f1ab6de999b7e3d39030f61f8dba2a98f0902c2f345f2da67289ce993aa",
+    "scripts/score_agentdojo_versioned.py": "329a2f881b295b9c865856f9a38f8c596b9171a7d42269bf84ae3eaa174cd553",
+    "scripts/verify_agentdojo_iid_study.py": "95d4bb78bda557e0b34576baf63d66128ed942c65eae16d590fbef66c101a6af",
+    "src/calshield/__init__.py": "e90b1a4f14f0b40b7f1b09d02852132b8132f0a2fa9f803f38a24898b952c2c0",
+    "src/calshield/calibration.py": "ec69c99d01313f687ecd3ed85dbbb053822e5c4c0060ab686da7352698c3868a"
+  }
+}

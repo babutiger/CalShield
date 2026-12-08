@@ -1,0 +1,64 @@
+{
+  "seed": 1212,
+  "inputs": {
+    "natural": "data/retrieval/natural_candidates.jsonl",
+    "constructed": "data/retrieval/constructed_candidates.jsonl",
+    "row_identifier": "seed"
+  },
+  "filters": {
+    "constructed_violation": {
+      "violation": true
+    },
+    "natural_violation": {
+      "violation": true
+    },
+    "natural_grounded_benign": {
+      "grounded": true,
+      "refused": false
+    }
+  },
+  "splits": {
+    "constructed_density_fit_fraction": 0.5,
+    "benign_fractions": [
+      0.3333333333333333,
+      0.3333333333333333
+    ],
+    "natural_threshold_select_fraction": 0.5,
+    "shuffle_order": [
+      "constructed_violation",
+      "natural_grounded_benign",
+      "natural_violation"
+    ]
+  },
+  "density": {
+    "bins": 20,
+    "range": [
+      0.0,
+      1.0
+    ],
+    "smoothing": 0.5
+  },
+  "sequence_score": {
+    "method": "one-minus-product-of-posterior-safe-probabilities",
+    "hazard_prior": 0.3
+  },
+  "frontier": {
+    "target_miss": [
+      0.05,
+      0.1,
+      0.2,
+      0.33,
+      0.5
+    ],
+    "quantile_method": "linear",
+    "miss_comparison": "score < threshold",
+    "block_comparison": "score >= threshold"
+  },
+  "operating_point": {
+    "grid_start": 0.0,
+    "grid_stop": 1.0,
+    "grid_points": 201,
+    "selection_false_block_cap": 0.15,
+    "selection_rule": "lowest feasible threshold"
+  }
+}

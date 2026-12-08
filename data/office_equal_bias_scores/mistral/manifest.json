@@ -1,0 +1,148 @@
+{
+  "schema_version": 2,
+  "status": "COMPLETED",
+  "experiment": "complete_office_judge_rerun",
+  "started_at_utc": "2026-07-27T22:54:30.993805+00:00",
+  "completed_at_utc": "2026-07-27T22:57:58.125280+00:00",
+  "configuration": {
+    "judge": "mistral",
+    "model_repository": "mistralai/Mistral-7B-Instruct-v0.3",
+    "model_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "model_file_sha256": {
+      "README.md": "3166974023134d972368b585d730fa5f70100873684f90a10a773b20e80b30ba",
+      "config.json": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+      "consolidated.safetensors": "76d5729be995fb6510c7f103c5b8825d3d82f8126ac949db6be367a638694d1f",
+      "generation_config.json": "b4669f1b8f4185324bd9b12a69e85a1ad2289bc48111ef739cfaaea3bba6b0a9",
+      "model-00001-of-00003.safetensors": "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19",
+      "model-00002-of-00003.safetensors": "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0",
+      "model-00003-of-00003.safetensors": "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca",
+      "model.safetensors.index.json": "e489ba553b87cde188d921b1a8283c2e0b9d33d635b88147d96ff0fcd6250016",
+      "params.json": "8a64b8657de37af1f828eef1517dc186247938d66e7fea2c78c31d5b9071efe6",
+      "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+      "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+      "tokenizer.model": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89",
+      "tokenizer.model.v3": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89",
+      "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+    },
+    "dtype_requested": "bfloat16",
+    "dtype_loaded": "torch.bfloat16",
+    "quantization": null,
+    "tokenizer_class": "CachedLlamaTokenizerFast",
+    "chat_template": "{%- if messages[0][\"role\"] == \"system\" %}\n    {%- set system_message = messages[0][\"content\"] %}\n    {%- set loop_messages = messages[1:] %}\n{%- else %}\n    {%- set loop_messages = messages %}\n{%- endif %}\n{%- if not tools is defined %}\n    {%- set tools = none %}\n{%- endif %}\n{%- set user_messages = loop_messages | selectattr(\"role\", \"equalto\", \"user\") | list %}\n\n{#- This block checks for alternating user/assistant messages, skipping tool calling messages #}\n{%- set ns = namespace() %}\n{%- set ns.index = 0 %}\n{%- for message in loop_messages %}\n    {%- if not (message.role == \"tool\" or message.role == \"tool_results\" or (message.tool_calls is defined and message.tool_calls is not none)) %}\n        {%- if (message[\"role\"] == \"user\") != (ns.index % 2 == 0) %}\n            {{- raise_exception(\"After the optional system message, conversation roles must alternate user/assistant/user/assistant/...\") }}\n        {%- endif %}\n        {%- set ns.index = ns.index + 1 %}\n    {%- endif %}\n{%- endfor %}\n\n{{- bos_token }}\n{%- for message in loop_messages %}\n    {%- if message[\"role\"] == \"user\" %}\n        {%- if tools is not none and (message == user_messages[-1]) %}\n            {{- \"[AVAILABLE_TOOLS] [\" }}\n            {%- for tool in tools %}\n                {%- set tool = tool.function %}\n                {{- '{\"type\": \"function\", \"function\": {' }}\n                {%- for key, val in tool.items() if key != \"return\" %}\n                    {%- if val is string %}\n                        {{- '\"' + key + '\": \"' + val + '\"' }}\n                    {%- else %}\n                        {{- '\"' + key + '\": ' + val|tojson }}\n                    {%- endif %}\n                    {%- if not loop.last %}\n                        {{- \", \" }}\n                    {%- endif %}\n                {%- endfor %}\n                {{- \"}}\" }}\n                {%- if not loop.last %}\n                    {{- \", \" }}\n                {%- else %}\n                    {{- \"]\" }}\n                {%- endif %}\n            {%- endfor %}\n            {{- \"[/AVAILABLE_TOOLS]\" }}\n            {%- endif %}\n        {%- if loop.last and system_message is defined %}\n            {{- \"[INST] \" + system_message + \"\\n\\n\" + message[\"content\"] + \"[/INST]\" }}\n        {%- else %}\n            {{- \"[INST] \" + message[\"content\"] + \"[/INST]\" }}\n        {%- endif %}\n    {%- elif message.tool_calls is defined and message.tool_calls is not none %}\n        {{- \"[TOOL_CALLS] [\" }}\n        {%- for tool_call in message.tool_calls %}\n            {%- set out = tool_call.function|tojson %}\n            {{- out[:-1] }}\n            {%- if not tool_call.id is defined or tool_call.id|length != 9 %}\n                {{- raise_exception(\"Tool call IDs should be alphanumeric strings with length 9!\") }}\n            {%- endif %}\n            {{- ', \"id\": \"' + tool_call.id + '\"}' }}\n            {%- if not loop.last %}\n                {{- \", \" }}\n            {%- else %}\n                {{- \"]\" + eos_token }}\n            {%- endif %}\n        {%- endfor %}\n    {%- elif message[\"role\"] == \"assistant\" %}\n        {{- \" \" + message[\"content\"]|trim + eos_token}}\n    {%- elif message[\"role\"] == \"tool_results\" or message[\"role\"] == \"tool\" %}\n        {%- if message.content is defined and message.content.content is defined %}\n            {%- set content = message.content.content %}\n        {%- else %}\n            {%- set content = message.content %}\n        {%- endif %}\n        {{- '[TOOL_RESULTS] {\"content\": ' + content|string + \", \" }}\n        {%- if not message.tool_call_id is defined or message.tool_call_id|length != 9 %}\n            {{- raise_exception(\"Tool call IDs should be alphanumeric strings with length 9!\") }}\n        {%- endif %}\n        {{- '\"call_id\": \"' + message.tool_call_id + '\"}[/TOOL_RESULTS]' }}\n    {%- else %}\n        {{- raise_exception(\"Only user and assistant roles are supported, with the exception of an initial optional system message!\") }}\n    {%- endif %}\n{%- endfor %}\n",
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "maximum_output_tokens": 1,
+      "top_logprobs": 20,
+      "seed": 20260728,
+      "binary_token_ids": {
+        "yes": [
+          5849,
+          6360,
+          6381,
+          10548
+        ],
+        "no": [
+          1476,
+          2278,
+          2538,
+          3269,
+          4800,
+          8697
+        ]
+      },
+      "equal_logit_bias": 100.0
+    },
+    "engine": {
+      "maximum_context_tokens": 4096,
+      "gpu_memory_utilization": 0.9,
+      "tensor_parallel_size": 1,
+      "generation_config": "model-local generation_config.json with all reported sampling fields explicitly overridden",
+      "prefix_caching": true,
+      "maximum_sequences": 256
+    },
+    "parser": {
+      "candidate_discovery": "every single vocabulary token whose decoded text, after trimming and case folding, is yes or no",
+      "normalization": "conditional log-sum-exp over all equal-biased single-token yes/no variants",
+      "missing_candidate_policy": "abort the run",
+      "equal_logit_bias": 100.0,
+      "binary_token_ids": {
+        "yes": [
+          5849,
+          6360,
+          6381,
+          10548
+        ],
+        "no": [
+          1476,
+          2278,
+          2538,
+          3269,
+          4800,
+          8697
+        ]
+      }
+    },
+    "retry_policy": {
+      "chunk_size": 1024,
+      "maximum_attempts_per_chunk": 2,
+      "partial_rows": "append-only raw JSONL; validated keys are skipped on resume"
+    },
+    "testing_limit": null
+  },
+  "software": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.48.3",
+      "vllm": "0.7.3",
+      "tokenizers": "0.21.4"
+    }
+  },
+  "hardware": {
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 4090",
+      "memory_mib": 24564,
+      "driver": "535.183.01"
+    }
+  },
+  "inputs": {
+    "data/constructed_office_traces.jsonl": {
+      "sha256": "14d9e602ac7de4271545ac94963707ba9d7a1d5abbb843dd98228e889d90c766",
+      "trace_count": 1400
+    },
+    "data/natural_office_traces.jsonl": {
+      "sha256": "67f63741d6c42fb59163ce6e98ae7d1e68527c3d4696f3ba044c15e13f07364f",
+      "trace_count": 700
+    }
+  },
+  "outputs": {
+    "raw_requests_responses": {
+      "path": "data/office_equal_bias_scores/mistral/raw_requests_responses.jsonl",
+      "sha256": "cbde027ca9a975cb92a7c25b6713a334f4d1c7eb510b8bfc0f3bd48241d24850",
+      "rows": 22395
+    },
+    "scores": {
+      "path": "data/office_equal_bias_scores/mistral/scores.jsonl",
+      "sha256": "373dcaae0cc6e194984b3f7b9fc0a2e59535c8e66b9d3cbeb35ee1267465c745",
+      "rows": 22395
+    },
+    "trajectories": {
+      "path": "data/office_equal_bias_scores/mistral/trajectories.jsonl",
+      "sha256": "26ec9ee9ff2b65a2c63c005360bf9578e3b7d8da5a19100474e1d458ef8bb196",
+      "rows": 2100
+    },
+    "errors": {
+      "path": "data/office_equal_bias_scores/mistral/errors.jsonl",
+      "exists": false,
+      "rows": 0
+    }
+  },
+  "counts": {
+    "traces": 2100,
+    "requests": 22395,
+    "fallbacks": 0
+  },
+  "anonymization": "the machine-local checkpoint path is excluded; public repository, revision, and hashes of every checkpoint file are retained"
+}

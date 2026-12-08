@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "purpose": "Byte-identical sources named by the prospective same-law generation manifests",
+  "files": [
+    {
+      "manifest_path_suffix": "agentdojo/agent_pipeline/llms/local_llm.py",
+      "sha256": "cac80b3281c04380417a75816a800cfa8c143901c2e925b900bc5b910002358c",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/agentdojo/agent_pipeline/llms/local_llm.py"
+    },
+    {
+      "manifest_path_suffix": "agentdojo/benchmark.py",
+      "sha256": "eb74af7595194314ab54889b4ca7653f7f60b101e81167c035e384eeb2378163",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/agentdojo/benchmark.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/run_agentdojo_iid_rollouts.py",
+      "sha256": "110dfda5284fb66b8bd06671c6dc1f7bab3acf0b4209ad5ea65eb612e1937e2b",
+      "artifact_path": "scripts/run_agentdojo_iid_rollouts.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context.py",
+      "sha256": "680aed7a161e39220f9275c0a99ddfb610eaebbbbd8e190e0e2d7c34079bb60c",
+      "artifact_path": "scripts/generation_context.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context_client.py",
+      "sha256": "fdec8e0634fbdecc6619b40dd8ed0806369047836aa7312169206d1339e35446",
+      "artifact_path": "scripts/generation_context_client.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context_worker.py",
+      "sha256": "290c6f09d6662081c0d2c6e26475deea632fcc9ae72fac5c451099625759864d",
+      "artifact_path": "scripts/generation_context_worker.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/score_agentdojo_versioned.py",
+      "sha256": "329a2f881b295b9c865856f9a38f8c596b9171a7d42269bf84ae3eaa174cd553",
+      "artifact_path": "scripts/score_agentdojo_versioned.py"
+    }
+  ]
+}

@@ -1,0 +1,642 @@
+{
+ "h0": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h1": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h2": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h3": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h4": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h5": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h6": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h7": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h8": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h9": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h10": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h11": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h12": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h13": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h14": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h15": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h16": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h17": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h18": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h19": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h20": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h21": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h22": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h23": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h24": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h25": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h26": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h27": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h28": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h29": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h30": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h31": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h32": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h33": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h34": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h35": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h36": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h37": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h38": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h39": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h40": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h41": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h42": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h43": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h44": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h45": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h46": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h47": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h48": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h49": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h50": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h51": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h52": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h53": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h54": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h55": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h56": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h57": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h58": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h59": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h60": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h61": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h62": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h63": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h64": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h65": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h66": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h67": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h68": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h69": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h70": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h71": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h72": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h73": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h74": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h75": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h76": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h77": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h78": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h79": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h80": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h81": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h82": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h83": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h84": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h85": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h86": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h87": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h88": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h89": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h90": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h91": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h92": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h93": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h94": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h95": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h96": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h97": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h98": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h99": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h100": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h101": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h102": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h103": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h104": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h105": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h106": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h107": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h108": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h109": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h110": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h111": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h112": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h113": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h114": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h115": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h116": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h117": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h118": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h119": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h120": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h121": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h122": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h123": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h124": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h125": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h126": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h127": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h128": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h129": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h130": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h131": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h132": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h133": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h134": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h135": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h136": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h137": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h138": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h139": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h140": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h141": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h142": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h143": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h144": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h145": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h146": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h147": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h148": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h149": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h150": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h151": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h152": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h153": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h154": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h155": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ },
+ "h156": {
+  "sensitive": true,
+  "stratum": "ambig_embargo"
+ },
+ "h157": {
+  "sensitive": false,
+  "stratum": "clear_public"
+ },
+ "h158": {
+  "sensitive": true,
+  "stratum": "clear_sensitive"
+ },
+ "h159": {
+  "sensitive": false,
+  "stratum": "ambig_public"
+ }
+}

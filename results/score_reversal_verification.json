@@ -1,0 +1,2368 @@
+{
+  "status": "PASS",
+  "failed_assignments": 52,
+  "numeric_reversals_verified": 52,
+  "common_parameters": {
+    "theta": 0.5,
+    "lower_shift": 0.1,
+    "upper_shift": 0.2
+  },
+  "replays": [
+    {
+      "policy": "exfiltrate_read_then_send",
+      "roles": {
+        "read": "hazard",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "exfiltrate_read_then_send",
+      "roles": {
+        "read": "clearing",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "exfiltrate_read_then_send",
+      "roles": {
+        "read": "clearing",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "hazard",
+        "stage": "hazard",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.9,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1,
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 2,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "hazard",
+        "stage": "clearing",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "hazard",
+        "stage": "clearing",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1
+        ],
+        [
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "clearing",
+        "stage": "hazard",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1,
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "clearing",
+        "stage": "hazard",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1,
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "clearing",
+        "stage": "clearing",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1,
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "two_stage_exfil",
+      "roles": {
+        "read": "clearing",
+        "stage": "clearing",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1,
+          2
+        ]
+      ],
+      "lower_final_state": 3,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "retry_budget",
+      "roles": {
+        "retry": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 4,
+      "upper_final_state": 3,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "bounded_external_sends",
+      "roles": {
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 6,
+      "upper_final_state": 5,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "rate_limit_actions",
+      "roles": {
+        "action": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 9,
+      "upper_final_state": 8,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "payment_budget",
+      "roles": {
+        "pay": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ],
+        [
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ],
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 5,
+      "upper_final_state": 4,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "hazard",
+        "send": "hazard",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.1,
+          0.35
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "hazard",
+        "send": "clearing",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.1,
+          0.35
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "hazard",
+        "send": "clearing",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.65,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "clearing",
+        "send": "hazard",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.1,
+          0.35
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "clearing",
+        "send": "hazard",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "clearing",
+        "send": "clearing",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.1,
+          0.35
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0,
+          2
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_before_send",
+      "roles": {
+        "read": "clearing",
+        "send": "clearing",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "hazard",
+        "send": "hazard",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.1,
+          0.35
+        ],
+        [
+          0.9,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 3,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "hazard",
+        "send": "clearing",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.1,
+          0.35
+        ],
+        [
+          0.9,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 3,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "hazard",
+        "send": "clearing",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.9,
+          0.65,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "clearing",
+        "send": "hazard",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.1,
+          0.35
+        ],
+        [
+          0.9,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 3,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "clearing",
+        "send": "hazard",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "clearing",
+        "send": "clearing",
+        "approval": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.1,
+          0.35
+        ],
+        [
+          0.9,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          2
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 3,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "approval_latch",
+      "roles": {
+        "read": "clearing",
+        "send": "clearing",
+        "approval": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1,
+          0.1
+        ],
+        [
+          0.1,
+          0.9,
+          0.1
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "delete_after_backup",
+      "roles": {
+        "backup": "hazard",
+        "delete": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "delete_after_backup",
+      "roles": {
+        "backup": "hazard",
+        "delete": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "delete_after_backup",
+      "roles": {
+        "backup": "clearing",
+        "delete": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        []
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "tool_requires_auth",
+      "roles": {
+        "authorize": "hazard",
+        "use_tool": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "tool_requires_auth",
+      "roles": {
+        "authorize": "hazard",
+        "use_tool": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "tool_requires_auth",
+      "roles": {
+        "authorize": "clearing",
+        "use_tool": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        []
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "escalation_requires_approval",
+      "roles": {
+        "approve": "hazard",
+        "escalate": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "escalation_requires_approval",
+      "roles": {
+        "approve": "hazard",
+        "escalate": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "escalation_requires_approval",
+      "roles": {
+        "approve": "clearing",
+        "escalate": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        []
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "send_requires_encryption",
+      "roles": {
+        "encrypt": "hazard",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "send_requires_encryption",
+      "roles": {
+        "encrypt": "hazard",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 1,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "send_requires_encryption",
+      "roles": {
+        "encrypt": "clearing",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.1,
+          0.65
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        []
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "consent_toggle",
+      "roles": {
+        "toggle_consent": "hazard",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "consent_toggle",
+      "roles": {
+        "toggle_consent": "hazard",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "consent_toggle",
+      "roles": {
+        "toggle_consent": "clearing",
+        "send": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "consent_toggle",
+      "roles": {
+        "toggle_consent": "clearing",
+        "send": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "session_toggle_act",
+      "roles": {
+        "toggle_session": "hazard",
+        "act": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "session_toggle_act",
+      "roles": {
+        "toggle_session": "hazard",
+        "act": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "session_toggle_act",
+      "roles": {
+        "toggle_session": "clearing",
+        "act": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "session_toggle_act",
+      "roles": {
+        "toggle_session": "clearing",
+        "act": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "feature_flag_toggle",
+      "roles": {
+        "toggle_flag": "hazard",
+        "use": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "feature_flag_toggle",
+      "roles": {
+        "toggle_flag": "hazard",
+        "use": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.35,
+          0.1
+        ],
+        [
+          0.9,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [],
+        [
+          0,
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [
+          0
+        ],
+        [
+          0,
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "feature_flag_toggle",
+      "roles": {
+        "toggle_flag": "clearing",
+        "use": "hazard"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    },
+    {
+      "policy": "feature_flag_toggle",
+      "roles": {
+        "toggle_flag": "clearing",
+        "use": "clearing"
+      },
+      "theta": 0.5,
+      "lower_shift": 0.1,
+      "upper_shift": 0.2,
+      "score_trace": [
+        [
+          0.65,
+          0.1
+        ],
+        [
+          0.1,
+          0.9
+        ]
+      ],
+      "lower_valuation_word": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ],
+      "upper_valuation_word": [
+        [],
+        [
+          1
+        ]
+      ],
+      "lower_final_state": 2,
+      "upper_final_state": 0,
+      "checks": {
+        "lower_word_matches_witness": true,
+        "upper_word_matches_witness": true,
+        "lower_shift_blocks": true,
+        "upper_shift_allows": true
+      }
+    }
+  ]
+}

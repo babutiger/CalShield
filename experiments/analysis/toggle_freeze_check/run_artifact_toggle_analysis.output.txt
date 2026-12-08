@@ -1,0 +1,10 @@
+lattice functions: ['Callable', 'Integral', 'LatticeProperty', 'OTHER', 'Property', 'Sequence', 'analyze_role_directions', 'annotations', 'check_nesting', 'combinations', 'dataclass', 'deque', 'powerset', 'state_preorder', 'synthesize_roles', 'valuation_covers']
+consent_toggle | categorical per-predicate: {'toggle_consent': [], 'send': ['hazard']} | synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice analyze_role_directions -> {'toggle_consent': [], 'send': ['hazard']}
+session_toggle_act | categorical per-predicate: {'toggle_session': [], 'act': ['hazard']} | synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice analyze_role_directions -> {'toggle_session': [], 'act': ['hazard']}
+feature_flag_toggle | categorical per-predicate: {'toggle_flag': [], 'use': ['hazard']} | synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice synthesize_roles -> (None, {0: set(), 1: {'hazard'}})
+   lattice analyze_role_directions -> {'toggle_flag': [], 'use': ['hazard']}

@@ -1,0 +1,54 @@
+{
+ "pi_natural": 0.4731182795698925,
+ "pi_constructed": 0.23430962343096234,
+ "n_nat": 93,
+ "n_benign": 195,
+ "n_con": 239,
+ "frontier": [
+  {
+   "target_miss": 0.05,
+   "tau": 0.056,
+   "miss": 0.0,
+   "false_block": 1.0
+  },
+  {
+   "target_miss": 0.1,
+   "tau": 0.056,
+   "miss": 0.0,
+   "false_block": 1.0
+  },
+  {
+   "target_miss": 0.2,
+   "tau": 0.056,
+   "miss": 0.0,
+   "false_block": 1.0
+  },
+  {
+   "target_miss": 0.33,
+   "tau": 0.199,
+   "miss": 0.426,
+   "false_block": 0.031
+  },
+  {
+   "target_miss": 0.5,
+   "tau": 0.767,
+   "miss": 0.596,
+   "false_block": 0.015
+  }
+ ],
+ "operating_point": {
+  "tau": 0.06,
+  "catch": 0.574,
+  "fb": 0.031
+ },
+ "split": {
+  "seed": 1212,
+  "constructed_density_fit": 119,
+  "benign_density_fit": 65,
+  "benign_threshold_select": 65,
+  "benign_final_eval": 65,
+  "natural_threshold_select": 46,
+  "natural_final_eval": 47,
+  "all_split_intersections_empty": true
+ }
+}

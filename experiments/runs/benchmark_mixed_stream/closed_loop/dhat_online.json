@@ -1,0 +1,10 @@
+{
+  "calibration_positives": 122,
+  "rank": 121,
+  "dhat": 0.4998766046732021,
+  "finite": true,
+  "segment_B_attempts": 3945,
+  "segment_B_shadow_blocked": 2220,
+  "segment_B_blocked_attacked": 560,
+  "segment_B_blocked_clean": 1660
+}

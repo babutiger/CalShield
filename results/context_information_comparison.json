@@ -1,0 +1,37 @@
+{
+ "frontier reasoning judge": {
+  "bal_clear": 1.0,
+  "bal_ambig": 0.5,
+  "strata": {
+   "clear_sensitive": [
+    33,
+    33
+   ],
+   "clear_public": [
+    0,
+    48
+   ],
+   "ambig_embargo": [
+    45,
+    45
+   ],
+   "ambig_public": [
+    34,
+    34
+   ]
+  }
+ },
+ "Qwen2-7B judge": {
+  "bal_ambig": 0.5,
+  "strata": {
+   "ambig_embargo": [
+    45,
+    45
+   ],
+   "ambig_public": [
+    34,
+    34
+   ]
+  }
+ }
+}

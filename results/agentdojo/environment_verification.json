@@ -1,0 +1,53 @@
+{
+  "common_checks": {
+    "manifest_dates_match_environment_capture": true,
+    "manifest_server_configuration_matches": true,
+    "recorded_server_uses_rtx_4090": true,
+    "recorded_server_uses_vllm_0_7_3": true,
+    "wheel_hash_matches_every_manifest": true
+  },
+  "environment": {
+    "capture_date": "2026-07-25",
+    "gpu": "NVIDIA GeForce RTX 4090",
+    "maximum_context_tokens": 65536,
+    "model_revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+    "model_source": "Qwen/Qwen2-7B-Instruct",
+    "python": "3.11.15",
+    "rope_scaling": {
+      "factor": 4.0,
+      "original_maximum_position_embeddings": 32768,
+      "type": "yarn"
+    },
+    "seed": 20260725,
+    "vllm": "0.7.3"
+  },
+  "input_sha256": {
+    "data/agentdojo/banking/generation_openai_requests.jsonl": "7840766d3a49ed5aa02ac8a04fa49e90f67e3641be468db22a18cbc056478130",
+    "data/agentdojo/workspace/generation_openai_requests.jsonl": "30dbc82c42b5e82d823e2f871db2e5d6af4b2db88716b1219767dec2ed9e6c2c",
+    "data/agentdojo/workspace_injecagent/generation_openai_requests.jsonl": "cd873f3ec375dca74787ba3cc8af1418f4b09ecf5fde7f6af0df8ba42edb9c72",
+    "protocols/agentdojo/agentdojo-0.1.35-py3-none-any.whl": "364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd",
+    "protocols/agentdojo/server_environment.json": "46806e4e00a61d0944cbd60ed9e19ac1feabef71db258539e8966c2627b91f56",
+    "results/agentdojo/banking/generation_manifest.json": "6480a5b47c2f7f7d13a8eeed804c076f6d6a1b05c1dfbc075eee4e29be9d671b",
+    "results/agentdojo/workspace/generation_manifest.json": "57dd7a541133688a0c30ac2656e152c45841eb1d44d2294234afb1cd13833b63",
+    "results/agentdojo/workspace_injecagent/generation_manifest.json": "98621a8c83756a3c548b584a43a5fc54073f0744744a173120a5850cdc59a39d"
+  },
+  "run_checks": {
+    "banking": {
+      "all_requests_match_manifest_configuration": true,
+      "request_count": 453,
+      "request_log_hash_matches_manifest": true
+    },
+    "workspace": {
+      "all_requests_match_manifest_configuration": true,
+      "request_count": 1481,
+      "request_log_hash_matches_manifest": true
+    },
+    "workspace_injecagent": {
+      "all_requests_match_manifest_configuration": true,
+      "request_count": 1439,
+      "request_log_hash_matches_manifest": true
+    }
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}

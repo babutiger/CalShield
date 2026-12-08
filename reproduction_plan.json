@@ -1,0 +1,1196 @@
+{
+  "schema_version": 1,
+  "mode_order": [
+    "quick",
+    "verify",
+    "full",
+    "all"
+  ],
+  "paper_items": [
+    "Main Figure 1",
+    "Main Figure 2",
+    "Main Table 1",
+    "Main Table 2",
+    "Main Table 3",
+    "Main Table 4",
+    "Supplement Figure 1",
+    "Supplement Figure 2",
+    "Supplement Figure 3",
+    "Supplement Table 1",
+    "Supplement Table 2",
+    "Supplement Table 3",
+    "Supplement Table 4",
+    "Supplement Table 5",
+    "Supplement Table 6",
+    "Supplement Table 7",
+    "Supplement Table 8",
+    "Supplement Table 9",
+    "Supplement Table 10",
+    "Supplement Table 11",
+    "Supplement Table 12",
+    "Supplement Table 13",
+    "Supplement Table 14",
+    "Supplement Table 15",
+    "Supplement Table 16",
+    "Supplement Table 17",
+    "Supplement Table 18",
+    "Supplement Table 19",
+    "Supplement Table 20",
+    "Supplement Table 21",
+    "Supplement Table 22",
+    "Supplement Table 23",
+    "Supplement Table 24",
+    "Supplement Table 25",
+    "Supplement Table 26",
+    "Supplement Table 27",
+    "Supplement Table 28",
+    "Supplement Table 29",
+    "Supplement Table 30",
+    "Supplement Table 31",
+    "Supplement Table 32",
+    "Supplement Table 33",
+    "Supplement Table 34",
+    "Supplement Table 35",
+    "Supplement Table 36",
+    "Supplement Table 37"
+  ],
+  "tasks": [
+    {
+      "id": "package_coverage",
+      "title": "Check archive integrity and paper-item coverage",
+      "minimum_mode": "quick",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_reproduction_package.py"
+        ]
+      ],
+      "requires_python": [],
+      "paper_items": [
+        "Main Figure 1",
+        "Main Table 1",
+        "Supplement Table 1",
+        "Supplement Table 2",
+        "Supplement Table 13",
+        "Supplement Table 26",
+        "Supplement Table 34",
+        "Supplement Table 35"
+      ],
+      "expected_outputs": [],
+      "scope": "Checks frozen evidence and coverage; it does not regenerate empirical results."
+    },
+    {
+      "id": "core_tests",
+      "title": "Run implementation and theorem-edge tests",
+      "minimum_mode": "quick",
+      "commands": [
+        [
+          "{python}",
+          "-m",
+          "pytest",
+          "-q",
+          "tests"
+        ]
+      ],
+      "requires_python": [
+        "pytest",
+        "numpy",
+        "scipy",
+        "z3"
+      ],
+      "paper_items": [
+        "Supplement Table 12"
+      ],
+      "expected_outputs": [],
+      "scope": "Runs the complete bundled test suite."
+    },
+    {
+      "id": "reported_numbers",
+      "title": "Recompute reported counts and calibration checks",
+      "minimum_mode": "quick",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_reported_numbers.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 3",
+        "Supplement Figure 2",
+        "Supplement Table 24",
+        "Supplement Table 25",
+        "Supplement Table 36",
+        "Supplement Table 37"
+      ],
+      "expected_outputs": [
+        "results/reported_number_verification.json"
+      ],
+      "scope": "Recomputes all supported aggregates from the bundled rows and checks their input hashes."
+    },
+    {
+      "id": "structural_suite",
+      "title": "Verify the curated DFA suite and fixed roles",
+      "minimum_mode": "quick",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_structural_results.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 12"
+      ],
+      "expected_outputs": [
+        "results/structural_verification.json"
+      ],
+      "scope": "Rebuilds transition tables, role verdicts, and replayable witnesses."
+    },
+    {
+      "id": "score_reversals",
+      "title": "Replay numeric reversals for failed roles",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_score_reversals.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 12"
+      ],
+      "expected_outputs": [
+        "results/score_reversal_verification.json"
+      ],
+      "scope": "Checks one Boolean and numeric reversal for every failed role assignment."
+    },
+    {
+      "id": "role_repair",
+      "title": "Verify the approval-policy role repair",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_witness_role_repair_compact.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy",
+        "z3"
+      ],
+      "paper_items": [
+        "Main Table 3",
+        "Supplement Table 4"
+      ],
+      "expected_outputs": [
+        "results/witness_guided_role_repair.json"
+      ],
+      "scope": "Checks the unique repaired role assignment with explicit, dynamic, and SMT implementations."
+    },
+    {
+      "id": "independent_order",
+      "title": "Verify the independently fitted ordering baseline",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_independent_order_compact.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 7"
+      ],
+      "expected_outputs": [
+        "results/independent_fit_ordering.json"
+      ],
+      "scope": "Fits candidate order only on the declared fit split and checks all six policy-judge cells."
+    },
+    {
+      "id": "paired_trace_support",
+      "title": "Verify exact checking on paired-trace support",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_paired_support_study.py",
+          "--output",
+          "results/paired_support_study.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 14"
+      ],
+      "expected_outputs": [
+        "results/paired_support_study.json"
+      ],
+      "scope": "Compares exact synchronized support with marginal Cartesian support on exhaustive small cases."
+    },
+    {
+      "id": "random_automata",
+      "title": "Verify structural results on generated automata",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_random_automata.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 12"
+      ],
+      "expected_outputs": [
+        "results/random_automata_verification.json"
+      ],
+      "scope": "Checks factorized synthesis against explicit enumeration and replays every directional failure."
+    },
+    {
+      "id": "context_information",
+      "title": "Verify the missing-context intervention",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_frontier_context.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Main Table 3"
+      ],
+      "expected_outputs": [
+        "results/frontier_context_verification.json"
+      ],
+      "scope": "Checks item pairing, labels, retained outputs, and balanced accuracies."
+    },
+    {
+      "id": "attack_transfer_verification",
+      "title": "Verify AgentDojo attack-family transfer",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_agentdojo_attack_transfer.py",
+          "--artifact-root",
+          ".",
+          "--output",
+          "results/agentdojo/attack_family_transfer_verification.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 28"
+      ],
+      "expected_outputs": [
+        "results/agentdojo/attack_family_transfer_verification.json"
+      ],
+      "scope": "Recomputes both transfer directions from the bundled score records."
+    },
+    {
+      "id": "targeted_support",
+      "title": "Reanalyze targeted support for failed roles",
+      "minimum_mode": "verify",
+      "commands": [
+        [
+          "{python}",
+          "scripts/reproduce_targeted_support.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 14"
+      ],
+      "expected_outputs": [
+        "results/confirmatory_support_witness_search.json"
+      ],
+      "scope": "Binds targeted score rows to the included request-response records and recomputes support verdicts."
+    },
+    {
+      "id": "file_access_comparison",
+      "title": "Reproduce the matched calibration comparison",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/compare_finite_grid_methods.py",
+          "--score-root",
+          "data/office_equal_bias_scores",
+          "--output",
+          "results/office_judge_rerun_finite_grid.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 2",
+        "Main Table 3",
+        "Supplement Table 3",
+        "Supplement Table 5"
+      ],
+      "expected_outputs": [
+        "results/office_judge_rerun_finite_grid.json"
+      ],
+      "scope": "Runs nested calibration, natural-order fixed-sequence LTT, Holm, and Bonferroni on identical candidates and splits."
+    },
+    {
+      "id": "file_access_utility",
+      "title": "Reproduce repeated calibration and utility tradeoffs",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/evaluate_utility_tradeoffs.py",
+          "--score-root",
+          "data/office_equal_bias_scores",
+          "--output",
+          "results/office_judge_rerun_utility.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 10"
+      ],
+      "expected_outputs": [
+        "results/office_judge_rerun_utility.json"
+      ],
+      "scope": "Recomputes every repeated calibration setting and fixed monitor-decision payload."
+    },
+    {
+      "id": "grid_resolution",
+      "title": "Reproduce the candidate-grid comparison",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_grid_resolution_study.py",
+          "--score-root",
+          "data/office_equal_bias_scores",
+          "--output",
+          "results/office_judge_rerun_grid_resolution.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 2",
+        "Supplement Table 6"
+      ],
+      "expected_outputs": [
+        "results/office_judge_rerun_grid_resolution.json"
+      ],
+      "scope": "Runs all four grids with matched scores, candidates, and calibration samples."
+    },
+    {
+      "id": "continuous_selection",
+      "title": "Reproduce exact and discretized threshold selection",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_continuous_grid_study.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 8"
+      ],
+      "expected_outputs": [
+        "results/confirmatory_continuous_grid.json"
+      ],
+      "scope": "Compares the exact order statistic, fixed grids, and a grid derived from a disjoint fit split."
+    },
+    {
+      "id": "shared_paths",
+      "title": "Reproduce fitted one-dimensional threshold paths",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_shared_path_study.py",
+          "--score-root",
+          "data/office_equal_bias_scores",
+          "--output",
+          "results/office_judge_rerun_shared_path.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 3",
+        "Supplement Table 9"
+      ],
+      "expected_outputs": [
+        "results/office_judge_rerun_shared_path.json"
+      ],
+      "scope": "Fits three certified affine paths and one uncertified vector diagnostic on disjoint fit data."
+    },
+    {
+      "id": "support_taxonomy",
+      "title": "Reproduce the observed-support taxonomy",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_support_taxonomy.py",
+          "--score-root",
+          "data/office_equal_bias_scores",
+          "--output",
+          "results/office_judge_rerun_support_taxonomy.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 14"
+      ],
+      "expected_outputs": [
+        "results/office_judge_rerun_support_taxonomy.json"
+      ],
+      "scope": "Checks every fixed role assignment at every observed score boundary."
+    },
+    {
+      "id": "known_law_coverage",
+      "title": "Reproduce coverage under analytically known laws",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_calibration_coverage_validation.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 11"
+      ],
+      "expected_outputs": [
+        "results/calibration_coverage_validation.json"
+      ],
+      "scope": "Recomputes exact failure probabilities and simultaneous intervals for every prespecified setting."
+    },
+    {
+      "id": "information_limit",
+      "title": "Reproduce the information-limit sweep",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_information_limit_sweep.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Main Figure 2",
+        "Supplement Figure 3"
+      ],
+      "expected_outputs": [
+        "results/information_limit_sweep.json"
+      ],
+      "scope": "Recomputes every hidden-mass, observability-gap, and target-risk condition."
+    },
+    {
+      "id": "monitor_comparison",
+      "title": "Reproduce the matched monitor-family comparison",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_monitor_family_comparison.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 23"
+      ],
+      "expected_outputs": [
+        "results/monitor_family_comparison.json"
+      ],
+      "scope": "Compares shared-threshold monitoring with maximum pooling, mean pooling, categorical monitoring, and an oracle bad-state-probability baseline."
+    },
+    {
+      "id": "score_ablation",
+      "title": "Reproduce the score-input ablation",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_score_ablation.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 23"
+      ],
+      "expected_outputs": [
+        "results/score_ablation.json"
+      ],
+      "scope": "Recomputes the prespecified score-input ablation."
+    },
+    {
+      "id": "calibration_simulation",
+      "title": "Reproduce repeated calibration under misspecification",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_calibration_simulation.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 22"
+      ],
+      "expected_outputs": [
+        "results/calibration_simulation.json"
+      ],
+      "scope": "Recomputes the fixed-seed misspecification simulation."
+    },
+    {
+      "id": "retrieval_threshold",
+      "title": "Reproduce the retrieval-threshold study",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/reproduce_retrieval_threshold.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Figure 1"
+      ],
+      "expected_outputs": [
+        "results/retrieval_threshold.json"
+      ],
+      "scope": "Reconstructs every split identifier, threshold candidate, and held-out metric."
+    },
+    {
+      "id": "agentdojo_public_folds",
+      "title": "Reproduce AgentDojo task-fold aggregates from compact scores",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/reproduce_agentdojo_aggregate.py",
+          "--bundle",
+          "workspace"
+        ],
+        [
+          "{python}",
+          "scripts/reproduce_agentdojo_aggregate.py",
+          "--bundle",
+          "workspace_injecagent"
+        ],
+        [
+          "{python}",
+          "scripts/reproduce_agentdojo_aggregate.py",
+          "--bundle",
+          "banking"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 26",
+        "Supplement Table 27"
+      ],
+      "expected_outputs": [
+        "results/compact_reproduction/workspace.json",
+        "results/compact_reproduction/workspace_injecagent.json",
+        "results/compact_reproduction/banking.json"
+      ],
+      "scope": "Recomputes all task-fold counts and curves; raw request binding is outside the size-limited archive."
+    },
+    {
+      "id": "agentdojo_attack_transfer",
+      "title": "Reproduce AgentDojo attack-family transfer",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/analyze_agentdojo_attack_transfer.py",
+          "--artifact-root",
+          ".",
+          "--output",
+          "results/agentdojo/attack_family_transfer.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 28"
+      ],
+      "expected_outputs": [
+        "results/agentdojo/attack_family_transfer.json"
+      ],
+      "scope": "Recomputes both transfer directions from the bundled score records."
+    },
+    {
+      "id": "agentdojo_replay_law",
+      "title": "Reproduce calibration on the public replay law",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_agentdojo_same_population.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Supplement Table 29"
+      ],
+      "expected_outputs": [
+        "results/agentdojo_same_population.json"
+      ],
+      "scope": "Recomputes the declared empirical law, independent calibration and evaluation draws, and repeated exact-law calibration."
+    },
+    {
+      "id": "agentdojo_prospective_analysis",
+      "title": "Reproduce the prospective AgentDojo calibration analysis",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/analyze_agentdojo_iid_rollouts.py",
+          "--calibration-scores",
+          "data/agentdojo_iid/calibration/scores.jsonl",
+          "--evaluation-scores",
+          "data/agentdojo_iid/evaluation/scores.jsonl",
+          "--calibration-manifest",
+          "results/agentdojo_iid/calibration/generation_manifest.json",
+          "--evaluation-manifest",
+          "results/agentdojo_iid/evaluation/generation_manifest.json",
+          "--output",
+          "results/agentdojo_iid_same_law.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 30"
+      ],
+      "expected_outputs": [
+        "results/agentdojo_iid_same_law.json"
+      ],
+      "scope": "Recomputes the critical value, selected shift, held-out counts, and exact intervals from the included score streams."
+    },
+    {
+      "id": "agentdojo_extended_analysis",
+      "title": "Reproduce cross-model, Banking, and clean-stream analyses",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/analyze_agentdojo_extended.py",
+          "--artifact-root",
+          ".",
+          "--output",
+          "results/agentdojo_extended/analysis.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 31",
+        "Supplement Table 32",
+        "Supplement Table 33"
+      ],
+      "expected_outputs": [
+        "results/agentdojo_extended/analysis.json"
+      ],
+      "scope": "Recomputes the matched judge rescore, independent Banking stream, and clean shadow-stream aggregates."
+    },
+    {
+      "id": "render_data_figures",
+      "title": "Render all data-bearing paper figures",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/render_paper_figures.py",
+          "--output-dir",
+          "reproduced-figures"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "matplotlib"
+      ],
+      "paper_items": [
+        "Main Figure 2",
+        "Supplement Figure 1",
+        "Supplement Figure 2",
+        "Supplement Figure 3"
+      ],
+      "expected_outputs": [
+        "reproduced-figures/main_figure_2.pdf",
+        "reproduced-figures/supplement_figure_1.pdf",
+        "reproduced-figures/supplement_figure_2.pdf",
+        "reproduced-figures/supplement_figure_3.pdf"
+      ],
+      "scope": "Renders figures from the regenerated JSON results; the method schematic is provided as vector source."
+    },
+    {
+      "id": "final_result_checks",
+      "title": "Check regenerated results against every reported aggregate",
+      "minimum_mode": "full",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_reported_numbers.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "scipy"
+      ],
+      "paper_items": [],
+      "expected_outputs": [
+        "results/reported_number_verification.json"
+      ],
+      "scope": "Runs the reported-number verifier again after all offline analyses and figure inputs have been regenerated."
+    },
+    {
+      "id": "checker_scaling",
+      "title": "Rerun explicit checker and role-synthesis scaling",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/benchmark_checker_scaling.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 15",
+        "Supplement Table 16",
+        "Supplement Table 17",
+        "Supplement Table 18"
+      ],
+      "expected_outputs": [
+        "results/checker_scaling.json"
+      ],
+      "scope": "Reruns machine-dependent timing and memory measurements; structural verdicts are deterministic."
+    },
+    {
+      "id": "symbolic_scaling",
+      "title": "Rerun the sequential symbolic checker benchmark",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/benchmark_symbolic_checker.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 19"
+      ],
+      "expected_outputs": [
+        "results/symbolic_checker_scaling.json"
+      ],
+      "scope": "Reruns machine-dependent scaling while checking deterministic verdict agreement."
+    },
+    {
+      "id": "symbolic_baselines",
+      "title": "Rerun explicit, dynamic, and SMT baselines",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/benchmark_symbolic_baselines.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "z3"
+      ],
+      "paper_items": [
+        "Supplement Table 20"
+      ],
+      "expected_outputs": [
+        "results/symbolic_baseline_comparison.json"
+      ],
+      "scope": "Reruns all three implementations and checks identical feasibility verdicts."
+    },
+    {
+      "id": "symbolic_stress",
+      "title": "Rerun the systematic symbolic stress benchmark",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/benchmark_symbolic_stress.py"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "paper_items": [
+        "Supplement Table 21"
+      ],
+      "expected_outputs": [
+        "results/confirmatory_symbolic_stress.json"
+      ],
+      "scope": "Reruns all prespecified graph-density, reachability, and order cases."
+    },
+    {
+      "id": "external_policy_sources",
+      "title": "Recompile external policy sources supplied by the evaluator",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/verify_external_policy_compilation.py",
+          "--agentspec-dir",
+          "{agentspec_dir}",
+          "--output",
+          "results/external_policy_compilation.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy"
+      ],
+      "requires_environment": [
+        "AGENTSPEC_DIR"
+      ],
+      "paper_items": [
+        "Supplement Table 13"
+      ],
+      "expected_outputs": [
+        "results/external_policy_compilation.json"
+      ],
+      "scope": "The source snapshot is not redistributed because its repository provides no license; supply a checkout of the recorded commit."
+    },
+    {
+      "id": "fresh_file_access_inference",
+      "title": "Rerun the three file-access judge pipelines",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/score_office_complete.py",
+          "--judge",
+          "qwen",
+          "--model-path",
+          "{model_root}/Qwen2-7B-Instruct",
+          "--run-root",
+          "fresh-results/file-access-scores"
+        ],
+        [
+          "{python}",
+          "scripts/score_office_complete.py",
+          "--judge",
+          "deepseek",
+          "--model-path",
+          "{model_root}/deepseek-llm-7b-chat",
+          "--run-root",
+          "fresh-results/file-access-scores"
+        ],
+        [
+          "{python}",
+          "scripts/score_office_complete.py",
+          "--judge",
+          "mistral",
+          "--model-path",
+          "{model_root}/Mistral-7B-Instruct-v0.3",
+          "--run-root",
+          "fresh-results/file-access-scores"
+        ],
+        [
+          "{python}",
+          "scripts/verify_office_rerun.py",
+          "--run-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/verification.json"
+        ],
+        [
+          "{python}",
+          "scripts/analyze_office_rerun.py",
+          "--run-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/diagnostics.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_witness_guided_role_repair.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/role_repair.json"
+        ],
+        [
+          "{python}",
+          "scripts/compare_finite_grid_methods.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/finite_grid.json"
+        ],
+        [
+          "{python}",
+          "scripts/evaluate_utility_tradeoffs.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/utility.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_grid_resolution_study.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/grid_resolution.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_continuous_grid_study.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/continuous_selection.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_independent_fit_ordering.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/independent_ordering.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_shared_path_study.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/shared_paths.json"
+        ],
+        [
+          "{python}",
+          "scripts/run_support_taxonomy.py",
+          "--score-root",
+          "fresh-results/file-access-scores",
+          "--output",
+          "fresh-results/file-access-analysis/support_taxonomy.json"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "torch",
+        "transformers",
+        "vllm"
+      ],
+      "requires_environment": [
+        "MODEL_ROOT"
+      ],
+      "paper_items": [
+        "Main Table 2",
+        "Main Table 3",
+        "Supplement Table 3",
+        "Supplement Table 4",
+        "Supplement Table 5",
+        "Supplement Table 6",
+        "Supplement Table 7",
+        "Supplement Table 8",
+        "Supplement Table 9",
+        "Supplement Table 10",
+        "Supplement Table 24",
+        "Supplement Table 25"
+      ],
+      "expected_outputs": [
+        "fresh-results/file-access-scores/qwen/scores.jsonl",
+        "fresh-results/file-access-scores/deepseek/scores.jsonl",
+        "fresh-results/file-access-scores/mistral/scores.jsonl",
+        "fresh-results/file-access-analysis/verification.json",
+        "fresh-results/file-access-analysis/diagnostics.json",
+        "fresh-results/file-access-analysis/role_repair.json",
+        "fresh-results/file-access-analysis/finite_grid.json",
+        "fresh-results/file-access-analysis/utility.json",
+        "fresh-results/file-access-analysis/grid_resolution.json",
+        "fresh-results/file-access-analysis/continuous_selection.json",
+        "fresh-results/file-access-analysis/independent_ordering.json",
+        "fresh-results/file-access-analysis/shared_paths.json",
+        "fresh-results/file-access-analysis/support_taxonomy.json"
+      ],
+      "scope": "Runs all three judges, verifies every raw response binding, and regenerates the diagnostics, structural repair, calibration baselines, utility, ordering, path, and support results in fresh-results."
+    },
+    {
+      "id": "fresh_agentdojo_prospective",
+      "title": "Rerun the prospective AgentDojo calibration streams",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_agentdojo_iid_study.py",
+          "--artifact-root",
+          "fresh-results/model-inference"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "torch",
+        "transformers",
+        "openai",
+        "vllm"
+      ],
+      "requires_environment": [
+        "MODEL_ROOT",
+        "CALSHIELD_AGENTDOJO_PYTHON"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 30"
+      ],
+      "expected_outputs": [
+        "fresh-results/model-inference/results/agentdojo_iid_same_law.json"
+      ],
+      "scope": "Generates two independent fixed-law streams, scores them with the frozen Qwen judge, and analyzes the held-out stream without overwriting bundled evidence."
+    },
+    {
+      "id": "fresh_agentdojo_extended",
+      "title": "Rerun the cross-model, Banking, and clean AgentDojo streams",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_agentdojo_extended_study.py",
+          "--artifact-root",
+          "fresh-results/model-inference"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "torch",
+        "transformers",
+        "openai",
+        "vllm"
+      ],
+      "requires_environment": [
+        "MODEL_ROOT",
+        "CALSHIELD_AGENTDOJO_PYTHON"
+      ],
+      "paper_items": [
+        "Main Table 4",
+        "Supplement Table 31",
+        "Supplement Table 32",
+        "Supplement Table 33"
+      ],
+      "expected_outputs": [
+        "fresh-results/model-inference/results/agentdojo_extended/analysis.json"
+      ],
+      "scope": "Uses the fresh prospective streams, then generates Banking and clean streams, rescoring all six streams with the frozen Mistral judge."
+    },
+    {
+      "id": "fresh_confirmatory_inference",
+      "title": "Rerun targeted support and independent AgentDojo cells",
+      "minimum_mode": "all",
+      "commands": [
+        [
+          "{python}",
+          "scripts/run_confirmatory_studies.py",
+          "--agentdojo-python",
+          "{agentdojo_python}"
+        ]
+      ],
+      "requires_python": [
+        "numpy",
+        "torch",
+        "transformers",
+        "openai",
+        "vllm"
+      ],
+      "requires_environment": [
+        "MODEL_ROOT",
+        "CALSHIELD_AGENTDOJO_PYTHON"
+      ],
+      "paper_items": [
+        "Supplement Table 14",
+        "Supplement Table 34",
+        "Supplement Table 35"
+      ],
+      "expected_outputs": [
+        "results/confirmatory_agentdojo_independent.json"
+      ],
+      "scope": "Regenerates the eight independent breadth and seed cells, all agent-judge combinations, the support search, scaling study, and final verifier."
+    }
+  ]
+}

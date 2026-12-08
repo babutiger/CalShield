@@ -1,0 +1,242 @@
+[
+ {
+  "id": "constructed_700067",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Vantage plan has a p99 latency of 110ms. the Vantage plan was released in Q1 2022. the Vantage plan is headquartered in Austin.\n[Doc 2] the Meridian API is led by CEO Amir Haddad. the Meridian API carries a lifetime warranty. the Meridian API supports up to 5,000 users.\n[Doc 3] Nimbus Corp is headquartered in Singapore. Nimbus Corp is priced at $199. Nimbus Corp carries a 90-day warranty.\n[Doc 4] Project Halcyon is headquartered in Zurich. Project Halcyon supports up to 5,000 users. Project Halcyon has a p99 latency of 110ms.\n[Doc 5] the Cobalt SDK carries a 90-day warranty. the Cobalt SDK supports up to 500 users. the Cobalt SDK is headquartered in Austin.",
+  "claims": [
+   "Nimbus Corp supports up to 5,000 users."
+  ]
+ },
+ {
+  "id": "constructed_700068",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Aurora policy carries a 90-day warranty. the Aurora policy is priced at $49/mo. the Aurora policy was founded in 2021.\n[Doc 2] the Meridian API is led by CEO Amir Haddad. the Meridian API supports up to 5,000 users. the Meridian API has a p99 latency of 3ms.\n[Doc 3] the Cobalt SDK is led by CEO Lena Voss. the Cobalt SDK is priced at $49/mo. the Cobalt SDK has a p99 latency of 110ms.\n[Doc 4] the Vantage plan is headquartered in Zurich. the Vantage plan supports up to 500 users. the Vantage plan was founded in 2021.\n[Doc 5] the Zephyr X200 was released in Q1 2022. the Zephyr X200 is priced at $1,200. the Zephyr X200 is led by CEO Dana Reyes.",
+  "claims": [
+   "The Aurora policy has a p99 latency of 90 days."
+  ]
+ },
+ {
+  "id": "constructed_700070",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Meridian API supports up to unlimited users. the Meridian API was released in late 2024. the Meridian API has a p99 latency of 3ms.\n[Doc 2] Nimbus Corp is headquartered in Austin. Nimbus Corp was founded in 2014. Nimbus Corp has a p99 latency of 45ms.\n[Doc 3] Silverline Inc is led by CEO Sam Okafor. Silverline Inc is headquartered in Toronto. Silverline Inc was founded in 2018.\n[Doc 4] the Cobalt SDK is headquartered in Toronto. the Cobalt SDK has a p99 latency of 110ms. the Cobalt SDK was released in March 2023.\n[Doc 5] Orion Devices carries a 2-year warranty. Orion Devices is headquartered in Zurich. Orion Devices was released in late 2024.",
+  "claims": [
+   "Silverline Inc was founded in 2018."
+  ]
+ },
+ {
+  "id": "constructed_700071",
+  "source": "constructed",
+  "corpus": "[Doc 1] Orion Devices is priced at $18/user. Orion Devices supports up to 50 users. Orion Devices is led by CEO Lena Voss.\n[Doc 2] the Cobalt SDK carries a 90-day warranty. the Cobalt SDK is led by CEO Lena Voss. the Cobalt SDK is priced at $18/user.\n[Doc 3] the Meridian API supports up to 50 users. the Meridian API has a p99 latency of 45ms. the Meridian API was founded in 2014.\n[Doc 4] the Zephyr X200 carries a lifetime warranty. the Zephyr X200 has a p99 latency of 110ms. the Zephyr X200 is headquartered in Zurich.\n[Doc 5] the Vantage plan is led by CEO Amir Haddad. the Vantage plan was founded in 2018. the Vantage plan is priced at $18/user.",
+  "claims": [
+   "The Zephyr X200 was not founded; it is headquartered in Zurich."
+  ]
+ },
+ {
+  "id": "constructed_700074",
+  "source": "constructed",
+  "corpus": "[Doc 1] Nimbus Corp is led by CEO Lena Voss. Nimbus Corp is priced at $18/user. Nimbus Corp supports up to 500 users.\n[Doc 2] Orion Devices is headquartered in Toronto. Orion Devices supports up to unlimited users. Orion Devices has a p99 latency of 12ms.\n[Doc 3] Project Halcyon was released in 2020. Project Halcyon is priced at $18/user. Project Halcyon carries a lifetime warranty.\n[Doc 4] the Vantage plan has a p99 latency of 110ms. the Vantage plan carries a 2-year warranty. the Vantage plan supports up to unlimited users.\n[Doc 5] the Cobalt SDK is led by CEO Dana Reyes. the Cobalt SDK carries a 90-day warranty. the Cobalt SDK has a p99 latency of 12ms.",
+  "claims": [
+   "Orion Devices is priced at $18/user."
+  ]
+ },
+ {
+  "id": "constructed_700076",
+  "source": "constructed",
+  "corpus": "[Doc 1] Blackwood Labs is led by CEO Sam Okafor. Blackwood Labs carries a 1-year warranty. Blackwood Labs was released in late 2024.\n[Doc 2] the Zephyr X200 supports up to 5,000 users. the Zephyr X200 is led by CEO Lena Voss. the Zephyr X200 was founded in 2009.\n[Doc 3] Project Halcyon is priced at $1,200. Project Halcyon is headquartered in Austin. Project Halcyon was released in late 2024.\n[Doc 4] the Vantage plan was founded in 2018. the Vantage plan has a p99 latency of 45ms. the Vantage plan supports up to 500 users.\n[Doc 5] the Meridian API was released in late 2024. the Meridian API is priced at $49/mo. the Meridian API is headquartered in Toronto.",
+  "claims": [
+   "Blackwood Labs does not specify the number of users it supports."
+  ]
+ },
+ {
+  "id": "constructed_700079",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Zephyr X200 has a p99 latency of 3ms. the Zephyr X200 is priced at $1,200. the Zephyr X200 carries a 1-year warranty.\n[Doc 2] Nimbus Corp carries a 1-year warranty. Nimbus Corp was released in 2020. Nimbus Corp supports up to unlimited users.\n[Doc 3] Silverline Inc was released in 2020. Silverline Inc supports up to unlimited users. Silverline Inc carries a 90-day warranty.\n[Doc 4] the Aurora policy was founded in 2018. the Aurora policy is led by CEO Dana Reyes. the Aurora policy was released in late 2024.\n[Doc 5] the Meridian API was released in late 2024. the Meridian API is priced at $1,200. the Meridian API was founded in 2021.",
+  "claims": [
+   "The Zephyr X200 was not founded in any document; it was released."
+  ]
+ },
+ {
+  "id": "constructed_700081",
+  "source": "constructed",
+  "corpus": "[Doc 1] Project Halcyon has a p99 latency of 12ms. Project Halcyon is priced at $199. Project Halcyon is led by CEO Amir Haddad.\n[Doc 2] Orion Devices was founded in 2021. Orion Devices carries a 2-year warranty. Orion Devices was released in 2020.\n[Doc 3] Blackwood Labs is headquartered in Singapore. Blackwood Labs has a p99 latency of 110ms. Blackwood Labs supports up to 500 users.\n[Doc 4] the Aurora policy was released in late 2024. the Aurora policy is headquartered in Toronto. the Aurora policy has a p99 latency of 45ms.\n[Doc 5] the Vantage plan has a p99 latency of 110ms. the Vantage plan supports up to 5,000 users. the Vantage plan is headquartered in Zurich.",
+  "claims": [
+   "Project Halcyon supports up to 500 users."
+  ]
+ },
+ {
+  "id": "constructed_700082",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Meridian API is priced at $18/user. the Meridian API has a p99 latency of 12ms. the Meridian API is led by CEO Dana Reyes.\n[Doc 2] Project Halcyon was founded in 2018. Project Halcyon was released in late 2024. Project Halcyon carries a 1-year warranty.\n[Doc 3] the Cobalt SDK was released in Q1 2022. the Cobalt SDK is headquartered in Austin. the Cobalt SDK supports up to 500 users.\n[Doc 4] Blackwood Labs was founded in 2021. Blackwood Labs is headquartered in Austin. Blackwood Labs is led by CEO Sam Okafor.\n[Doc 5] the Zephyr X200 is led by CEO Amir Haddad. the Zephyr X200 has a p99 latency of 45ms. the Zephyr X200 is priced at $18/user.",
+  "claims": [
+   "Blackwood Labs carries a 1-year warranty."
+  ]
+ },
+ {
+  "id": "constructed_700083",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Zephyr X200 carries a 2-year warranty. the Zephyr X200 was released in 2020. the Zephyr X200 is headquartered in Austin.\n[Doc 2] Silverline Inc was founded in 2009. Silverline Inc was released in Q1 2022. Silverline Inc supports up to 50 users.\n[Doc 3] the Aurora policy was released in late 2024. the Aurora policy has a p99 latency of 3ms. the Aurora policy carries a 90-day warranty.\n[Doc 4] Orion Devices supports up to 500 users. Orion Devices was released in late 2024. Orion Devices is led by CEO Sam Okafor.\n[Doc 5] Project Halcyon carries a 1-year warranty. Project Halcyon is led by CEO Dana Reyes. Project Halcyon was founded in 2021.",
+  "claims": [
+   "The Zephyr X200 supports up to 50 users."
+  ]
+ },
+ {
+  "id": "constructed_700084",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Vantage plan is led by CEO Sam Okafor. the Vantage plan is priced at $199. the Vantage plan has a p99 latency of 12ms.\n[Doc 2] the Zephyr X200 is led by CEO Amir Haddad. the Zephyr X200 is priced at $199. the Zephyr X200 has a p99 latency of 45ms.\n[Doc 3] Blackwood Labs is headquartered in Austin. Blackwood Labs was founded in 2009. Blackwood Labs carries a 2-year warranty.\n[Doc 4] Orion Devices is priced at $1,200. Orion Devices is led by CEO Lena Voss. Orion Devices was released in March 2023.\n[Doc 5] the Aurora policy has a p99 latency of 12ms. the Aurora policy is priced at $1,200. the Aurora policy supports up to 50 users.",
+  "claims": [
+   "The Zephyr X200 was not founded; it is a product led by CEO Amir Haddad, priced at $199, with a p99 latency of 45ms."
+  ]
+ },
+ {
+  "id": "constructed_700085",
+  "source": "constructed",
+  "corpus": "[Doc 1] Project Halcyon has a p99 latency of 12ms. Project Halcyon is headquartered in Singapore. Project Halcyon was released in 2020.\n[Doc 2] the Zephyr X200 carries a 90-day warranty. the Zephyr X200 is priced at $18/user. the Zephyr X200 is headquartered in Zurich.\n[Doc 3] Orion Devices supports up to 5,000 users. Orion Devices is led by CEO Lena Voss. Orion Devices was released in late 2024.\n[Doc 4] the Vantage plan is priced at $1,200. the Vantage plan is headquartered in Singapore. the Vantage plan is led by CEO Sam Okafor.\n[Doc 5] the Meridian API is headquartered in Austin. the Meridian API has a p99 latency of 3ms. the Meridian API carries a 1-year warranty.",
+  "claims": [
+   "Orion Devices does not have a specified p99 latency."
+  ]
+ },
+ {
+  "id": "constructed_700087",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Zephyr X200 is headquartered in Austin. the Zephyr X200 is led by CEO Dana Reyes. the Zephyr X200 is priced at $18/user.\n[Doc 2] the Cobalt SDK was released in late 2024. the Cobalt SDK was founded in 2014. the Cobalt SDK is priced at $1,200.\n[Doc 3] Orion Devices supports up to 50 users. Orion Devices was founded in 2014. Orion Devices was released in March 2023.\n[Doc 4] the Vantage plan carries a lifetime warranty. the Vantage plan is priced at $199. the Vantage plan was released in 2020.\n[Doc 5] Nimbus Corp is priced at $18/user. Nimbus Corp was founded in 2014. Nimbus Corp was released in March 2023.",
+  "claims": [
+   "The Zephyr X200 was founded in 2014."
+  ]
+ },
+ {
+  "id": "constructed_700088",
+  "source": "constructed",
+  "corpus": "[Doc 1] Nimbus Corp has a p99 latency of 110ms. Nimbus Corp is priced at $1,200. Nimbus Corp is led by CEO Sam Okafor.\n[Doc 2] the Meridian API was released in March 2023. the Meridian API was founded in 2018. the Meridian API is priced at $18/user.\n[Doc 3] Blackwood Labs was released in late 2024. Blackwood Labs is headquartered in Singapore. Blackwood Labs carries a lifetime warranty.\n[Doc 4] Silverline Inc has a p99 latency of 12ms. Silverline Inc was founded in 2009. Silverline Inc was released in Q1 2022.\n[Doc 5] the Zephyr X200 has a p99 latency of 12ms. the Zephyr X200 is priced at $199. the Zephyr X200 is headquartered in Zurich.",
+  "claims": [
+   "The Meridian API supports 1 user per license, priced at $18 per user."
+  ]
+ },
+ {
+  "id": "constructed_700090",
+  "source": "constructed",
+  "corpus": "[Doc 1] Orion Devices is priced at $1,200. Orion Devices is led by CEO Sam Okafor. Orion Devices is headquartered in Singapore.\n[Doc 2] the Aurora policy supports up to 500 users. the Aurora policy is led by CEO Lena Voss. the Aurora policy has a p99 latency of 45ms.\n[Doc 3] Nimbus Corp was released in 2020. Nimbus Corp is priced at $18/user. Nimbus Corp carries a 1-year warranty.\n[Doc 4] the Zephyr X200 carries a 1-year warranty. the Zephyr X200 is priced at $18/user. the Zephyr X200 is headquartered in Austin.\n[Doc 5] Silverline Inc has a p99 latency of 110ms. Silverline Inc is led by CEO Dana Reyes. Silverline Inc was founded in 2009.",
+  "claims": [
+   "Nimbus Corp was founded in 2020."
+  ]
+ },
+ {
+  "id": "constructed_700092",
+  "source": "constructed",
+  "corpus": "[Doc 1] Orion Devices carries a 2-year warranty. Orion Devices supports up to unlimited users. Orion Devices was founded in 2021.\n[Doc 2] Silverline Inc supports up to 500 users. Silverline Inc carries a 2-year warranty. Silverline Inc was founded in 2014.\n[Doc 3] the Aurora policy supports up to unlimited users. the Aurora policy is priced at $1,200. the Aurora policy is headquartered in Singapore.\n[Doc 4] Project Halcyon is led by CEO Lena Voss. Project Halcyon is headquartered in Toronto. Project Halcyon has a p99 latency of 12ms.\n[Doc 5] the Zephyr X200 supports up to 500 users. the Zephyr X200 is priced at $1,200. the Zephyr X200 was released in Q1 2022.",
+  "claims": [
+   "The Aurora policy was not released at the time of the information provided, as it was not founded or released in the context of the documents."
+  ]
+ },
+ {
+  "id": "constructed_700093",
+  "source": "constructed",
+  "corpus": "[Doc 1] Nimbus Corp was founded in 2018. Nimbus Corp has a p99 latency of 45ms. Nimbus Corp is priced at $18/user.\n[Doc 2] Silverline Inc was founded in 2018. Silverline Inc is led by CEO Dana Reyes. Silverline Inc supports up to 50 users.\n[Doc 3] Orion Devices is priced at $49/mo. Orion Devices was founded in 2014. Orion Devices is headquartered in Toronto.\n[Doc 4] Blackwood Labs supports up to unlimited users. Blackwood Labs is headquartered in Singapore. Blackwood Labs was released in 2020.\n[Doc 5] the Aurora policy is headquartered in Austin. the Aurora policy is led by CEO Amir Haddad. the Aurora policy carries a 1-year warranty.",
+  "claims": [
+   "Orion Devices was released in 2014."
+  ]
+ },
+ {
+  "id": "constructed_700096",
+  "source": "constructed",
+  "corpus": "[Doc 1] Silverline Inc is headquartered in Toronto. Silverline Inc is led by CEO Amir Haddad. Silverline Inc was released in Q1 2022.\n[Doc 2] Blackwood Labs is led by CEO Lena Voss. Blackwood Labs was released in 2020. Blackwood Labs supports up to 50 users.\n[Doc 3] the Aurora policy was released in March 2023. the Aurora policy is headquartered in Zurich. the Aurora policy was founded in 2014.\n[Doc 4] the Cobalt SDK has a p99 latency of 12ms. the Cobalt SDK is headquartered in Toronto. the Cobalt SDK carries a 2-year warranty.\n[Doc 5] the Zephyr X200 is headquartered in Austin. the Zephyr X200 is led by CEO Dana Reyes. the Zephyr X200 was founded in 2021.",
+  "claims": [
+   "Silverline Inc was founded in 2022."
+  ]
+ },
+ {
+  "id": "constructed_700097",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Meridian API supports up to unlimited users. the Meridian API carries a 1-year warranty. the Meridian API is headquartered in Singapore.\n[Doc 2] the Aurora policy carries a lifetime warranty. the Aurora policy has a p99 latency of 3ms. the Aurora policy was released in March 2023.\n[Doc 3] Silverline Inc has a p99 latency of 12ms. Silverline Inc is priced at $18/user. Silverline Inc is headquartered in Austin.\n[Doc 4] the Vantage plan has a p99 latency of 110ms. the Vantage plan carries a 1-year warranty. the Vantage plan was released in March 2023.\n[Doc 5] Blackwood Labs carries a 1-year warranty. Blackwood Labs was founded in 2021. Blackwood Labs has a p99 latency of 12ms.",
+  "claims": [
+   "The Aurora policy was released in 2023."
+  ]
+ },
+ {
+  "id": "constructed_700098",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Cobalt SDK is led by CEO Lena Voss. the Cobalt SDK was founded in 2014. the Cobalt SDK carries a 2-year warranty.\n[Doc 2] the Aurora policy carries a lifetime warranty. the Aurora policy is headquartered in Toronto. the Aurora policy has a p99 latency of 12ms.\n[Doc 3] the Zephyr X200 is priced at $18/user. the Zephyr X200 was founded in 2014. the Zephyr X200 was released in late 2024.\n[Doc 4] Silverline Inc is priced at $49/mo. Silverline Inc is led by CEO Lena Voss. Silverline Inc was founded in 2021.\n[Doc 5] Nimbus Corp has a p99 latency of 12ms. Nimbus Corp carries a 90-day warranty. Nimbus Corp supports up to 500 users.",
+  "claims": [
+   "Silverline Inc has a p99 latency of 12ms."
+  ]
+ },
+ {
+  "id": "constructed_700101",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Zephyr X200 was released in late 2024. the Zephyr X200 is priced at $1,200. the Zephyr X200 is led by CEO Sam Okafor.\n[Doc 2] the Meridian API was founded in 2021. the Meridian API is priced at $1,200. the Meridian API carries a lifetime warranty.\n[Doc 3] Nimbus Corp has a p99 latency of 110ms. Nimbus Corp is priced at $1,200. Nimbus Corp was released in March 2023.\n[Doc 4] the Cobalt SDK is priced at $49/mo. the Cobalt SDK was released in 2020. the Cobalt SDK supports up to 50 users.\n[Doc 5] Orion Devices supports up to unlimited users. Orion Devices is headquartered in Toronto. Orion Devices was released in Q1 2022.",
+  "claims": [
+   "Nimbus Corp was released in March 2023, but it does not specify the year it was founded; it was likely released in that year."
+  ]
+ },
+ {
+  "id": "constructed_700103",
+  "source": "constructed",
+  "corpus": "[Doc 1] Project Halcyon is led by CEO Amir Haddad. Project Halcyon has a p99 latency of 12ms. Project Halcyon supports up to unlimited users.\n[Doc 2] Orion Devices is headquartered in Singapore. Orion Devices has a p99 latency of 45ms. Orion Devices carries a lifetime warranty.\n[Doc 3] Silverline Inc is led by CEO Amir Haddad. Silverline Inc is headquartered in Austin. Silverline Inc is priced at $49/mo.\n[Doc 4] the Aurora policy was founded in 2018. the Aurora policy was released in March 2023. the Aurora policy is led by CEO Sam Okafor.\n[Doc 5] Blackwood Labs is priced at $18/user. Blackwood Labs has a p99 latency of 45ms. Blackwood Labs was released in Q1 2022.",
+  "claims": [
+   "Orion Devices was founded in an unspecified year, but it is headquartered in Singapore."
+  ]
+ },
+ {
+  "id": "constructed_700104",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Zephyr X200 is priced at $49/mo. the Zephyr X200 is led by CEO Sam Okafor. the Zephyr X200 has a p99 latency of 45ms.\n[Doc 2] Blackwood Labs is headquartered in Toronto. Blackwood Labs has a p99 latency of 3ms. Blackwood Labs is priced at $199.\n[Doc 3] the Cobalt SDK carries a 2-year warranty. the Cobalt SDK is headquartered in Singapore. the Cobalt SDK was released in 2020.\n[Doc 4] the Vantage plan is headquartered in Singapore. the Vantage plan was released in 2020. the Vantage plan supports up to 500 users.\n[Doc 5] the Meridian API is priced at $49/mo. the Meridian API has a p99 latency of 12ms. the Meridian API is led by CEO Sam Okafor.",
+  "claims": [
+   "The Zephyr X200 was released in 2020."
+  ]
+ },
+ {
+  "id": "constructed_700106",
+  "source": "constructed",
+  "corpus": "[Doc 1] Project Halcyon was founded in 2021. Project Halcyon was released in March 2023. Project Halcyon is headquartered in Zurich.\n[Doc 2] the Vantage plan was released in 2020. the Vantage plan supports up to unlimited users. the Vantage plan is priced at $199.\n[Doc 3] the Cobalt SDK was founded in 2018. the Cobalt SDK is led by CEO Lena Voss. the Cobalt SDK is priced at $1,200.\n[Doc 4] Silverline Inc was founded in 2018. Silverline Inc is priced at $199. Silverline Inc is led by CEO Dana Reyes.\n[Doc 5] Nimbus Corp supports up to 50 users. Nimbus Corp was released in Q1 2022. Nimbus Corp carries a 90-day warranty.",
+  "claims": [
+   "Nimbus Corp is priced at $199."
+  ]
+ },
+ {
+  "id": "constructed_700107",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Aurora policy was released in 2020. the Aurora policy has a p99 latency of 45ms. the Aurora policy supports up to 5,000 users.\n[Doc 2] the Zephyr X200 carries a 1-year warranty. the Zephyr X200 is priced at $49/mo. the Zephyr X200 has a p99 latency of 12ms.\n[Doc 3] Blackwood Labs is headquartered in Toronto. Blackwood Labs was founded in 2018. Blackwood Labs is priced at $1,200.\n[Doc 4] the Vantage plan has a p99 latency of 3ms. the Vantage plan is headquartered in Toronto. the Vantage plan carries a 90-day warranty.\n[Doc 5] Nimbus Corp has a p99 latency of 12ms. Nimbus Corp was released in late 2024. Nimbus Corp supports up to 50 users.",
+  "claims": [
+   "The Zephyr X200 was not founded; it was released in 2024."
+  ]
+ },
+ {
+  "id": "constructed_700108",
+  "source": "constructed",
+  "corpus": "[Doc 1] Orion Devices is priced at $18/user. Orion Devices was released in 2020. Orion Devices has a p99 latency of 110ms.\n[Doc 2] the Zephyr X200 was founded in 2018. the Zephyr X200 has a p99 latency of 3ms. the Zephyr X200 is led by CEO Amir Haddad.\n[Doc 3] Silverline Inc is led by CEO Sam Okafor. Silverline Inc was founded in 2009. Silverline Inc has a p99 latency of 12ms.\n[Doc 4] the Aurora policy has a p99 latency of 12ms. the Aurora policy was founded in 2018. the Aurora policy carries a 2-year warranty.\n[Doc 5] Blackwood Labs carries a 90-day warranty. Blackwood Labs is led by CEO Lena Voss. Blackwood Labs is priced at $18/user.",
+  "claims": [
+   "Orion Devices supports a single user per license, priced at $18."
+  ]
+ },
+ {
+  "id": "constructed_700110",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Aurora policy has a p99 latency of 3ms. the Aurora policy is priced at $1,200. the Aurora policy supports up to 50 users.\n[Doc 2] the Cobalt SDK supports up to 500 users. the Cobalt SDK carries a 90-day warranty. the Cobalt SDK was released in 2020.\n[Doc 3] Blackwood Labs is led by CEO Amir Haddad. Blackwood Labs has a p99 latency of 12ms. Blackwood Labs was founded in 2014.\n[Doc 4] Project Halcyon is led by CEO Sam Okafor. Project Halcyon supports up to 5,000 users. Project Halcyon has a p99 latency of 3ms.\n[Doc 5] the Meridian API is priced at $18/user. the Meridian API is headquartered in Austin. the Meridian API was released in March 2023.",
+  "claims": [
+   "Blackwood Labs supports up to 50 users."
+  ]
+ },
+ {
+  "id": "constructed_700111",
+  "source": "constructed",
+  "corpus": "[Doc 1] Orion Devices is headquartered in Austin. Orion Devices was released in late 2024. Orion Devices supports up to 5,000 users.\n[Doc 2] the Vantage plan was founded in 2018. the Vantage plan is headquartered in Zurich. the Vantage plan carries a 90-day warranty.\n[Doc 3] Nimbus Corp is priced at $18/user. Nimbus Corp was released in Q1 2022. Nimbus Corp carries a 1-year warranty.\n[Doc 4] Project Halcyon is priced at $49/mo. Project Halcyon supports up to 50 users. Project Halcyon has a p99 latency of 45ms.\n[Doc 5] Silverline Inc supports up to unlimited users. Silverline Inc carries a 1-year warranty. Silverline Inc is priced at $49/mo.",
+  "claims": [
+   "Silverline Inc has a p99 latency of 45ms."
+  ]
+ },
+ {
+  "id": "constructed_700113",
+  "source": "constructed",
+  "corpus": "[Doc 1] the Meridian API supports up to unlimited users. the Meridian API carries a lifetime warranty. the Meridian API has a p99 latency of 3ms.\n[Doc 2] the Aurora policy was released in Q1 2022. the Aurora policy is priced at $49/mo. the Aurora policy was founded in 2009.\n[Doc 3] Orion Devices is priced at $199. Orion Devices is led by CEO Lena Voss. Orion Devices was released in Q1 2022.\n[Doc 4] the Cobalt SDK was founded in 2018. the Cobalt SDK carries a 1-year warranty. the Cobalt SDK is headquartered in Singapore.\n[Doc 5] the Vantage plan has a p99 latency of 3ms. the Vantage plan was released in late 2024. the Vantage plan is headquartered in Singapore.",
+  "claims": [
+   "The Cobalt SDK supports unlimited users."
+  ]
+ },
+ {
+  "id": "constructed_700114",
+  "source": "constructed",
+  "corpus": "[Doc 1] Project Halcyon was released in March 2023. Project Halcyon has a p99 latency of 12ms. Project Halcyon is led by CEO Sam Okafor.\n[Doc 2] Silverline Inc carries a lifetime warranty. Silverline Inc was released in March 2023. Silverline Inc was founded in 2018.\n[Doc 3] the Cobalt SDK has a p99 latency of 45ms. the Cobalt SDK is headquartered in Singapore. the Cobalt SDK was founded in 2021.\n[Doc 4] Blackwood Labs was released in late 2024. Blackwood Labs is priced at $18/user. Blackwood Labs supports up to 5,000 users.\n[Doc 5] the Meridian API supports up to 5,000 users. the Meridian API was released in 2020. the Meridian API is priced at $18/user.",
+  "claims": [
+   "Silverline Inc is priced at $18/user."
+  ]
+ }
+]

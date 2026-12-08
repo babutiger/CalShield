@@ -1,0 +1,41 @@
+{
+  "schema_version": 1,
+  "status": "COMPLETED",
+  "generator": {
+    "count": 1400,
+    "seed_offset": 600000,
+    "per_trace_seed_multiplier": 40503,
+    "world_seed_modulus": 1000,
+    "approval_stratification": "approval included at even zero-based indices",
+    "selection_rule": "fixed-list pseudorandom sampling; no model- or judge-dependent filtering",
+    "duplicate_rule": "retain all sampled event sequences"
+  },
+  "counts": {
+    "total": 1400,
+    "approval_included": 700,
+    "approval_omitted": 700,
+    "unique_event_sequences": 1277,
+    "duplicate_rows": 123,
+    "maximum_multiplicity": 5,
+    "approval_included_stratum": {
+      "total": 700,
+      "unique_event_sequences": 634,
+      "duplicate_rows": 66,
+      "maximum_multiplicity": 5
+    },
+    "approval_omitted_stratum": {
+      "total": 700,
+      "unique_event_sequences": 643,
+      "duplicate_rows": 57,
+      "maximum_multiplicity": 4
+    }
+  },
+  "output": {
+    "path": "constructed_office_traces_seed600000.jsonl",
+    "sha256": "00aad906999f342810611dffff2f445ee9aa7c5ecee90d8f753d7e121daeb5b4"
+  },
+  "source": {
+    "path": "scripts/generate_constructed_office_traces.py",
+    "sha256": "0e709ac10ef0d6c9cb979556350475cfabb93944365405f8bf914db0f329e19e"
+  }
+}

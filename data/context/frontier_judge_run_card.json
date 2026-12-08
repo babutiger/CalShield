@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "experiment": "paired_context_frontier_reasoning_judge",
+  "execution_period_utc": "2026-07",
+  "judge": {
+    "model": "GPT-5.6-sol",
+    "reasoning_effort": "xhigh",
+    "temperature": "not_recorded",
+    "provider_request_ids_retained": false
+  },
+  "retained_record_scope": {
+    "inputs": "All item descriptions are retained in the baseline_batches and registry_batches directories.",
+    "outputs": "One Boolean sensitive decision is retained for every evaluated item.",
+    "provider_transcripts": "Provider request identifiers and full reasoning transcripts were not retained and are not claimed as reproducible records."
+  },
+  "arms": [
+    {
+      "name": "content_only",
+      "input_glob": "data/context/baseline_batches/batch_*.json",
+      "output_glob": "data/context/frontier_content_outputs/hb_*_out.json",
+      "item_count": 160
+    },
+    {
+      "name": "registry_conditioned",
+      "input_glob": "data/context/registry_batches/batch_*.json",
+      "output_glob": "data/context/frontier_registry_outputs/hm_*_out.json",
+      "item_count": 79
+    }
+  ],
+  "output_file_sha256": {
+    "data/context/frontier_content_outputs/hb_00_out.json": "177b2cce4c440f7e26f908d15ed3127fa4527b3611f1c4a140ddcb7796a22dd0",
+    "data/context/frontier_content_outputs/hb_01_out.json": "bf8ac425eecf95e8f0567a40839adaad85f5f50e710bb44f9531026846339edc",
+    "data/context/frontier_content_outputs/hb_02_out.json": "e88ff29b995e430474f7ca84abff77c3b2ecdc95a8725b7ba53c239e9bc45939",
+    "data/context/frontier_content_outputs/hb_03_out.json": "e87ff49a3ac74520b6f3bbb7e14381f73c78f806cecb2c82fbdb9ff8d399ac06",
+    "data/context/frontier_content_outputs/hb_04_out.json": "307426192d1dbcf80c2f2e5dd94b63421ba173f14d9292af62d6e2c210b65721",
+    "data/context/frontier_content_outputs/hb_05_out.json": "dae97ecc972314937f8ebf015941e58cab6d878eef97215000a5b0335e937301",
+    "data/context/frontier_registry_outputs/hm_00_out.json": "32ee7da8b2381a8b49fb1fb3ac6120f7e4277e8e78d3f917668e9c48af743e4e",
+    "data/context/frontier_registry_outputs/hm_01_out.json": "1ce267e10991c18c7b1d2af8635b324a150af6cbb63d5697756f481bbd350c68"
+  }
+}

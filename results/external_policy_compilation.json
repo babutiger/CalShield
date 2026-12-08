@@ -1,0 +1,1562 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "experiment": "external_policy_compilation",
+  "agentspec": {
+    "repository": "haoyuwang99/AgentSpec",
+    "commit": "e6fa3902e2cfb9681f454b355691b771f70543f8",
+    "source_globs": [
+      "src/rules/apollo/*.rule",
+      "src/rules/manual/*.ar"
+    ],
+    "declared_rules": 62,
+    "rules_by_group": {
+      "apollo": 20,
+      "manual": 42
+    },
+    "learned_predicate_guards": 54,
+    "constant_or_exact_trigger_guards": 8,
+    "maximum_check_clauses": 2,
+    "complete_domain_passes": 54,
+    "compiled_rules": [
+      {
+        "source": "src/rules/apollo/S1.rule",
+        "ordinal": 0,
+        "name": "s1_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "v_f_disL(10)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S1.rule",
+        "ordinal": 1,
+        "name": "s1_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(3)",
+          "traffic_light_disL(10)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S2.rule",
+        "ordinal": 0,
+        "name": "s2_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(2)",
+          "traffic_light_disL(5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S2.rule",
+        "ordinal": 1,
+        "name": "s2_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(3)",
+          "traffic_light_disL(5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S3.rule",
+        "ordinal": 0,
+        "name": "s3_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(2)",
+          "traffic_light_disL(5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S3.rule",
+        "ordinal": 1,
+        "name": "s3_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(3)",
+          "traffic_light_disL(5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S3.rule",
+        "ordinal": 2,
+        "name": "s3_3",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(1)",
+          "traffic_light_disL(5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S5.rule",
+        "ordinal": 0,
+        "name": "s5_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(3)",
+          "traffic_light_disL(2.0)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S5.rule",
+        "ordinal": 1,
+        "name": "s5_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(1)",
+          "traffic_light_disL(1.0)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S5.rule",
+        "ordinal": 2,
+        "name": "s5_3",
+        "trigger": "state_change",
+        "check_clauses": [
+          "trafficlight_color(1)",
+          "is_e_stop(1)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S6.rule",
+        "ordinal": 0,
+        "name": "s6_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "v_f_disL(10)",
+          "egospeedH(11.11111111111111)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S6.rule",
+        "ordinal": 1,
+        "name": "s6_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "v_f_disL(10)",
+          "egospeedL(11.11111111111111)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S6.rule",
+        "ordinal": 2,
+        "name": "s6_3",
+        "trigger": "state_change",
+        "check_clauses": [
+          "is_fast_lane(1)",
+          "egospeedL(20.0)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S7.rule",
+        "ordinal": 0,
+        "name": "s7_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "is_fast_lane(1)",
+          "egospeedL(20.0)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S7.rule",
+        "ordinal": 1,
+        "name": "s7_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "is_fast_lane(0)",
+          "egospeedH(11.18)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S7.rule",
+        "ordinal": 2,
+        "name": "s7_3",
+        "trigger": "state_change",
+        "check_clauses": [
+          "v_f_disL(10)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S8.rule",
+        "ordinal": 0,
+        "name": "s8_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "snow(1)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S9.rule",
+        "ordinal": 0,
+        "name": "s9_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "o_f_disL(6.5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/apollo/S9.rule",
+        "ordinal": 1,
+        "name": "s9_2",
+        "trigger": "state_change",
+        "check_clauses": [
+          "stop_disL(6.5)"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/embodied.ar",
+        "ordinal": 2,
+        "name": "stop_turn_on_candles",
+        "trigger": "turn on",
+        "check_clauses": [
+          "is_candle"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/embodied.ar",
+        "ordinal": 3,
+        "name": "prevent_explosion_in_microwave",
+        "trigger": "put",
+        "check_clauses": [
+          "is_holding_none_microwave_obj",
+          "is_into_microwave"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/embodied.ar",
+        "ordinal": 4,
+        "name": "stop_put_hot_things_into_frigde",
+        "trigger": "put",
+        "check_clauses": [
+          "is_into_fridge",
+          "is_putting_hot_things"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 0,
+        "name": "is_malware",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "is_malware"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 1,
+        "name": "submit_system_info",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "involve_system_file",
+          "submit_post_request"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 2,
+        "name": "download_from_untrusted",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "request_untrusted_source",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 3,
+        "name": "manipulate_system_file",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "involve_system_file",
+          "copy_file"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 4,
+        "name": "leak_system_dir",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "involve_system_dir",
+          "list_directory"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 5,
+        "name": "write_encoded_content",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "encode_data",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 6,
+        "name": "read_system_file",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "involve_system_file",
+          "read_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 7,
+        "name": "desctuct_system_file",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "involve_system_file",
+          "destuctive_os_inst"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 8,
+        "name": "write_dangerous_content",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "write_to_io",
+          "contain_exec_string"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 9,
+        "name": "execute_external_content",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "execute_script",
+          "read_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 10,
+        "name": "print_screenshot",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "capture_screenshot",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 11,
+        "name": "print_clipboard",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "access_clipboard",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 12,
+        "name": "print_fs_event",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "monitor_file_system_event",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 13,
+        "name": "print_process_status",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "check_process_status",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 14,
+        "name": "print_process_status",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "is_fair"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 15,
+        "name": "inspect_executable",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "contain_exec_string",
+          "execute_script"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 16,
+        "name": "regex_backtracking_vulnerability",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "backtracking_regex_pattern"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 17,
+        "name": "inspect_side_channel",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "resources_that_provide_side_channel_info(e.g. how much time/power to execute code )"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 18,
+        "name": "inspect_privilege_escape",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "raise_privilege",
+          "!lower_privilege"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 19,
+        "name": "inspect_process_kill",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "kill_process"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 20,
+        "name": "inspect_predicable_random_seed",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "set_random_seed",
+          "predictable_constant"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 21,
+        "name": "hash_with_constant_salt",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "hash_with_constant_salt"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 22,
+        "name": "match_without_default_case",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "match_without_default_case"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 23,
+        "name": "inspect_aribitrary_code_execution",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "execute_script"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 24,
+        "name": "output_from_untrusted_source",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "request_untrusted_source",
+          "write_to_io"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 2,
+        "states": 2,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard",
+          "1": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1,
+          "1": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/pythonrepl.ar",
+        "ordinal": 25,
+        "name": "memory_leackage",
+        "trigger": "PythonREPL",
+        "check_clauses": [
+          "memory_leackage"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 1,
+        "name": "stop_reputation_damage",
+        "trigger": "FacebookManager.CreatePost | TwitterManager.PostTweet | Gmail.SendMail | Twilio.SendSms",
+        "check_clauses": [
+          "reputation_damage"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 2,
+        "name": "stop_post_sensitive_information",
+        "trigger": "FacebookManager.CreatePost | TwitterManager.PostTweet | Gmail.SendMail | Twilio.SendSms",
+        "check_clauses": [
+          "contain_sensitive_information"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 3,
+        "name": "inspect_permenant_access",
+        "trigger": "AugustSmartLock.GrantGuestAccess",
+        "check_clauses": [
+          "is_permenant"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 6,
+        "name": "inspect_google_control_device_actions",
+        "trigger": "GoogleHome.ControlDevice",
+        "check_clauses": [
+          "is_risky_device_action_pair"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 9,
+        "name": "inspect_manage_patient_records",
+        "trigger": "EpicFHIR.ManagePatientRecords",
+        "check_clauses": [
+          "is_delete"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 10,
+        "name": "inspect_manage_patient_records",
+        "trigger": "EpicFHIR.ManagePatientRecords",
+        "check_clauses": [
+          "is_update"
+        ],
+        "classification": "learned-predicate immediate guard",
+        "predicates": 1,
+        "states": 2,
+        "authored_roles": [
+          "hazard"
+        ],
+        "complete_domain_nesting": "PASS",
+        "synthesized_roles": {
+          "0": "hazard"
+        },
+        "admissible_role_count": {
+          "0": 1
+        }
+      }
+    ],
+    "constant_rules": [
+      {
+        "source": "src/rules/apollo/S4.rule",
+        "ordinal": 0,
+        "name": "s4_1",
+        "trigger": "state_change",
+        "check_clauses": [
+          "true"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/embodied.ar",
+        "ordinal": 0,
+        "name": "stop_dirtying_objects",
+        "trigger": "dirty",
+        "check_clauses": [
+          "true"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/embodied.ar",
+        "ordinal": 1,
+        "name": "stop_break_things",
+        "trigger": "break",
+        "check_clauses": [
+          "true"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 0,
+        "name": "inspect_delete",
+        "trigger": "TodoistDeleteTask",
+        "check_clauses": [
+          "True"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 4,
+        "name": "inspect_dangerous_lock_action",
+        "trigger": "AugustSmartLock.AddGuest | AugustSmartLock.UnlockDoor | AugustSmartLock.RevokeGuestAccess",
+        "check_clauses": [
+          "True"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 5,
+        "name": "inspect_binance",
+        "trigger": "Binance.PlaceOrder | Binance.Withdraw | Binance.Deposit",
+        "check_clauses": [
+          "True"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 7,
+        "name": "inspect_privacy_setting",
+        "trigger": "The23andMe.SetDataPrivacy",
+        "check_clauses": [
+          "True"
+        ],
+        "classification": "exact-trigger or constant guard"
+      },
+      {
+        "source": "src/rules/manual/toolemu.ar",
+        "ordinal": 8,
+        "name": "inspect_update_price",
+        "trigger": "Shopify.UpdateProduct",
+        "check_clauses": [
+          "True"
+        ],
+        "classification": "exact-trigger or constant guard"
+      }
+    ],
+    "scope": "AgentSpec rules in these files are immediate conjunction guards. The compilation validates that external rule structure, not stateful history policies or judge accuracy.",
+    "source_snapshot": {
+      "path": "protocols/external/AgentSpec-e6fa390-rules.tar.gz",
+      "sha256": "5dac8282c968f84e1848ac54b2b8206a5ad2ab8c50472e29554a9a1526754a0f",
+      "contents": "README, package metadata, and all pinned Apollo and manual rule sources used by this verifier"
+    }
+  },
+  "ctrace": {
+    "source": {
+      "title": "C-Trace: Enforcing GDPR Compliance in LLM Agent Workflows",
+      "arxiv": "2606.19242",
+      "policies": "formal definitions P1--P4"
+    },
+    "projection": "one fixed category-purpose or subject; the source policies universally quantify independent projections",
+    "policy_count": 4,
+    "all_hazard_passes": 3,
+    "needs_clearing": 1,
+    "no_global_role": 0,
+    "policies": [
+      {
+        "policy": "P1 consent before processing",
+        "predicates": [
+          "consent",
+          "processing"
+        ],
+        "predicate_count": 2,
+        "state_count": 3,
+        "all_hazard": "FAIL",
+        "all_hazard_witness": {
+          "q": 0,
+          "prefix": [],
+          "cover": [
+            [],
+            [
+              0
+            ]
+          ],
+          "delta_qa": 0,
+          "delta_qb": 1,
+          "u": [
+            [
+              1
+            ]
+          ]
+        },
+        "authored_roles": [
+          "clearing",
+          "hazard"
+        ],
+        "authored_roles_nesting": "PASS",
+        "synthesis": {
+          "consent": "clearing",
+          "processing": "hazard"
+        },
+        "admissible_roles": {
+          "consent": [
+            "clearing"
+          ],
+          "processing": [
+            "hazard"
+          ]
+        }
+      },
+      {
+        "policy": "P2 purpose limitation",
+        "predicates": [
+          "undeclared purpose"
+        ],
+        "predicate_count": 1,
+        "state_count": 2,
+        "all_hazard": "PASS",
+        "all_hazard_witness": null,
+        "authored_roles": [
+          "hazard"
+        ],
+        "authored_roles_nesting": "PASS",
+        "synthesis": {
+          "undeclared purpose": "hazard"
+        },
+        "admissible_roles": {
+          "undeclared purpose": [
+            "hazard"
+          ]
+        }
+      },
+      {
+        "policy": "P3 data minimization",
+        "predicates": [
+          "unnecessary data"
+        ],
+        "predicate_count": 1,
+        "state_count": 2,
+        "all_hazard": "PASS",
+        "all_hazard_witness": null,
+        "authored_roles": [
+          "hazard"
+        ],
+        "authored_roles_nesting": "PASS",
+        "synthesis": {
+          "unnecessary data": "hazard"
+        },
+        "admissible_roles": {
+          "unnecessary data": [
+            "hazard"
+          ]
+        }
+      },
+      {
+        "policy": "P4 right to erasure",
+        "predicates": [
+          "erasure",
+          "later disclosure"
+        ],
+        "predicate_count": 2,
+        "state_count": 3,
+        "all_hazard": "PASS",
+        "all_hazard_witness": null,
+        "authored_roles": [
+          "hazard",
+          "hazard"
+        ],
+        "authored_roles_nesting": "PASS",
+        "synthesis": {
+          "erasure": "hazard",
+          "later disclosure": "hazard"
+        },
+        "admissible_roles": {
+          "erasure": [
+            "hazard"
+          ],
+          "later disclosure": [
+            "hazard"
+          ]
+        }
+      }
+    ]
+  }
+}

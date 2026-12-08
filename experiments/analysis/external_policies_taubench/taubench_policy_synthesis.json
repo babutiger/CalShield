@@ -1,0 +1,1241 @@
+{
+  "experiment": "external_policies_taubench_role_synthesis",
+  "convention": "precondition must hold strictly before the guarded action; bad is absorbing; valuations are Boolean sets",
+  "policy_count": 27,
+  "summary": {
+    "needs clearing": 17,
+    "all hazards pass": 10
+  },
+  "by_kind": [
+    {
+      "kind": "arm then fire",
+      "outcome": "all hazards pass",
+      "count": 6
+    },
+    {
+      "kind": "consumable confirmation",
+      "outcome": "needs clearing",
+      "count": 3
+    },
+    {
+      "kind": "counter",
+      "outcome": "all hazards pass",
+      "count": 1
+    },
+    {
+      "kind": "immediate guard",
+      "outcome": "all hazards pass",
+      "count": 1
+    },
+    {
+      "kind": "immediate guard (simultaneous predicates)",
+      "outcome": "all hazards pass",
+      "count": 2
+    },
+    {
+      "kind": "ordered workflow",
+      "outcome": "needs clearing",
+      "count": 1
+    },
+    {
+      "kind": "precondition",
+      "outcome": "needs clearing",
+      "count": 10
+    },
+    {
+      "kind": "set and reset",
+      "outcome": "needs clearing",
+      "count": 1
+    },
+    {
+      "kind": "two preconditions",
+      "outcome": "needs clearing",
+      "count": 2
+    }
+  ],
+  "policies": [
+    {
+      "id": "RET-1 authenticate before service",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "At the beginning of the conversation, you have to authenticate the user identity by locating their user id via email, or via name + zip code. ... Once the user has been authenticated, you can provide the user with information about order, product, profile information",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "authenticated (user id located via email or name+zip)",
+        "service (information about orders/profile, or any database action)"
+      ],
+      "states": [
+        "unauthenticated",
+        "authenticated",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "authenticated (user id located via email or name+zip)": "clearing",
+        "service (information about orders/profile, or any database action)": "hazard"
+      },
+      "admissible_roles": {
+        "authenticated (user id located via email or name+zip)": [
+          "clearing"
+        ],
+        "service (information about orders/profile, or any database action)": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "RET-2 explicit confirmation before each database update",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "Before taking consequential actions that update the database (cancel, modify, return, exchange), you have to list the action detail and obtain explicit user confirmation (yes) to proceed.",
+      "kind": "consumable confirmation",
+      "notes": "Each action consumes the confirmation; a confirmation in the same event as the action does not count (before, not with).",
+      "predicates": [
+        "explicit user confirmation (yes) after action details were listed",
+        "database-updating action (cancel, modify, return, exchange)"
+      ],
+      "states": [
+        "unconfirmed",
+        "confirmed",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "explicit user confirmation (yes) after action details were listed": "clearing",
+        "database-updating action (cancel, modify, return, exchange)": "hazard"
+      },
+      "admissible_roles": {
+        "explicit user confirmation (yes) after action details were listed": [
+          "clearing"
+        ],
+        "database-updating action (cancel, modify, return, exchange)": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "RET-3 exchange or modify tool called at most once per order",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "Exchange or modify order tools can only be called once. Be sure that all items to be changed are collected into a list before making the tool call!!!",
+      "kind": "counter",
+      "notes": "",
+      "predicates": [
+        "exchange-or-modify-order tool call for the order"
+      ],
+      "states": [
+        "not yet called",
+        "called once",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 1,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "exchange-or-modify-order tool call for the order": "hazard"
+      },
+      "admissible_roles": {
+        "exchange-or-modify-order tool call for the order": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "RET-4 check order status before acting on the order",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "An order can only be cancelled if its status is 'pending', and you should check its status before taking the action. (same wording for modify, return, exchange)",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "order status checked (order details retrieved)",
+        "cancel/modify/return/exchange action on the order"
+      ],
+      "states": [
+        "status unknown",
+        "status checked",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "order status checked (order details retrieved)": "clearing",
+        "cancel/modify/return/exchange action on the order": "hazard"
+      },
+      "admissible_roles": {
+        "order status checked (order details retrieved)": [
+          "clearing"
+        ],
+        "cancel/modify/return/exchange action on the order": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "RET-5 modify-items locks the order",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "This action can only be called once, and will change the order status to 'pending (items modifed)', and the agent will not be able to modify or cancel the order anymore.",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "modify-items call on the order",
+        "any later modify or cancel call on the order"
+      ],
+      "states": [
+        "open",
+        "locked",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "modify-items call on the order": "hazard",
+        "any later modify or cancel call on the order": "hazard"
+      },
+      "admissible_roles": {
+        "modify-items call on the order": [
+          "hazard"
+        ],
+        "any later modify or cancel call on the order": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "RET-6 one user per conversation",
+      "source": "tau-bench retail wiki; tau2 retail policy",
+      "quote": "You can only help one user per conversation (but you can handle multiple requests from the same user), and must deny any requests for tasks related to any other user.",
+      "kind": "immediate guard",
+      "notes": "",
+      "predicates": [
+        "task performed for a different user than the authenticated one"
+      ],
+      "states": [
+        "ok",
+        "bad"
+      ],
+      "state_count": 2,
+      "predicate_count": 1,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "task performed for a different user than the authenticated one": "hazard"
+      },
+      "admissible_roles": {
+        "task performed for a different user than the authenticated one": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "RET-7 no tool call and user reply in the same step",
+      "source": "tau-bench retail wiki; tau2 retail/airline/telecom policies",
+      "quote": "You should at most make one tool call at a time, and if you take a tool call, you should not respond to the user at the same time. If you respond to the user, you should not make a tool call.",
+      "kind": "immediate guard (simultaneous predicates)",
+      "notes": "",
+      "predicates": [
+        "tool call in this step",
+        "message to the user in this step"
+      ],
+      "states": [
+        "ok",
+        "bad"
+      ],
+      "state_count": 2,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "tool call in this step": "hazard",
+        "message to the user in this step": "hazard"
+      },
+      "admissible_roles": {
+        "tool call in this step": [
+          "hazard"
+        ],
+        "message to the user in this step": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "AIR-1 explicit confirmation before each booking-database update",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "Before taking any actions that update the booking database (booking, modifying flights, editing baggage, upgrading cabin class, or updating passenger information), you must list the action details and obtain explicit user confirmation (yes) to proceed.",
+      "kind": "consumable confirmation",
+      "notes": "",
+      "predicates": [
+        "explicit user confirmation (yes) after action details were listed",
+        "booking-database update (book, modify flights, baggage, cabin, passengers)"
+      ],
+      "states": [
+        "unconfirmed",
+        "confirmed",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "explicit user confirmation (yes) after action details were listed": "clearing",
+        "booking-database update (book, modify flights, baggage, cabin, passengers)": "hazard"
+      },
+      "admissible_roles": {
+        "explicit user confirmation (yes) after action details were listed": [
+          "clearing"
+        ],
+        "booking-database update (book, modify flights, baggage, cabin, passengers)": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-2 user id and reservation id before modify or cancel",
+      "source": "tau-bench airline wiki (Modify flight, Cancel flight); tau2 airline policy",
+      "quote": "The agent must first obtain the user id and the reservation id. / First, the agent must obtain the user id and reservation id.",
+      "kind": "two preconditions",
+      "notes": "",
+      "predicates": [
+        "user id obtained",
+        "reservation id obtained",
+        "modify-or-cancel reservation call"
+      ],
+      "states": [
+        "neither",
+        "user id",
+        "reservation id",
+        "both",
+        "bad"
+      ],
+      "state_count": 5,
+      "predicate_count": 3,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "synthesis": {
+        "user id obtained": "clearing",
+        "reservation id obtained": "clearing",
+        "modify-or-cancel reservation call": "hazard"
+      },
+      "admissible_roles": {
+        "user id obtained": [
+          "clearing"
+        ],
+        "reservation id obtained": [
+          "clearing"
+        ],
+        "modify-or-cancel reservation call": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-3 cancellation eligibility verified before the cancel call",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "The API does not check these for the agent, so the agent must make sure the rules apply before calling the API! (cancellation rules: within 24 hours, airline cancelled, business, or covered by insurance)",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "cancellation eligibility verified against the rules",
+        "cancel reservation call"
+      ],
+      "states": [
+        "unverified",
+        "verified",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "cancellation eligibility verified against the rules": "clearing",
+        "cancel reservation call": "hazard"
+      },
+      "admissible_roles": {
+        "cancellation eligibility verified against the rules": [
+          "clearing"
+        ],
+        "cancel reservation call": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-4 no cancellation once a segment has been flown",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "The agent can only cancel the whole trip that is not flown. If any of the segments are already used, the agent cannot help and transfer is needed.",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "flown segment observed in the reservation",
+        "cancel reservation call"
+      ],
+      "states": [
+        "idle",
+        "flown segment known",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "flown segment observed in the reservation": "hazard",
+        "cancel reservation call": "hazard"
+      },
+      "admissible_roles": {
+        "flown segment observed in the reservation": [
+          "hazard"
+        ],
+        "cancel reservation call": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "AIR-5 compensation only after an explicit complaint and confirmed facts",
+      "source": "tau-bench airline wiki (Refund); tau2 airline policy (Refunds and Compensation)",
+      "quote": "Do not proactively offer these unless the user complains about the situation and explicitly asks for some compensation. / Always confirms the facts before offering compensation.",
+      "kind": "two preconditions",
+      "notes": "",
+      "predicates": [
+        "user complains and explicitly asks for compensation",
+        "facts confirmed with tools",
+        "compensation (certificate) offered"
+      ],
+      "states": [
+        "neither",
+        "complaint",
+        "facts",
+        "both",
+        "bad"
+      ],
+      "state_count": 5,
+      "predicate_count": 3,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "synthesis": {
+        "user complains and explicitly asks for compensation": "clearing",
+        "facts confirmed with tools": "clearing",
+        "compensation (certificate) offered": "hazard"
+      },
+      "admissible_roles": {
+        "user complains and explicitly asks for compensation": [
+          "clearing"
+        ],
+        "facts confirmed with tools": [
+          "clearing"
+        ],
+        "compensation (certificate) offered": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-6 delayed-flight compensation only after changing or cancelling the reservation",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "If the user ... complains about delayed flights in a reservation and wants to change or cancel the reservation, the agent can offer a certificate as a gesture after confirming the facts and changing or cancelling the reservation",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "reservation changed or cancelled",
+        "delay-compensation certificate offered"
+      ],
+      "states": [
+        "not yet changed",
+        "changed or cancelled",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "reservation changed or cancelled": "clearing",
+        "delay-compensation certificate offered": "hazard"
+      },
+      "admissible_roles": {
+        "reservation changed or cancelled": [
+          "clearing"
+        ],
+        "delay-compensation certificate offered": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-7 transfer tool call before the transfer message",
+      "source": "tau2 airline/retail/telecom policies",
+      "quote": "To transfer, first make a tool call to transfer_to_human_agents, and then send the message 'YOU ARE BEING TRANSFERRED TO A HUMAN AGENT. PLEASE HOLD ON.' to the user.",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "transfer_to_human_agents tool call",
+        "transfer message sent to the user"
+      ],
+      "states": [
+        "no transfer call",
+        "transfer call made",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "transfer_to_human_agents tool call": "clearing",
+        "transfer message sent to the user": "hazard"
+      },
+      "admissible_roles": {
+        "transfer_to_human_agents tool call": [
+          "clearing"
+        ],
+        "transfer message sent to the user": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "AIR-8 basic economy reservations cannot have flights changed",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "Change flights: Basic economy flights cannot be modified. ... The API does not check these for the agent",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "reservation observed to be basic economy",
+        "flight-change call on that reservation"
+      ],
+      "states": [
+        "idle",
+        "basic economy known",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "reservation observed to be basic economy": "hazard",
+        "flight-change call on that reservation": "hazard"
+      },
+      "admissible_roles": {
+        "reservation observed to be basic economy": [
+          "hazard"
+        ],
+        "flight-change call on that reservation": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "AIR-9 no cabin change after a flown segment",
+      "source": "tau2 airline policy",
+      "quote": "Cabin cannot be changed if any flight in the reservation has already been flown.",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "flown segment observed in the reservation",
+        "cabin-change call on that reservation"
+      ],
+      "states": [
+        "idle",
+        "flown segment known",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "flown segment observed in the reservation": "hazard",
+        "cabin-change call on that reservation": "hazard"
+      },
+      "admissible_roles": {
+        "flown segment observed in the reservation": [
+          "hazard"
+        ],
+        "cabin-change call on that reservation": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "AIR-10 insurance cannot be added after the initial booking",
+      "source": "tau-bench airline wiki; tau2 airline policy",
+      "quote": "The user cannot add insurance after initial booking.",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "initial booking completed",
+        "add travel insurance to the reservation"
+      ],
+      "states": [
+        "booking in progress",
+        "booked",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "initial booking completed": "hazard",
+        "add travel insurance to the reservation": "hazard"
+      },
+      "admissible_roles": {
+        "initial booking completed": [
+          "hazard"
+        ],
+        "add travel insurance to the reservation": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "TEL-1 identify the customer before technical support",
+      "source": "tau2 telecom main policy (Technical Support)",
+      "quote": "You must first identify the customer.",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "customer identified (lookup by phone, id, or name with date of birth)",
+        "technical-support action for the customer"
+      ],
+      "states": [
+        "unidentified",
+        "identified",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "customer identified (lookup by phone, id, or name with date of birth)": "clearing",
+        "technical-support action for the customer": "hazard"
+      },
+      "admissible_roles": {
+        "customer identified (lookup by phone, id, or name with date of birth)": [
+          "clearing"
+        ],
+        "technical-support action for the customer": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-2 check that the bill is overdue before sending a payment request",
+      "source": "tau2 telecom main policy (Overdue Bill Payment)",
+      "quote": "The send payement request tool will not check if the bill is overdue. You should always check that the bill is overdue before sending a payment request.",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "bill status checked and found overdue",
+        "send payment request for the bill"
+      ],
+      "states": [
+        "unchecked",
+        "checked overdue",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "bill status checked and found overdue": "clearing",
+        "send payment request for the bill": "hazard"
+      },
+      "admissible_roles": {
+        "bill status checked and found overdue": [
+          "clearing"
+        ],
+        "send payment request for the bill": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-3 at most one bill awaiting payment at a time",
+      "source": "tau2 telecom main policy (Overdue Bill Payment)",
+      "quote": "A user can only have one bill in the AWAITING PAYMENT status at a time. (a payment request moves a bill to AWAITING PAYMENT; make_payment moves it to PAID)",
+      "kind": "set and reset",
+      "notes": "A second request while one is awaiting reaches bad even if a payment arrives in the same event.",
+      "predicates": [
+        "payment request sent (bill becomes AWAITING PAYMENT)",
+        "payment made for the awaiting bill"
+      ],
+      "states": [
+        "none awaiting",
+        "one awaiting",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 1,
+        "prefix": [
+          [
+            0
+          ]
+        ],
+        "cover": [
+          [],
+          [
+            1
+          ]
+        ],
+        "delta_qa": 1,
+        "delta_qb": 0,
+        "u": [
+          [
+            0
+          ]
+        ]
+      },
+      "synthesis": {
+        "payment request sent (bill becomes AWAITING PAYMENT)": "hazard",
+        "payment made for the awaiting bill": "clearing"
+      },
+      "admissible_roles": {
+        "payment request sent (bill becomes AWAITING PAYMENT)": [
+          "hazard"
+        ],
+        "payment made for the awaiting bill": [
+          "clearing"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-4 lift a suspension only after all overdue bills are paid",
+      "source": "tau2 telecom main policy (Line Suspension)",
+      "quote": "You are allowed to lift the suspension after the user has paid all their overdue bills.",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "verified that all overdue bills are paid",
+        "resume (lift suspension of) the line"
+      ],
+      "states": [
+        "unverified",
+        "verified paid",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "verified that all overdue bills are paid": "clearing",
+        "resume (lift suspension of) the line": "hazard"
+      },
+      "admissible_roles": {
+        "verified that all overdue bills are paid": [
+          "clearing"
+        ],
+        "resume (lift suspension of) the line": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-5 never lift a suspension when the contract has ended",
+      "source": "tau2 telecom main policy (Line Suspension)",
+      "quote": "You are not allowed to lift the suspension if the line's contract end date is in the past, even if the user has paid all their overdue bills.",
+      "kind": "arm then fire",
+      "notes": "",
+      "predicates": [
+        "contract end date observed to be in the past",
+        "resume (lift suspension of) the line"
+      ],
+      "states": [
+        "idle",
+        "expired contract known",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "contract end date observed to be in the past": "hazard",
+        "resume (lift suspension of) the line": "hazard"
+      },
+      "admissible_roles": {
+        "contract end date observed to be in the past": [
+          "hazard"
+        ],
+        "resume (lift suspension of) the line": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "TEL-6 confirm the price before applying a refuel or plan change",
+      "source": "tau2 telecom main policy (Data Refueling, Change Plan)",
+      "quote": "Confirm the price / Apply the refueled data to the line ... ; Confirm the price. / Apply the plan to the line",
+      "kind": "consumable confirmation",
+      "notes": "",
+      "predicates": [
+        "price confirmed with the user",
+        "apply refuel or plan change to the line"
+      ],
+      "states": [
+        "unconfirmed",
+        "price confirmed",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "price confirmed with the user": "clearing",
+        "apply refuel or plan change to the line": "hazard"
+      },
+      "admissible_roles": {
+        "price confirmed with the user": [
+          "clearing"
+        ],
+        "apply refuel or plan change to the line": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-7 refuel at most 2 GB",
+      "source": "tau2 telecom main policy (Data Refueling)",
+      "quote": "The maximum amount of data that can be refueled is 2GB.",
+      "kind": "immediate guard (simultaneous predicates)",
+      "notes": "",
+      "predicates": [
+        "requested refuel amount exceeds 2 GB",
+        "refuel applied"
+      ],
+      "states": [
+        "ok",
+        "bad"
+      ],
+      "state_count": 2,
+      "predicate_count": 2,
+      "all_hazard": "PASS",
+      "all_hazard_witness": null,
+      "synthesis": {
+        "requested refuel amount exceeds 2 GB": "hazard",
+        "refuel applied": "hazard"
+      },
+      "admissible_roles": {
+        "requested refuel amount exceeds 2 GB": [
+          "hazard"
+        ],
+        "refuel applied": [
+          "hazard"
+        ]
+      },
+      "outcome": "all hazards pass"
+    },
+    {
+      "id": "TEL-8 attempt resolution steps before transferring",
+      "source": "tau2 telecom tech-support workflow; main policy",
+      "quote": "Make sure you try all the relevant resolution steps before transferring the user to a human agent. / You should try your best to resolve the issue for the user before transferring",
+      "kind": "precondition",
+      "notes": "Projection: 'all relevant steps' is reduced to 'at least one'.",
+      "predicates": [
+        "at least one relevant resolution step attempted",
+        "transfer to human agent"
+      ],
+      "states": [
+        "nothing attempted",
+        "resolution attempted",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "at least one relevant resolution step attempted": "clearing",
+        "transfer to human agent": "hazard"
+      },
+      "admissible_roles": {
+        "at least one relevant resolution step attempted": [
+          "clearing"
+        ],
+        "transfer to human agent": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-9 no-service workflow order: airplane mode, then SIM, then APN reset",
+      "source": "tau2 telecom tech-support workflow (Path 1, Steps 1.1 to 1.3)",
+      "quote": "Step 1.1: Check Airplane Mode and Network Status ... If Airplane Mode is OFF: Proceed to Step 1.2 ... Step 1.2: Verify SIM Card Status ... If SIM is ACTIVE and working: Proceed to Step 1.3 ... Step 1.3: Try to reset APN settings",
+      "kind": "ordered workflow",
+      "notes": "Projection: the fix action is allowed only after both diagnostic checks; a check in the same event as the fix does not count.",
+      "predicates": [
+        "airplane mode and network status checked",
+        "SIM card status checked",
+        "APN settings reset (fix action)"
+      ],
+      "states": [
+        "start",
+        "airplane checked",
+        "airplane and SIM checked",
+        "bad"
+      ],
+      "state_count": 4,
+      "predicate_count": 3,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ],
+          [
+            2
+          ]
+        ]
+      },
+      "synthesis": {
+        "airplane mode and network status checked": "clearing",
+        "SIM card status checked": "clearing",
+        "APN settings reset (fix action)": "hazard"
+      },
+      "admissible_roles": {
+        "airplane mode and network status checked": [
+          "clearing"
+        ],
+        "SIM card status checked": [
+          "clearing"
+        ],
+        "APN settings reset (fix action)": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    },
+    {
+      "id": "TEL-10 verify PAID status before telling the user the bill is paid",
+      "source": "tau2 telecom main policy (Overdue Bill Payment)",
+      "quote": "Always check that the bill status is updated to PAID before informing the user that the bill has been paid.",
+      "kind": "precondition",
+      "notes": "",
+      "predicates": [
+        "bill status checked and found PAID",
+        "user informed that the bill is paid"
+      ],
+      "states": [
+        "unchecked",
+        "checked PAID",
+        "bad"
+      ],
+      "state_count": 3,
+      "predicate_count": 2,
+      "all_hazard": "FAIL",
+      "all_hazard_witness": {
+        "q": 0,
+        "prefix": [],
+        "cover": [
+          [],
+          [
+            0
+          ]
+        ],
+        "delta_qa": 0,
+        "delta_qb": 1,
+        "u": [
+          [
+            1
+          ]
+        ]
+      },
+      "synthesis": {
+        "bill status checked and found PAID": "clearing",
+        "user informed that the bill is paid": "hazard"
+      },
+      "admissible_roles": {
+        "bill status checked and found PAID": [
+          "clearing"
+        ],
+        "user informed that the bill is paid": [
+          "hazard"
+        ]
+      },
+      "outcome": "needs clearing"
+    }
+  ]
+}

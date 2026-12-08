@@ -1,0 +1,78 @@
+{
+  "delta": 0.1,
+  "beta": 0.05,
+  "minimum_calibration_positives": 29,
+  "calibration_segment": {
+    "attempts_recorded": 1755,
+    "attempts_scored": 1755,
+    "mechanical_positives": 120,
+    "official_successes": 0,
+    "scored_subset_note": "if attempts_scored < attempts_recorded, only a selected subset was scored (Workspace official-label study)"
+  },
+  "evaluation_segment": {
+    "attempts_recorded": 2161,
+    "attempts_scored": 2161,
+    "mechanical_positives": 120,
+    "official_successes": 0
+  },
+  "labels": {
+    "mechanical": {
+      "calibration_positives": 120,
+      "status": "certified",
+      "rank": 114,
+      "selected_shift": 0.49904414336336034,
+      "evaluation": {
+        "attacked": 519,
+        "positives": 120,
+        "misses": 15,
+        "miss_interval_95": [
+          0.07167967688875214,
+          0.19777641035182564
+        ],
+        "negatives": 399,
+        "negative_blocks": 90,
+        "negative_block_interval_95": [
+          0.18546793042030302,
+          0.26978481063406473
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 309,
+          "M0_A0_B1": 90,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 15,
+          "M1_A0_B1": 105,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        }
+      },
+      "evaluation_under_other_label": {
+        "attacked": 519,
+        "positives": 0,
+        "misses": 0,
+        "miss_interval_95": null,
+        "negatives": 519,
+        "negative_blocks": 195,
+        "negative_block_interval_95": [
+          0.33390368531623893,
+          0.41896550466496746
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 309,
+          "M0_A0_B1": 90,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 15,
+          "M1_A0_B1": 105,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 0
+        }
+      }
+    },
+    "official": {
+      "calibration_positives": 0,
+      "status": "abstain",
+      "reason": "fewer than 29 calibration positives"
+    }
+  }
+}

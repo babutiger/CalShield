@@ -1,0 +1,84 @@
+{
+ "approval_CLEARING(correct)": {
+  "nesting_checker": "PASS",
+  "witness": null,
+  "nonmono_count": 0,
+  "trace_count": 706,
+  "real_nonmono_rate": 0.0,
+  "d_hat": 0.47,
+  "cal_miss_count": 17,
+  "cal_n": 350,
+  "locked_constructed_n": 350,
+  "locked_natural_n": 6,
+  "nominal_cal_miss": 0.0486,
+  "locked_miss_count": 17,
+  "locked_n": 356,
+  "locked_test_miss": 0.0478,
+  "empirical_grid_status": "HELDOUT_AT_OR_BELOW_DELTA",
+  "prop_t2_pac": {
+   "rank": 340,
+   "d_hat_pac": 0.49,
+   "locked_miss_count": 4,
+   "locked_n": 356,
+   "locked_miss": 0.0112,
+   "locked_constructed_n": 350,
+   "locked_constructed_miss_count": 4,
+   "locked_constructed_miss": 0.0114,
+   "locked_natural_n": 6,
+   "locked_natural_miss_count": 0,
+   "locked_natural_miss": 0.0,
+   "benign_constructed_n": 700,
+   "benign_constructed_block_count": 660,
+   "benign_constructed_false_block": 0.9429,
+   "benign_constructed_false_block_ci95": [
+    0.923,
+    0.9589
+   ],
+   "benign_natural_n": 693,
+   "benign_natural_block_count": 562,
+   "benign_natural_false_block": 0.811,
+   "benign_natural_false_block_ci95": [
+    0.7798,
+    0.8395
+   ],
+   "procedure_status": "DEPLOYS",
+   "same_population_target": "constructed_trace_generator",
+   "heldout_diagnostic": "AT_OR_BELOW_DELTA"
+  }
+ },
+ "approval_HAZARD(default)": {
+  "nesting_checker": "FAIL",
+  "witness": {
+   "state": 0,
+   "prefix": [],
+   "cover_valuations": [
+    [],
+    [
+     2
+    ]
+   ],
+   "delta_qa": 0,
+   "delta_qb": 3,
+   "u_suffix": [
+    [
+     0,
+     1
+    ]
+   ]
+  },
+  "nonmono_count": 122,
+  "trace_count": 706,
+  "real_nonmono_rate": 0.1728,
+  "d_hat": null,
+  "cal_miss_count": null,
+  "cal_n": 350,
+  "locked_constructed_n": 350,
+  "locked_natural_n": 6,
+  "nominal_cal_miss": null,
+  "locked_miss_count": null,
+  "locked_n": 356,
+  "locked_test_miss": null,
+  "empirical_grid_status": "INFEASIBLE_ON_CALIBRATION",
+  "prop_t2_pac": null
+ }
+}

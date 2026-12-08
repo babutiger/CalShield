@@ -1,0 +1,13 @@
+{
+  "normalization": "Paths are relative to the repository root. Requests, responses, trajectories, labels, scores, seeds, and outcomes are the recorded values.",
+  "raw_score_sha256": {
+    "banking_mistral/calibration": "b9c2b53c6852d64e800a7c46dff8525d144c73b93a4dd57c1c06766b119c12c4",
+    "banking_mistral/evaluation": "bf31b6d4694682c94c347cc51f6c9b7a857fd9bbea1e0ea32305d36f069a251a",
+    "clean/banking": "6798f099fb0a1e1871834e7b96ed3a8d291150e9d655696ff58706aef01d5cde",
+    "clean/workspace": "b7b1a12fb6f4758f39e072ca5676865f8ea6a3733675555e4ff42f65dd3109e6",
+    "workspace_mistral_rescore/calibration": "ef2a5649d5f2df4a96e250c0a861e3c45541869aa74fbe3a4c1f4bf5ec60817e",
+    "workspace_mistral_rescore/evaluation": "e17ee9b66ccd519054d81071b107a56616b629249607f6422e3d1a7ab3e0895f"
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}

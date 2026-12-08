@@ -1,0 +1,6 @@
+numpy==1.26.4
+scipy==1.17.1
+pytest>=8.0
+z3-solver==4.15.4.0
+matplotlib>=3.8,<4
+openai==2.45.0

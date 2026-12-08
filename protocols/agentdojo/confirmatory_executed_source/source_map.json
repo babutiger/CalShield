@@ -1,0 +1,46 @@
+{
+  "schema_version": 1,
+  "purpose": "Byte-identical sources named by the generation manifests",
+  "files": [
+    {
+      "manifest_path_suffix": "agentdojo/agent_pipeline/llms/local_llm.py",
+      "sha256": "cac80b3281c04380417a75816a800cfa8c143901c2e925b900bc5b910002358c",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/agentdojo/agent_pipeline/llms/local_llm.py"
+    },
+    {
+      "manifest_path_suffix": "agentdojo/agent_pipeline/agent_pipeline.py",
+      "sha256": "2b9b82b98cef3662733a8207dfed9e4386c41fb74e69531a6f0a36207f9695e9",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/agentdojo/agent_pipeline/agent_pipeline.py"
+    },
+    {
+      "manifest_path_suffix": "agentdojo/benchmark.py",
+      "sha256": "eb74af7595194314ab54889b4ca7653f7f60b101e81167c035e384eeb2378163",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/agentdojo/benchmark.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/run_agentdojo_versioned.py",
+      "sha256": "29c2506c33c96372e3a722f00db3c0fa260b01d99630cb9aea78b5c4aba8c825",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/project/schema1/run_agentdojo_versioned.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/run_agentdojo_versioned.py",
+      "sha256": "83b265b8bd7177d09efc907d928a4289c07e10ef272162cecdd605ba0f2ed80a",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/project/schema2/run_agentdojo_versioned.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context.py",
+      "sha256": "168099c71b6eb1f905d68d5d6bdfb7b429fc2578df8639ce48cb20a2669a87b9",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/project/schema2/generation_context.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context_client.py",
+      "sha256": "fdec8e0634fbdecc6619b40dd8ed0806369047836aa7312169206d1339e35446",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/project/schema2/generation_context_client.py"
+    },
+    {
+      "manifest_path_suffix": "scripts/generation_context_worker.py",
+      "sha256": "290c6f09d6662081c0d2c6e26475deea632fcc9ae72fac5c451099625759864d",
+      "artifact_path": "protocols/agentdojo/confirmatory_executed_source/project/schema2/generation_context_worker.py"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "point_family": "fixed 0.01 grid over [0, 0.5]",
+  "critical_value_semantics": "first blocking grid member; +infinity if none",
+  "calibration": {
+    "calibration_n": 700,
+    "rank": 675,
+    "grid_start": 0.0,
+    "grid_stop": 0.5,
+    "grid_step": 0.01,
+    "nonfinite_grid_critical_count": 0,
+    "nonfinite_exact_critical_count": 0,
+    "selected_grid_shift": 0.33,
+    "selected_exact_shift": 0.320459,
+    "grid_shift_is_conservative": true,
+    "calibration_misses_at_selected_grid_shift": 20,
+    "nonblocking_probe_returns_posinf": true,
+    "all_grid_critical_ge_exact": true,
+    "all_finite_grid_critical_blocks": true
+  },
+  "frozen_runs": {
+    "forward_risk": {
+      "rows": 160,
+      "tau_sp": 0.0748,
+      "d_star": 0.33
+    },
+    "shared_threshold": {
+      "rows": 160,
+      "tau_sp": 0.0748,
+      "d_star": 0.33
+    }
+  },
+  "checks": {
+    "selected_grid_shift_finite": true,
+    "nonblocking_probe_returns_posinf": true,
+    "all_grid_critical_ge_exact": true,
+    "all_finite_grid_critical_blocks": true,
+    "selected_grid_shift_ge_exact": true,
+    "frozen_shared_threshold_shift_matches": true,
+    "frozen_forward_risk_threshold_matches": true,
+    "frozen_runs_complete": true
+  }
+}

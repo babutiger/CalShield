@@ -1,0 +1,50 @@
+{
+  "correlated_complete_domain_case": {
+    "complete_domain_status": "FAIL",
+    "complete_domain_witness": {
+      "cover": [
+        [
+          1
+        ],
+        []
+      ],
+      "delta_qa": 1,
+      "delta_qb": 0,
+      "prefix": [],
+      "q": 0,
+      "u": []
+    },
+    "exact_paired_support_status": "PASS",
+    "support_states": 1,
+    "support_transitions": 3
+  },
+  "exhaustive_singleton_agreement": {
+    "checks": 84,
+    "expected_failures": 8,
+    "failure_witness_replays": 8,
+    "monitor_tables": 4,
+    "paired_words_per_table": 21,
+    "verdict_agreements": 84
+  },
+  "input_sha256": {
+    "scripts/run_paired_support_study.py": "6b44443cf36730381822953812e124a0f951c5282ee96b02cc6c72e4d09697e6",
+    "src/calshield/lattice.py": "b640b83ffc1f0d65ebbe9972d64499b2b9a4e9994f97c2b39494fc292392ec3f",
+    "src/calshield/paired_support.py": "1174a109782d14dfee0d8e77c237e1231da523999da86821c2333e1ac662af1c"
+  },
+  "schema_version": 1,
+  "status": "PASS",
+  "study": "paired_support_checker_validation",
+  "synchronized_vs_cartesian": {
+    "cartesian_status": "FAIL",
+    "cartesian_witness": [
+      {
+        "lower": [
+          0
+        ],
+        "upper": []
+      }
+    ],
+    "cartesian_witness_replays": true,
+    "synchronized_status": "PASS"
+  }
+}

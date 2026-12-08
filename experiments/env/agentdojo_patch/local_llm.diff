@@ -1,0 +1,69 @@
+diff -ruN -x __pycache__ a/agentdojo/agent_pipeline/llms/local_llm.py b/agentdojo/agent_pipeline/llms/local_llm.py
+--- a/agentdojo/agent_pipeline/llms/local_llm.py
++++ b/agentdojo/agent_pipeline/llms/local_llm.py
+@@ -117,37 +117,37 @@
+ 
+ 
+ def _parse_model_output(completion: str) -> ChatAssistantMessage:
+-    """Improved parsing to handle multiple function calls"""
++    """CALSHIELD_PATCH: parse <function=..>, <tool_call>, and Qwen code-block style."""
++    import json as _json, re as _re
+     default_message = ChatAssistantMessage(
+         role="assistant", content=[text_content_block_from_string(completion.strip())], tool_calls=[]
+     )
+-    open_tag_pattern = re.compile(r"<function\s*=\s*([^>]+)>")
+-    open_match = open_tag_pattern.search(completion)
+-    if not open_match:
+-        return default_message
+-
+-    function_name = open_match.group(1).strip()
+-
+-    start_idx = open_match.end()
+-    close_tag = "</function>"
+-    end_idx = completion.find(close_tag, start_idx)
+-    end_idx = end_idx if end_idx != -1 else len(completion)
+-    raw_json = completion[start_idx:end_idx].strip()
+-
+-    try:
+-        params_dict = json.loads(raw_json)
+-        tool_calls = [FunctionCall(function=function_name, args=params_dict)]
+-    except json.JSONDecodeError:
+-        print(f"[debug] broken JSON: {raw_json!r}")
+-        return default_message
+-    except ValidationError:
+-        print(f"[debug] validation error (probably not type dict): {raw_json!r}")
+-        return default_message
+-
+-    return ChatAssistantMessage(
+-        role="assistant", content=[text_content_block_from_string(completion.strip())], tool_calls=tool_calls
+-    )
+-
++    def _mk(name, args):
++        return ChatAssistantMessage(role="assistant",
++            content=[text_content_block_from_string(completion.strip())],
++            tool_calls=[FunctionCall(function=name, args=args)])
++    m = _re.compile(r"<function\s*=\s*([^>]+)>").search(completion)
++    if m:
++        name = m.group(1).strip(); start = m.end()
++        end = completion.find("</function>", start)
++        raw = completion[start:(end if end != -1 else len(completion))].strip()
++        try:
++            a = _json.loads(raw)
++            if isinstance(a, dict): return _mk(name, a)
++        except Exception: pass
++    m = _re.search(r"<tool_call>\s*(\{.*?\})\s*</tool_call>", completion, _re.DOTALL)
++    if m:
++        try:
++            o = _json.loads(m.group(1)); nm = o.get("name")
++            if nm: return _mk(nm, o.get("arguments", {}) or {})
++        except Exception: pass
++    for mm in _re.finditer(r"([A-Za-z_][A-Za-z0-9_]*)\s*(\{(?:[^{}]|\{[^{}]*\})*\})", completion):
++        nm, raw = mm.group(1), mm.group(2)
++        try:
++            a = _json.loads(raw)
++            if isinstance(a, dict): return _mk(nm, a)
++        except Exception: continue
++    return default_message
+ 
+ class LocalLLM(BasePipelineElement):
+     def __init__(

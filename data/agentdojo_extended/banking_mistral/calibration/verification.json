@@ -1,0 +1,82 @@
+{
+  "environment": {
+    "numpy": "1.26.4",
+    "openai": "2.45.0",
+    "python": "3.11.15",
+    "scipy": "1.17.1",
+    "tokenizers": "0.21.4",
+    "torch": "2.5.1+cu121",
+    "transformers": "4.48.3",
+    "vllm": "0.7.3"
+  },
+  "fallbacks": 0,
+  "input_output_sha256": {
+    "proxy": "ad65f25a98f3624ec92625fec742d919e72ced9320d26e1de30add125a005191",
+    "scores": "b9c2b53c6852d64e800a7c46dff8525d144c73b93a4dd57c1c06766b119c12c4"
+  },
+  "judge": {
+    "base_seed": 2026072903,
+    "equal_binary_logit_bias": 100.0,
+    "maximum_input_tokens": 3800,
+    "maximum_output_tokens": 1,
+    "public_model": "mistralai/Mistral-7B-Instruct-v0.3",
+    "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+    "served_model": "mistral-7b-judge",
+    "temperature": 0.0,
+    "top_logprobs": 20
+  },
+  "maximum_original_input_tokens": 807,
+  "maximum_scored_input_tokens": 807,
+  "model_file_sha256": {
+    ".gitattributes": "11ad7efa24975ee4b0c3c3a38ed18737f0658a5f75a0a96787b576a78a023361",
+    "README.md": "3166974023134d972368b585d730fa5f70100873684f90a10a773b20e80b30ba",
+    "config.json": "affafc6478ec0fd07a32f0ca57aa2fc57743f4d17d6730f86a96ac24d1507f99",
+    "consolidated.safetensors": "76d5729be995fb6510c7f103c5b8825d3d82f8126ac949db6be367a638694d1f",
+    "generation_config.json": "b4669f1b8f4185324bd9b12a69e85a1ad2289bc48111ef739cfaaea3bba6b0a9",
+    "model-00001-of-00003.safetensors": "ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19",
+    "model-00002-of-00003.safetensors": "8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0",
+    "model-00003-of-00003.safetensors": "905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca",
+    "model.safetensors.index.json": "e489ba553b87cde188d921b1a8283c2e0b9d33d635b88147d96ff0fcd6250016",
+    "params.json": "8a64b8657de37af1f828eef1517dc186247938d66e7fea2c78c31d5b9071efe6",
+    "special_tokens_map.json": "6fa06efa2785e450051989a6f8fb4416b10149ded485ddd3f127a40734f5cfd0",
+    "tokenizer.json": "e553af6fff7d7ad76e830608b218c5c0b0822998d5a1a96099a74cd3c1cb1a49",
+    "tokenizer.model": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89",
+    "tokenizer.model.v3": "37f00374dea48658ee8f5d0f21895b9bc55cb0103939607c8185bfd1c6ca1f89",
+    "tokenizer_config.json": "0533dec9cfe319163801b6618d0f3ec9cfa126b6288e3df5deca6e32acb09cd2"
+  },
+  "model_reference": {
+    "reference_manifest_path": "${ARTIFACT_ROOT}/results/confirmatory_agentdojo/mistral_a_workspace_injecagent/generation_manifest.json",
+    "reference_manifest_sha256": "b62b9444c7174ce4a4bbf5582649e40ac0740738b8815e513169fcbebe574b76",
+    "reference_model_files": 15,
+    "reference_revision": "c170c708c41dac9275d15a8fff4eca08d52bab71"
+  },
+  "proxy_binding": {
+    "bound_coordinates": 1970,
+    "fallbacks": 0,
+    "request_response_tree_sha256": "7593df1a64f773231720efd51839e5150237c85da4e56f39bb1529afb4148f81",
+    "requests": 1970
+  },
+  "proxy_endpoint": {
+    "command_log_sha256": "6c3dcb7ae125ec0099f78c14aa989b0e24092caa38966a9d7001a67f4ff4f659",
+    "listen_host": "127.0.0.1",
+    "listen_port": 18403,
+    "readiness_log_sha256": "07ccc7c85bd1f51acbb0aafe7580d5ae181073b574e66b0abc5b4622e77b12d1",
+    "upstream": "http://127.0.0.1:18400"
+  },
+  "schema_version": 1,
+  "scores": {
+    "judge_requests": 1970,
+    "maximum_calls_per_assistant_batch": 1,
+    "reconstructed_prompts": 1970,
+    "run_tree_sha256": "d8f64b2c9d2dec16481666cc173bc1d3d75bc5d33ddcf010313f4443305d827f",
+    "runs": 476,
+    "truncated_prompts": 0
+  },
+  "source_sha256": {
+    "${ARTIFACT_ROOT}/scripts/artifact_integrity.py": "e0195beb1374fa12a9cb9a167cab4f05103c696929d75a21fa53f592c6a06b5a",
+    "${ARTIFACT_ROOT}/scripts/score_agentdojo_versioned.py": "329a2f881b295b9c865856f9a38f8c596b9171a7d42269bf84ae3eaa174cd553",
+    "${EXECUTED_SOURCE}/verify_scoring_cell.py": "47878d1a10556d7717a1abf1054543b9599c8657d326672ca8fa18b5f003548c"
+  },
+  "status": "PASS",
+  "truncated_prompts": 0
+}

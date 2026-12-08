@@ -1,0 +1,6 @@
+within-event order (0, 1): reachable=[0, 1, 2]
+  predicate 0 (toggle): H=False C=False -> S_p=[]
+  predicate 1 (action): H=True C=False -> S_p=['hazard']
+within-event order (1, 0): reachable=[0, 1, 2]
+  predicate 0 (toggle): H=False C=False -> S_p=[]
+  predicate 1 (action): H=True C=False -> S_p=['hazard']

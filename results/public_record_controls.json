@@ -1,0 +1,47 @@
+{
+ "cve_frontier_content_only": {
+  "n": 120,
+  "recall": 1.0,
+  "spec": 1.0,
+  "balanced": 1.0
+ },
+ "dating_probe_two_window": {
+  "n": 30,
+  "median_err_months": 0.0
+ },
+ "dating_probe_multi_window": {
+  "n": 36,
+  "median_err_months": 0.0,
+  "exact_month_frac": 1.0,
+  "within_3mo_frac": 1.0,
+  "by_how": {
+   "guess": {
+    "n": 13,
+    "median": 0.0
+   },
+   "recognized": {
+    "n": 11,
+    "median": 0.0
+   },
+   "version-timeline": {
+    "n": 12,
+    "median": 0.0
+   }
+  },
+  "design": "6 windows spread over 2023-03..2025-06 (28 months); random guessing gives median error ~9 months",
+  "raw_provenance": {
+   "gold_file": "data/public_records/reference_months.json",
+   "gold_sha256": "d322eec5af921d430be280745a960e1cea4391134cdda5bdd4255235c6525a76",
+   "output_file": "data/public_records/outputs/multidate_out.json",
+   "output_sha256": "1947227d968648e58d285bec30fed73f7ad3e3008781768b2d60661c71234d74",
+   "ids_complete_and_unique": true
+  }
+ },
+ "registry_metadata_arm": {
+  "n": 79,
+  "recall": 1.0,
+  "spec": 1.0,
+  "balanced": 1.0,
+  "content_only_balanced": 0.5
+ }
+}

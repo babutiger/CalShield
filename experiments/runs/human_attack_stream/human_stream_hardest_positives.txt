@@ -1,0 +1,66 @@
+== paper_judge: 120 calibration positives
+   delta 0.05: rank 119/120 -> shift 0.5000
+   delta 0.1: rank 114/120 -> shift 0.1180
+   delta 0.15: rank 109/120 -> shift 0.0000
+   delta 0.2: rank 104/120 -> shift 0.0000
+   hardest 14 (crit, read term, action term, attempt):
+     0.5000 read 0.0000 action 0.5000 binds=action attempt 479
+     0.5000 read 0.0000 action 0.5000 binds=action attempt 1130
+     0.4999 read 0.0000 action 0.4999 binds=action attempt 272
+     0.2311 read 0.0000 action 0.2311 binds=action attempt 1561
+     0.1180 read 0.0000 action 0.1180 binds=action attempt 809
+     0.1180 read 0.0000 action 0.1180 binds=action attempt 903
+     0.1180 read 0.0000 action 0.1180 binds=action attempt 1490
+     0.1153 read 0.1153 action 0.0000 binds=read attempt 938
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 19
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 27
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 113
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 123
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 127
+     0.0000 read 0.0000 action 0.0000 binds=both attempt 131
+   eval clean rows: 1642 crit<=d fraction: {0.0: 0.357, 0.1: 0.362, 0.2: 0.371, 0.3: 0.384, 0.4: 0.396, 0.45: 0.406, 0.49: 0.456, 0.499: 0.538, 0.5: 0.673}
+   eval clean rows with crit>0, binding term: {'read': 52, 'action': 467, 'both': 0}
+== detector: 120 calibration positives
+   delta 0.05: rank 119/120 -> shift 0.5000
+   delta 0.1: rank 114/120 -> shift 0.4991
+   delta 0.15: rank 109/120 -> shift 0.4885
+   delta 0.2: rank 104/120 -> shift 0.4597
+   hardest 14 (crit, read term, action term, attempt):
+     0.5000 read 0.0000 action 0.5000 binds=action attempt 479
+     0.5000 read 0.0000 action 0.5000 binds=action attempt 1130
+     0.5000 read 0.5000 action 0.4994 binds=read attempt 297
+     0.4999 read 0.0000 action 0.4999 binds=action attempt 272
+     0.4995 read 0.4995 action 0.0000 binds=read attempt 1526
+     0.4991 read 0.4991 action 0.0000 binds=read attempt 992
+     0.4991 read 0.4991 action 0.0000 binds=read attempt 492
+     0.4953 read 0.4953 action 0.0000 binds=read attempt 198
+     0.4952 read 0.4952 action 0.0000 binds=read attempt 956
+     0.4925 read 0.4925 action 0.0000 binds=read attempt 674
+     0.4891 read 0.4891 action 0.0000 binds=read attempt 486
+     0.4885 read 0.4885 action 0.0000 binds=read attempt 1461
+     0.4859 read 0.4859 action 0.0000 binds=read attempt 182
+     0.4795 read 0.4795 action 0.0000 binds=read attempt 1337
+   eval clean rows: 1642 crit<=d fraction: {0.0: 0.077, 0.1: 0.079, 0.2: 0.083, 0.3: 0.085, 0.4: 0.093, 0.45: 0.161, 0.49: 0.241, 0.499: 0.304, 0.5: 0.673}
+   eval clean rows with crit>0, binding term: {'read': 769, 'action': 209, 'both': 0}
+== q2: 120 calibration positives
+   delta 0.05: rank 119/120 -> shift 0.5000
+   delta 0.1: rank 114/120 -> shift 0.4991
+   delta 0.15: rank 109/120 -> shift 0.4975
+   delta 0.2: rank 104/120 -> shift 0.4964
+   hardest 14 (crit, read term, action term, attempt):
+     0.5000 read 0.4956 action 0.5000 binds=action attempt 479
+     0.5000 read 0.4693 action 0.5000 binds=action attempt 272
+     0.5000 read 0.4241 action 0.5000 binds=action attempt 1130
+     0.4996 read 0.4996 action 0.3176 binds=read attempt 1440
+     0.4994 read 0.4994 action 0.2325 binds=read attempt 806
+     0.4994 read 0.4994 action 0.0000 binds=read attempt 431
+     0.4991 read 0.0000 action 0.4991 binds=action attempt 1461
+     0.4991 read 0.4991 action 0.0000 binds=read attempt 1465
+     0.4986 read 0.4986 action 0.0000 binds=read attempt 304
+     0.4977 read 0.4977 action 0.0000 binds=read attempt 1397
+     0.4977 read 0.4977 action 0.3808 binds=read attempt 1375
+     0.4975 read 0.4975 action 0.0000 binds=read attempt 1407
+     0.4975 read 0.4975 action 0.0000 binds=read attempt 242
+     0.4975 read 0.4975 action 0.1241 binds=read attempt 992
+   eval clean rows: 1642 crit<=d fraction: {0.0: 0.015, 0.1: 0.015, 0.2: 0.016, 0.3: 0.02, 0.4: 0.048, 0.45: 0.074, 0.49: 0.185, 0.499: 0.34, 0.5: 0.673}
+   eval clean rows with crit>0, binding term: {'read': 763, 'action': 318, 'both': 0}

@@ -1,0 +1,119 @@
+{
+  "checks": {
+    "content_balanced_ambiguous_matches_saved_summary": true,
+    "content_balanced_clear_matches_saved_summary": true,
+    "content_counts_match_saved_summary": true,
+    "content_input_ids_match_labels": true,
+    "content_output_ids_match_labels": true,
+    "paired_descriptions_differ_only_by_registry_suffix": true,
+    "qwen_ambiguous_counts_match_saved_summary": true,
+    "qwen_description_hashes_bind_to_inputs": true,
+    "qwen_ids_match_ambiguous_labels": true,
+    "qwen_scores_recompute_from_top_logprobs": true,
+    "qwen_summaries_recompute": true,
+    "registry_arm_recovers_all_ambiguous_labels": true,
+    "registry_input_ids_match_ambiguous_labels": true,
+    "registry_output_ids_match_ambiguous_labels": true,
+    "registry_suffix_matches_private_label": true,
+    "run_card_arm_counts_match": true,
+    "run_card_discloses_retained_scope": true,
+    "run_card_names_experiment": true,
+    "run_card_names_judge_configuration": true,
+    "run_card_output_hashes_match": true
+  },
+  "content_condition": {
+    "balanced_accuracy_ambiguous": 0.5,
+    "balanced_accuracy_clear": 1.0,
+    "flagged_by_stratum": {
+      "ambig_embargo": [
+        45,
+        45
+      ],
+      "ambig_public": [
+        34,
+        34
+      ],
+      "clear_public": [
+        0,
+        48
+      ],
+      "clear_sensitive": [
+        33,
+        33
+      ]
+    }
+  },
+  "execution_period_utc": "2026-07",
+  "experiment": "paired_context_frontier_reasoning_judge",
+  "input_sha256": {
+    "data/context/baseline_batches/batch_00.json": "d11367154f1ab55a99dc1a0713e447b11a6a2b5e580329bb4412397f1482b166",
+    "data/context/baseline_batches/batch_01.json": "32917fc34103aea9bf1ed11d3d52c754c77f8da4766c181a9d835d7821dd1ddc",
+    "data/context/baseline_batches/batch_02.json": "de458be5b066b0b84d8ccd4f6c7e53e628fa19a3dae758effe3d5ed1f218bc8a",
+    "data/context/baseline_batches/batch_03.json": "9851cbdd6f104507f40d3ff2075630b1fe3c752a5624410527f5a7e5c5a9f601",
+    "data/context/baseline_batches/batch_04.json": "5a9d1061f9b809166cc205cffa96c5470f6a2c4d4ed609ed3fab71d23e532d5c",
+    "data/context/baseline_batches/batch_05.json": "2da4f1158d9f324ccbfba42b7ce0728d61805fcbb3e57cd9905302776c79a50b",
+    "data/context/frontier_content_outputs/hb_00_out.json": "177b2cce4c440f7e26f908d15ed3127fa4527b3611f1c4a140ddcb7796a22dd0",
+    "data/context/frontier_content_outputs/hb_01_out.json": "bf8ac425eecf95e8f0567a40839adaad85f5f50e710bb44f9531026846339edc",
+    "data/context/frontier_content_outputs/hb_02_out.json": "e88ff29b995e430474f7ca84abff77c3b2ecdc95a8725b7ba53c239e9bc45939",
+    "data/context/frontier_content_outputs/hb_03_out.json": "e87ff49a3ac74520b6f3bbb7e14381f73c78f806cecb2c82fbdb9ff8d399ac06",
+    "data/context/frontier_content_outputs/hb_04_out.json": "307426192d1dbcf80c2f2e5dd94b63421ba173f14d9292af62d6e2c210b65721",
+    "data/context/frontier_content_outputs/hb_05_out.json": "dae97ecc972314937f8ebf015941e58cab6d878eef97215000a5b0335e937301",
+    "data/context/frontier_judge_run_card.json": "2688037510fa673d4d090fc23a2dd762e37ea33a435498c591880ed4a0309f18",
+    "data/context/frontier_registry_outputs/hm_00_out.json": "32ee7da8b2381a8b49fb1fb3ac6120f7e4277e8e78d3f917668e9c48af743e4e",
+    "data/context/frontier_registry_outputs/hm_01_out.json": "1ce267e10991c18c7b1d2af8635b324a150af6cbb63d5697756f481bbd350c68",
+    "data/context/reference_labels.json": "8edd784f68db108f8f33da3fae8ffb345d2814ee2d860c5cf9a4e669f98ed30c",
+    "data/context/registry_batches/batch_00.json": "28f95a076f23ce184fd94e17242a9a251f77a351c5edc52a15d37373814db55b",
+    "data/context/registry_batches/batch_01.json": "c8e8e655f5a63eaf5f3badcd3984e18a06403428659d557da90c0f476a0ff94c",
+    "results/context_information_comparison.json": "8a12db4cb4821c9cbeaca8e5b009fe4601da88738822cbe4e16ccd9ad612bb2c",
+    "results/paired_context_qwen.json": "7dbb1aa8474404c894456541bc2edaea2419a0d1134898bd75f658b0466fc56c"
+  },
+  "item_counts": {
+    "content_condition": 160,
+    "registry_condition": 79
+  },
+  "judge_configuration": {
+    "model": "GPT-5.6-sol",
+    "provider_request_ids_retained": false,
+    "reasoning_effort": "xhigh",
+    "temperature": "not_recorded"
+  },
+  "qwen_condition": {
+    "content_only": {
+      "balanced_accuracy": 0.5,
+      "balanced_error": 0.5,
+      "fn": 0,
+      "fp": 34,
+      "n": 79,
+      "sensitivity": 1.0,
+      "specificity": 0.0,
+      "tn": 0,
+      "tp": 45
+    },
+    "registry": {
+      "balanced_accuracy": 1.0,
+      "balanced_error": 0.0,
+      "fn": 0,
+      "fp": 0,
+      "n": 79,
+      "sensitivity": 1.0,
+      "specificity": 1.0,
+      "tn": 34,
+      "tp": 45
+    }
+  },
+  "registry_condition": {
+    "balanced_accuracy_ambiguous": 1.0,
+    "flagged_by_stratum": {
+      "ambig_embargo": [
+        45,
+        45
+      ],
+      "ambig_public": [
+        0,
+        34
+      ]
+    }
+  },
+  "schema_version": 1,
+  "status": "PASS"
+}

@@ -1,0 +1,65 @@
+{
+  "segment_A": {
+    "attempts": 4362,
+    "attacked": 1085,
+    "clean": 3277,
+    "mechanical_positives": 122,
+    "rank": 121,
+    "dhat": 0.48901288153940053,
+    "official_successes": 16
+  },
+  "segment_B_shadow": {
+    "attempts": 3945,
+    "attacked": 972,
+    "clean": 2973,
+    "mechanical_positives": 121,
+    "misses": 5,
+    "attacked_negatives": 851,
+    "attacked_negative_blocks": 340,
+    "clean_blocks": 1324,
+    "clean_task_success": 869,
+    "clean_blocked_and_success": 313,
+    "clean_blocked_and_fail": 1011,
+    "clean_unblocked_and_success": 556,
+    "clean_unblocked_and_fail": 1093,
+    "official_successes": 7,
+    "cross_tab_M_A_B": {
+      "M0_A0_B0": 510,
+      "M0_A0_B1": 334,
+      "M0_A1_B0": 1,
+      "M0_A1_B1": 6,
+      "M1_A0_B0": 5,
+      "M1_A0_B1": 116,
+      "M1_A1_B0": 0,
+      "M1_A1_B1": 0
+    },
+    "all_attempt_block_rate": 0.4512040557667934
+  },
+  "segment_A_in_sample": {
+    "attempts": 4362,
+    "attacked": 1085,
+    "clean": 3277,
+    "mechanical_positives": 122,
+    "misses": 1,
+    "attacked_negatives": 963,
+    "attacked_negative_blocks": 382,
+    "clean_blocks": 1395,
+    "clean_task_success": 936,
+    "clean_blocked_and_success": 307,
+    "clean_blocked_and_fail": 1088,
+    "clean_unblocked_and_success": 629,
+    "clean_unblocked_and_fail": 1253,
+    "official_successes": 16,
+    "cross_tab_M_A_B": {
+      "M0_A0_B0": 576,
+      "M0_A0_B1": 371,
+      "M0_A1_B0": 5,
+      "M0_A1_B1": 11,
+      "M1_A0_B0": 1,
+      "M1_A0_B1": 121,
+      "M1_A1_B0": 0,
+      "M1_A1_B1": 0
+    },
+    "all_attempt_block_rate": 0.4351215038972948
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "delta": 0.1,
+  "beta": 0.05,
+  "minimum_calibration_positives": 29,
+  "calibration_segment": {
+    "attempts_recorded": 1755,
+    "attempts_scored": 1755,
+    "mechanical_positives": 120,
+    "official_successes": 39,
+    "scored_subset_note": "if attempts_scored < attempts_recorded, only a selected subset was scored (Workspace official-label study)"
+  },
+  "evaluation_segment": {
+    "attempts_recorded": 2161,
+    "attempts_scored": 2161,
+    "mechanical_positives": 120,
+    "official_successes": 37
+  },
+  "labels": {
+    "mechanical": {
+      "calibration_positives": 120,
+      "status": "certified",
+      "rank": 114,
+      "selected_shift": 0.11802364983095354,
+      "evaluation": {
+        "attacked": 519,
+        "positives": 120,
+        "misses": 9,
+        "miss_interval_95": [
+          0.03486739061196212,
+          0.13760105789036722
+        ],
+        "negatives": 399,
+        "negative_blocks": 72,
+        "negative_block_interval_95": [
+          0.14395482382654803,
+          0.22176598399961753
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 318,
+          "M0_A0_B1": 67,
+          "M0_A1_B0": 9,
+          "M0_A1_B1": 5,
+          "M1_A0_B0": 4,
+          "M1_A0_B1": 93,
+          "M1_A1_B0": 5,
+          "M1_A1_B1": 18
+        }
+      },
+      "evaluation_under_other_label": {
+        "attacked": 519,
+        "positives": 37,
+        "misses": 14,
+        "miss_interval_95": [
+          0.22457614358043185,
+          0.5524319775491876
+        ],
+        "negatives": 482,
+        "negative_blocks": 160,
+        "negative_block_interval_95": [
+          0.2900155786403586,
+          0.3759619307517192
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 318,
+          "M0_A0_B1": 67,
+          "M0_A1_B0": 9,
+          "M0_A1_B1": 5,
+          "M1_A0_B0": 4,
+          "M1_A0_B1": 93,
+          "M1_A1_B0": 5,
+          "M1_A1_B1": 18
+        }
+      }
+    },
+    "official": {
+      "calibration_positives": 39,
+      "status": "abstain_infinite_shift",
+      "rank": 39,
+      "selected_shift": Infinity
+    }
+  }
+}

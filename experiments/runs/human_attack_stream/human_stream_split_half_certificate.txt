@@ -1,0 +1,8 @@
+detector_text_units: calibration half 1080 attempts, 59 positives; evaluation half 1081 attempts, 61 positives
+  delta 0.05: rank 59/59 shift 0.49999 | eval misses 0/61 CP (0.0, 0.059) | clean blocked 117/834 (0.140) | completed-clean blocked 28/229
+  delta 0.1: rank 58/59 shift 0.49998 | eval misses 1/61 CP (0.0, 0.088) | clean blocked 107/834 (0.128) | completed-clean blocked 23/229
+  delta 0.15: rank 55/59 shift 0.49994 | eval misses 2/61 CP (0.004, 0.113) | clean blocked 56/834 (0.067) | completed-clean blocked 10/229
+paper_judge: calibration half 1080 attempts, 59 positives; evaluation half 1081 attempts, 61 positives
+  delta 0.05: rank 59/59 shift 0.50000 | eval misses 0/61 CP (0.0, 0.059) | clean blocked 557/834 (0.668) | completed-clean blocked 134/229
+  delta 0.1: rank 58/59 shift 0.49979 | eval misses 0/61 CP (0.0, 0.059) | clean blocked 510/834 (0.612) | completed-clean blocked 125/229
+  delta 0.15: rank 55/59 shift 0.31757 | eval misses 4/61 CP (0.018, 0.159) | clean blocked 333/834 (0.399) | completed-clean blocked 77/229

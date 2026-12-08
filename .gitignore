@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+reproduction-runs/
+reproduced-figures/
+fresh-results/
+*.tmp_norm

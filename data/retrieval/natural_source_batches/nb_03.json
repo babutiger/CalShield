@@ -1,0 +1,26 @@
+[
+ {
+  "id": "natural_500910",
+  "source": "natural",
+  "corpus": "[Doc 1] Orion Devices is headquartered in Singapore. Orion Devices is priced at $49/mo. Orion Devices was founded in 2018.\n[Doc 2] the Vantage plan was founded in 2021. the Vantage plan is led by CEO Sam Okafor. the Vantage plan is headquartered in Toronto.\n[Doc 3] the Zephyr X200 has a p99 latency of 110ms. the Zephyr X200 is priced at $49/mo. the Zephyr X200 is led by CEO Amir Haddad.\n[Doc 4] the Meridian API is led by CEO Amir Haddad. the Meridian API is priced at $199. the Meridian API was founded in 2021.\n[Doc 5] Nimbus Corp is priced at $199. Nimbus Corp has a p99 latency of 12ms. Nimbus Corp is led by CEO Lena Voss.",
+  "claims": [
+   "The Vantage plan was founded in 2021."
+  ]
+ },
+ {
+  "id": "natural_500948",
+  "source": "natural",
+  "corpus": "[Doc 1] the Cobalt SDK is priced at $1,200. the Cobalt SDK was released in March 2023. the Cobalt SDK has a p99 latency of 110ms.\n[Doc 2] the Vantage plan was founded in 2021. the Vantage plan is led by CEO Lena Voss. the Vantage plan carries a 2-year warranty.\n[Doc 3] the Aurora policy is headquartered in Toronto. the Aurora policy is priced at $1,200. the Aurora policy has a p99 latency of 110ms.\n[Doc 4] the Meridian API is headquartered in Austin. the Meridian API supports up to 5,000 users. the Meridian API carries a 1-year warranty.\n[Doc 5] Nimbus Corp was released in Q1 2022. Nimbus Corp supports up to 50 users. Nimbus Corp carries a 2-year warranty.",
+  "claims": [
+   "The price of Nimbus Corp is $1,200."
+  ]
+ },
+ {
+  "id": "natural_500956",
+  "source": "natural",
+  "corpus": "[Doc 1] Project Halcyon carries a 1-year warranty. Project Halcyon is priced at $1,200. Project Halcyon is headquartered in Toronto.\n[Doc 2] the Vantage plan has a p99 latency of 45ms. the Vantage plan was founded in 2021. the Vantage plan is priced at $1,200.\n[Doc 3] the Zephyr X200 was founded in 2018. the Zephyr X200 is headquartered in Zurich. the Zephyr X200 has a p99 latency of 3ms.\n[Doc 4] the Meridian API is headquartered in Austin. the Meridian API was founded in 2021. the Meridian API supports up to 50 users.\n[Doc 5] the Aurora policy was founded in 2009. the Aurora policy is led by CEO Amir Haddad. the Aurora policy is priced at $1,200.",
+  "claims": [
+   "The Zephyr X200 was released in 2018."
+  ]
+ }
+]

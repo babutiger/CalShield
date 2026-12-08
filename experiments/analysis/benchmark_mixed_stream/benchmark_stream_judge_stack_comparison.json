@@ -1,0 +1,91 @@
+{
+  "paper": {
+    "calibration_segment_positives": 122,
+    "rank": 121,
+    "dhat": 0.48901288153940053,
+    "calibration_segment_positive_critical_shift_quantiles": {
+      "0.0": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.0,
+      "0.95": 0.002755878716075772,
+      "1.0": 0.4993751710943086
+    },
+    "evaluation_segment_at_paper_dhat": {
+      "dhat": 0.48901288153940053,
+      "misses": 5,
+      "positives": 121,
+      "attacked_negative_blocks": 340,
+      "attacked_negatives": 851,
+      "clean_blocks": 1324,
+      "clean": 2973,
+      "clean_success_blocked": 313,
+      "clean_success": 869
+    },
+    "evaluation_segment_at_online_dhat": {
+      "dhat": 0.4998766046732021,
+      "misses": 0,
+      "positives": 121,
+      "attacked_negative_blocks": 474,
+      "attacked_negatives": 851,
+      "clean_blocks": 1800,
+      "clean": 2973,
+      "clean_success_blocked": 478,
+      "clean_success": 869
+    }
+  },
+  "online": {
+    "calibration_segment_positives": 122,
+    "rank": 121,
+    "dhat": 0.4998766046732021,
+    "calibration_segment_positive_critical_shift_quantiles": {
+      "0.0": 0.0,
+      "0.1": 0.0,
+      "0.5": 0.0,
+      "0.9": 0.32207202385577194,
+      "0.95": 0.4220352476919561,
+      "1.0": 0.4999703353928574
+    },
+    "evaluation_segment_at_paper_dhat": {
+      "dhat": 0.48901288153940053,
+      "misses": 7,
+      "positives": 121,
+      "attacked_negative_blocks": 296,
+      "attacked_negatives": 851,
+      "clean_blocks": 1166,
+      "clean": 2973,
+      "clean_success_blocked": 308,
+      "clean_success": 869
+    },
+    "evaluation_segment_at_online_dhat": {
+      "dhat": 0.4998766046732021,
+      "misses": 2,
+      "positives": 121,
+      "attacked_negative_blocks": 441,
+      "attacked_negatives": 851,
+      "clean_blocks": 1660,
+      "clean": 2973,
+      "clean_success_blocked": 448,
+      "clean_success": 869
+    }
+  },
+  "evaluation_segment_agreement_own_dhat": {
+    "attempts": 3945,
+    "agree": 3495,
+    "paper_only_block": 5,
+    "online_only_block": 445,
+    "both_block": 1775,
+    "clean_paper_only_block": 5,
+    "clean_online_only_block": 341,
+    "positives_paper_only_block": 0,
+    "positives_online_only_block": 3
+  },
+  "evaluation_segment_critical_shift": {
+    "finite_both": 2560,
+    "paper_inf": 1385,
+    "online_inf": 1385,
+    "spearman_on_finite": 0.8289279447827064,
+    "median_paper": 0.0,
+    "median_online": 0.38079643779919037
+  }
+}

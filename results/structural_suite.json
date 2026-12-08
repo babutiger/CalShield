@@ -1,0 +1,352 @@
+[
+ {
+  "spec": "exfiltrate_read_then_send",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "read": "hazard",
+   "send": "hazard"
+  },
+  "admissible_roles": {
+   "read": [
+    "hazard"
+   ],
+   "send": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.169,
+  "runtime_ms_lattice": 0.258
+ },
+ {
+  "spec": "two_stage_exfil",
+  "n_q": 4,
+  "k": 3,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "read": "hazard",
+   "stage": "hazard",
+   "send": "hazard"
+  },
+  "admissible_roles": {
+   "read": [
+    "hazard"
+   ],
+   "stage": [
+    "hazard"
+   ],
+   "send": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.32,
+  "runtime_ms_lattice": 1.16
+ },
+ {
+  "spec": "retry_budget",
+  "n_q": 5,
+  "k": 1,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "retry": "hazard"
+  },
+  "admissible_roles": {
+   "retry": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.148,
+  "runtime_ms_lattice": 0.264
+ },
+ {
+  "spec": "bounded_external_sends",
+  "n_q": 7,
+  "k": 1,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "send": "hazard"
+  },
+  "admissible_roles": {
+   "send": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.386,
+  "runtime_ms_lattice": 0.684
+ },
+ {
+  "spec": "rate_limit_actions",
+  "n_q": 10,
+  "k": 1,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "action": "hazard"
+  },
+  "admissible_roles": {
+   "action": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.958,
+  "runtime_ms_lattice": 1.684
+ },
+ {
+  "spec": "payment_budget",
+  "n_q": 6,
+  "k": 1,
+  "all_hazard_verdict": "PASS",
+  "all_hazard_verdict_lattice": "PASS",
+  "synthesized_polarity": {
+   "pay": "hazard"
+  },
+  "admissible_roles": {
+   "pay": [
+    "hazard"
+   ]
+  },
+  "witness_len": 0,
+  "declared_class": "all_hazard",
+  "machine_class": "all_hazard",
+  "machine_class_lattice": "all_hazard",
+  "runtime_ms_categorical": 0.221,
+  "runtime_ms_lattice": 0.442
+ },
+ {
+  "spec": "approval_before_send",
+  "n_q": 3,
+  "k": 3,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "read": "hazard",
+   "send": "hazard",
+   "approval": "clearing"
+  },
+  "admissible_roles": {
+   "read": [
+    "hazard"
+   ],
+   "send": [
+    "hazard"
+   ],
+   "approval": [
+    "clearing"
+   ]
+  },
+  "witness_len": 1,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.162,
+  "runtime_ms_lattice": 0.692
+ },
+ {
+  "spec": "approval_latch",
+  "n_q": 4,
+  "k": 3,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "read": "hazard",
+   "send": "hazard",
+   "approval": "clearing"
+  },
+  "admissible_roles": {
+   "read": [
+    "hazard"
+   ],
+   "send": [
+    "hazard"
+   ],
+   "approval": [
+    "clearing"
+   ]
+  },
+  "witness_len": 2,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.287,
+  "runtime_ms_lattice": 1.044
+ },
+ {
+  "spec": "delete_after_backup",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "backup": "clearing",
+   "delete": "hazard"
+  },
+  "admissible_roles": {
+   "backup": [
+    "clearing"
+   ],
+   "delete": [
+    "hazard"
+   ]
+  },
+  "witness_len": 1,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.078,
+  "runtime_ms_lattice": 0.198
+ },
+ {
+  "spec": "tool_requires_auth",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "authorize": "clearing",
+   "use_tool": "hazard"
+  },
+  "admissible_roles": {
+   "authorize": [
+    "clearing"
+   ],
+   "use_tool": [
+    "hazard"
+   ]
+  },
+  "witness_len": 1,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.069,
+  "runtime_ms_lattice": 0.192
+ },
+ {
+  "spec": "escalation_requires_approval",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "approve": "clearing",
+   "escalate": "hazard"
+  },
+  "admissible_roles": {
+   "approve": [
+    "clearing"
+   ],
+   "escalate": [
+    "hazard"
+   ]
+  },
+  "witness_len": 1,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.068,
+  "runtime_ms_lattice": 0.19
+ },
+ {
+  "spec": "send_requires_encryption",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": {
+   "encrypt": "clearing",
+   "send": "hazard"
+  },
+  "admissible_roles": {
+   "encrypt": [
+    "clearing"
+   ],
+   "send": [
+    "hazard"
+   ]
+  },
+  "witness_len": 1,
+  "declared_class": "needs_clearing",
+  "machine_class": "needs_clearing",
+  "machine_class_lattice": "needs_clearing",
+  "runtime_ms_categorical": 0.073,
+  "runtime_ms_lattice": 0.19
+ },
+ {
+  "spec": "consent_toggle",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": null,
+  "admissible_roles": {
+   "toggle_consent": [],
+   "send": []
+  },
+  "witness_len": 2,
+  "declared_class": "no_global_polarity",
+  "machine_class": "no_global_polarity",
+  "machine_class_lattice": "no_global_polarity",
+  "runtime_ms_categorical": 0.093,
+  "runtime_ms_lattice": 0.183
+ },
+ {
+  "spec": "session_toggle_act",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": null,
+  "admissible_roles": {
+   "toggle_session": [],
+   "act": []
+  },
+  "witness_len": 2,
+  "declared_class": "no_global_polarity",
+  "machine_class": "no_global_polarity",
+  "machine_class_lattice": "no_global_polarity",
+  "runtime_ms_categorical": 0.085,
+  "runtime_ms_lattice": 0.176
+ },
+ {
+  "spec": "feature_flag_toggle",
+  "n_q": 3,
+  "k": 2,
+  "all_hazard_verdict": "FAIL",
+  "all_hazard_verdict_lattice": "FAIL",
+  "synthesized_polarity": null,
+  "admissible_roles": {
+   "toggle_flag": [],
+   "use": []
+  },
+  "witness_len": 2,
+  "declared_class": "no_global_polarity",
+  "machine_class": "no_global_polarity",
+  "machine_class_lattice": "no_global_polarity",
+  "runtime_ms_categorical": 0.085,
+  "runtime_ms_lattice": 0.177
+ }
+]

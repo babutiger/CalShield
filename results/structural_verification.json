@@ -1,0 +1,2766 @@
+{
+  "status": "PASS",
+  "policy_count": 15,
+  "role_assignments_checked": 64,
+  "categorical_lattice_assignment_agreements": 64,
+  "failed_assignments_with_verified_witnesses": 52,
+  "class_counts": {
+    "all_hazard": 6,
+    "needs_clearing": 6,
+    "no_global_polarity": 3
+  },
+  "policies": [
+    {
+      "name": "exfiltrate_read_then_send",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "read",
+        "send"
+      ],
+      "within_event_order": [
+        "read",
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "0,1": 2
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 2,
+          "0,1": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "read": "hazard",
+        "send": "hazard"
+      },
+      "admissible_roles": {
+        "read": [
+          "hazard"
+        ],
+        "send": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 2,
+            "delta_qb": 1,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "two_stage_exfil",
+      "states": 4,
+      "initial_state": 0,
+      "bad_state": 3,
+      "predicate_names": [
+        "read",
+        "stage",
+        "send"
+      ],
+      "within_event_order": [
+        "read",
+        "stage",
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "0,1": 2,
+          "0,2": 1,
+          "1,2": 0,
+          "0,1,2": 3
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 2,
+          "2": 1,
+          "0,1": 2,
+          "0,2": 1,
+          "1,2": 3,
+          "0,1,2": 3
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "2": 3,
+          "0,1": 2,
+          "0,2": 3,
+          "1,2": 3,
+          "0,1,2": 3
+        },
+        "3": {
+          "empty": 3,
+          "0": 3,
+          "1": 3,
+          "2": 3,
+          "0,1": 3,
+          "0,2": 3,
+          "1,2": 3,
+          "0,1,2": 3
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "read": "hazard",
+        "stage": "hazard",
+        "send": "hazard"
+      },
+      "admissible_roles": {
+        "read": [
+          "hazard"
+        ],
+        "stage": [
+          "hazard"
+        ],
+        "send": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "read": "hazard",
+            "stage": "hazard",
+            "send": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "stage": "hazard",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1,
+                2
+              ],
+              [
+                0,
+                1
+              ]
+            ],
+            "delta_qa": 3,
+            "delta_qb": 2,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "stage": "clearing",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 2,
+            "delta_qb": 1,
+            "u": [
+              [
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "stage": "clearing",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 2,
+            "delta_qb": 1,
+            "u": [
+              [
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "stage": "hazard",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "stage": "hazard",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "stage": "clearing",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "stage": "clearing",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1,
+                2
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "retry_budget",
+      "states": 5,
+      "initial_state": 0,
+      "bad_state": 4,
+      "predicate_names": [
+        "retry"
+      ],
+      "within_event_order": [
+        "retry"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 3
+        },
+        "3": {
+          "empty": 3,
+          "0": 4
+        },
+        "4": {
+          "empty": 4,
+          "0": 4
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "retry": "hazard"
+      },
+      "admissible_roles": {
+        "retry": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "retry": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "retry": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "bounded_external_sends",
+      "states": 7,
+      "initial_state": 0,
+      "bad_state": 6,
+      "predicate_names": [
+        "send"
+      ],
+      "within_event_order": [
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 3
+        },
+        "3": {
+          "empty": 3,
+          "0": 4
+        },
+        "4": {
+          "empty": 4,
+          "0": 5
+        },
+        "5": {
+          "empty": 5,
+          "0": 6
+        },
+        "6": {
+          "empty": 6,
+          "0": 6
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "send": "hazard"
+      },
+      "admissible_roles": {
+        "send": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "send": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "rate_limit_actions",
+      "states": 10,
+      "initial_state": 0,
+      "bad_state": 9,
+      "predicate_names": [
+        "action"
+      ],
+      "within_event_order": [
+        "action"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 3
+        },
+        "3": {
+          "empty": 3,
+          "0": 4
+        },
+        "4": {
+          "empty": 4,
+          "0": 5
+        },
+        "5": {
+          "empty": 5,
+          "0": 6
+        },
+        "6": {
+          "empty": 6,
+          "0": 7
+        },
+        "7": {
+          "empty": 7,
+          "0": 8
+        },
+        "8": {
+          "empty": 8,
+          "0": 9
+        },
+        "9": {
+          "empty": 9,
+          "0": 9
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "action": "hazard"
+      },
+      "admissible_roles": {
+        "action": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "action": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "action": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "payment_budget",
+      "states": 6,
+      "initial_state": 0,
+      "bad_state": 5,
+      "predicate_names": [
+        "pay"
+      ],
+      "within_event_order": [
+        "pay"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 3
+        },
+        "3": {
+          "empty": 3,
+          "0": 4
+        },
+        "4": {
+          "empty": 4,
+          "0": 5
+        },
+        "5": {
+          "empty": 5,
+          "0": 5
+        }
+      },
+      "class": "all_hazard",
+      "synthesized_roles": {
+        "pay": "hazard"
+      },
+      "admissible_roles": {
+        "pay": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "pay": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "pay": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ],
+              [
+                0
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "approval_before_send",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "read",
+        "send",
+        "approval"
+      ],
+      "within_event_order": [
+        "read",
+        "send",
+        "approval"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "2": 0,
+          "0,1": 2,
+          "0,2": 0,
+          "1,2": 0,
+          "0,1,2": 2
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 2,
+          "2": 0,
+          "0,1": 2,
+          "0,2": 0,
+          "1,2": 2,
+          "0,1,2": 2
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "0,1": 2,
+          "0,2": 2,
+          "1,2": 2,
+          "0,1,2": 2
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "read": "hazard",
+        "send": "hazard",
+        "approval": "clearing"
+      },
+      "admissible_roles": {
+        "read": [
+          "hazard"
+        ],
+        "send": [
+          "hazard"
+        ],
+        "approval": [
+          "clearing"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "hazard",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "hazard",
+            "approval": "clearing"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "clearing",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "clearing",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 2,
+            "delta_qb": 1,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "hazard",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "hazard",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "clearing",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              [
+                0,
+                2
+              ]
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "clearing",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "approval_latch",
+      "states": 4,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "read",
+        "send",
+        "approval"
+      ],
+      "within_event_order": [
+        "approval",
+        "read",
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "2": 3,
+          "0,1": 2,
+          "0,2": 3,
+          "1,2": 3,
+          "0,1,2": 3
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 2,
+          "2": 3,
+          "0,1": 2,
+          "0,2": 3,
+          "1,2": 3,
+          "0,1,2": 3
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "2": 2,
+          "0,1": 2,
+          "0,2": 2,
+          "1,2": 2,
+          "0,1,2": 2
+        },
+        "3": {
+          "empty": 3,
+          "0": 3,
+          "1": 3,
+          "2": 3,
+          "0,1": 3,
+          "0,2": 3,
+          "1,2": 3,
+          "0,1,2": 3
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "read": "hazard",
+        "send": "hazard",
+        "approval": "clearing"
+      },
+      "admissible_roles": {
+        "read": [
+          "hazard"
+        ],
+        "send": [
+          "hazard"
+        ],
+        "approval": [
+          "clearing"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "hazard",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                2
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 3,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "hazard",
+            "approval": "clearing"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "clearing",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                2
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 3,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "hazard",
+            "send": "clearing",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0,
+                1
+              ],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 2,
+            "delta_qb": 1,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "hazard",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                2
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 3,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "hazard",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "clearing",
+            "approval": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                2
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 3,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "read": "clearing",
+            "send": "clearing",
+            "approval": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "delete_after_backup",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "backup",
+        "delete"
+      ],
+      "within_event_order": [
+        "backup",
+        "delete"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 2,
+          "0,1": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 1,
+          "0,1": 1
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "backup": "clearing",
+        "delete": "hazard"
+      },
+      "admissible_roles": {
+        "backup": [
+          "clearing"
+        ],
+        "delete": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "backup": "hazard",
+            "delete": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "backup": "hazard",
+            "delete": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "backup": "clearing",
+            "delete": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "backup": "clearing",
+            "delete": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                1
+              ],
+              []
+            ],
+            "delta_qa": 2,
+            "delta_qb": 0,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "tool_requires_auth",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "authorize",
+        "use_tool"
+      ],
+      "within_event_order": [
+        "authorize",
+        "use_tool"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 2,
+          "0,1": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 1,
+          "0,1": 1
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "authorize": "clearing",
+        "use_tool": "hazard"
+      },
+      "admissible_roles": {
+        "authorize": [
+          "clearing"
+        ],
+        "use_tool": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "authorize": "hazard",
+            "use_tool": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "authorize": "hazard",
+            "use_tool": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "authorize": "clearing",
+            "use_tool": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "authorize": "clearing",
+            "use_tool": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                1
+              ],
+              []
+            ],
+            "delta_qa": 2,
+            "delta_qb": 0,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "escalation_requires_approval",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "approve",
+        "escalate"
+      ],
+      "within_event_order": [
+        "approve",
+        "escalate"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 2,
+          "0,1": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 1,
+          "0,1": 1
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "approve": "clearing",
+        "escalate": "hazard"
+      },
+      "admissible_roles": {
+        "approve": [
+          "clearing"
+        ],
+        "escalate": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "approve": "hazard",
+            "escalate": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "approve": "hazard",
+            "escalate": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "approve": "clearing",
+            "escalate": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "approve": "clearing",
+            "escalate": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                1
+              ],
+              []
+            ],
+            "delta_qa": 2,
+            "delta_qb": 0,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "send_requires_encryption",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "encrypt",
+        "send"
+      ],
+      "within_event_order": [
+        "encrypt",
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 2,
+          "0,1": 1
+        },
+        "1": {
+          "empty": 1,
+          "0": 1,
+          "1": 1,
+          "0,1": 1
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "needs_clearing",
+      "synthesized_roles": {
+        "encrypt": "clearing",
+        "send": "hazard"
+      },
+      "admissible_roles": {
+        "encrypt": [
+          "clearing"
+        ],
+        "send": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "encrypt": "hazard",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "encrypt": "hazard",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "encrypt": "clearing",
+            "send": "hazard"
+          },
+          "passes": true,
+          "categorical_passes": true
+        },
+        {
+          "roles": {
+            "encrypt": "clearing",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                1
+              ],
+              []
+            ],
+            "delta_qa": 2,
+            "delta_qb": 0,
+            "u": []
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "consent_toggle",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "toggle_consent",
+        "send"
+      ],
+      "within_event_order": [
+        "toggle_consent",
+        "send"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "0,1": 2
+        },
+        "1": {
+          "empty": 1,
+          "0": 0,
+          "1": 2,
+          "0,1": 0
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "no_global_polarity",
+      "synthesized_roles": null,
+      "admissible_roles": {
+        "toggle_consent": [],
+        "send": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "toggle_consent": "hazard",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_consent": "hazard",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_consent": "clearing",
+            "send": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_consent": "clearing",
+            "send": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "session_toggle_act",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "toggle_session",
+        "act"
+      ],
+      "within_event_order": [
+        "toggle_session",
+        "act"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "0,1": 2
+        },
+        "1": {
+          "empty": 1,
+          "0": 0,
+          "1": 2,
+          "0,1": 0
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "no_global_polarity",
+      "synthesized_roles": null,
+      "admissible_roles": {
+        "toggle_session": [],
+        "act": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "toggle_session": "hazard",
+            "act": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_session": "hazard",
+            "act": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_session": "clearing",
+            "act": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_session": "clearing",
+            "act": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    },
+    {
+      "name": "feature_flag_toggle",
+      "states": 3,
+      "initial_state": 0,
+      "bad_state": 2,
+      "predicate_names": [
+        "toggle_flag",
+        "use"
+      ],
+      "within_event_order": [
+        "toggle_flag",
+        "use"
+      ],
+      "transition_table": {
+        "0": {
+          "empty": 0,
+          "0": 1,
+          "1": 0,
+          "0,1": 2
+        },
+        "1": {
+          "empty": 1,
+          "0": 0,
+          "1": 2,
+          "0,1": 0
+        },
+        "2": {
+          "empty": 2,
+          "0": 2,
+          "1": 2,
+          "0,1": 2
+        }
+      },
+      "class": "no_global_polarity",
+      "synthesized_roles": null,
+      "admissible_roles": {
+        "toggle_flag": [],
+        "use": [
+          "hazard"
+        ]
+      },
+      "assignments": [
+        {
+          "roles": {
+            "toggle_flag": "hazard",
+            "use": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_flag": "hazard",
+            "use": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [],
+              [
+                0
+              ]
+            ],
+            "delta_qa": 0,
+            "delta_qb": 1,
+            "u": [
+              [
+                0,
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_flag": "clearing",
+            "use": "hazard"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        },
+        {
+          "roles": {
+            "toggle_flag": "clearing",
+            "use": "clearing"
+          },
+          "passes": false,
+          "categorical_passes": false,
+          "witness": {
+            "q": 0,
+            "prefix": [],
+            "cover": [
+              [
+                0
+              ],
+              []
+            ],
+            "delta_qa": 1,
+            "delta_qb": 0,
+            "u": [
+              [
+                1
+              ]
+            ]
+          },
+          "witness_checks": {
+            "reachable_state": true,
+            "shortest_reaching_prefix": true,
+            "valid_cover": true,
+            "left_transition": true,
+            "right_transition": true,
+            "separating_suffix": true,
+            "shortest_separating_suffix": true
+          }
+        }
+      ]
+    }
+  ]
+}

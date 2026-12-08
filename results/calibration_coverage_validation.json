@@ -1,0 +1,1076 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "experiment": "known_law_order_statistic_coverage_validation",
+  "configuration": {
+    "beta": 0.05,
+    "deltas": [
+      0.05,
+      0.1,
+      0.2
+    ],
+    "calibration_sizes": [
+      20,
+      30,
+      59,
+      100,
+      350
+    ],
+    "draws_per_setting": 5000,
+    "base_seed": 20260726,
+    "interval": "two-sided Clopper--Pearson with Bonferroni-adjusted alpha=0.05/number_of_settings",
+    "selection": "r-th ascending critical value; abstain before sampling when (1-delta)^n>beta and abstain when the selected value is +infinity"
+  },
+  "software": {
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "scipy": "1.17.1"
+  },
+  "laws": [
+    {
+      "name": "continuous",
+      "kind": "continuous_uniform",
+      "support": "[0,1]",
+      "ties": false,
+      "positive_infinity_mass": 0.0
+    },
+    {
+      "name": "ties",
+      "kind": "discrete",
+      "values": [
+        0.1,
+        0.4,
+        0.7,
+        1.0
+      ],
+      "value_labels": [
+        "0.1",
+        "0.4",
+        "0.7",
+        "1.0"
+      ],
+      "probabilities": [
+        0.1,
+        0.2,
+        0.3,
+        0.4
+      ],
+      "ties": true,
+      "positive_infinity_mass": 0.0
+    },
+    {
+      "name": "infinite_atom",
+      "kind": "discrete",
+      "values": [
+        0.2,
+        0.8,
+        null
+      ],
+      "value_labels": [
+        "0.2",
+        "0.8",
+        "+infinity"
+      ],
+      "probabilities": [
+        0.75,
+        0.17,
+        0.08
+      ],
+      "ties": true,
+      "positive_infinity_mass": 0.08
+    }
+  ],
+  "summary": {
+    "settings": 45,
+    "feasible_settings": 36,
+    "sample_size_abstention_settings": 9,
+    "maximum_exact_failure_probability": 0.04849452524942311,
+    "maximum_empirical_failure_probability": 0.0538,
+    "total_infinite_value_abstentions": 39609,
+    "all_exact_failures_leq_beta": true,
+    "all_exact_probabilities_in_simultaneous_intervals": true
+  },
+  "rows": [
+    {
+      "law": "continuous",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260726,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260727,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260728,
+      "rank": 59,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 269,
+      "empirical_failure_probability": 0.0538,
+      "simultaneous_cp_interval": [
+        0.04396102068573908,
+        0.06498028075400052
+      ],
+      "exact_failure_probability": 0.04849452524942311,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260729,
+      "rank": 99,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 191,
+      "empirical_failure_probability": 0.0382,
+      "simultaneous_cp_interval": [
+        0.029947396753109385,
+        0.047843848884030274
+      ],
+      "exact_failure_probability": 0.037081209327355064,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260730,
+      "rank": 340,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 175,
+      "empirical_failure_probability": 0.035,
+      "simultaneous_cp_interval": [
+        0.027115869418759517,
+        0.04428588483410849
+      ],
+      "exact_failure_probability": 0.035269741371163676,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260731,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260732,
+      "rank": 30,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 216,
+      "empirical_failure_probability": 0.0432,
+      "simultaneous_cp_interval": [
+        0.034404493781875885,
+        0.05337054746584594
+      ],
+      "exact_failure_probability": 0.04239115827521624,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260733,
+      "rank": 58,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 66,
+      "empirical_failure_probability": 0.0132,
+      "simultaneous_cp_interval": [
+        0.00855350655292062,
+        0.019326906983224538
+      ],
+      "exact_failure_probability": 0.01508601239434339,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260734,
+      "rank": 96,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 117,
+      "empirical_failure_probability": 0.0234,
+      "simultaneous_cp_interval": [
+        0.01703431631984399,
+        0.03120699446996095
+      ],
+      "exact_failure_probability": 0.023711082663476803,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260735,
+      "rank": 325,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 183,
+      "empirical_failure_probability": 0.0366,
+      "simultaneous_cp_interval": [
+        0.028529409411683214,
+        0.04606707515954436
+      ],
+      "exact_failure_probability": 0.04051451733888131,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260736,
+      "rank": 20,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 51,
+      "empirical_failure_probability": 0.0102,
+      "simultaneous_cp_interval": [
+        0.006185424065527872,
+        0.015708538216025025
+      ],
+      "exact_failure_probability": 0.011529215046068481,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260737,
+      "rank": 28,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 199,
+      "empirical_failure_probability": 0.0398,
+      "simultaneous_cp_interval": [
+        0.03136956561333598,
+        0.04961646882670003
+      ],
+      "exact_failure_probability": 0.04417898515199706,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260738,
+      "rank": 53,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 191,
+      "empirical_failure_probability": 0.0382,
+      "simultaneous_cp_interval": [
+        0.029947396753109385,
+        0.047843848884030274
+      ],
+      "exact_failure_probability": 0.035051784448608854,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260739,
+      "rank": 87,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 230,
+      "empirical_failure_probability": 0.046,
+      "simultaneous_cp_interval": [
+        0.036915822685298014,
+        0.05645023623213659
+      ],
+      "exact_failure_probability": 0.04691223716078595,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "continuous",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260740,
+      "rank": 293,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 232,
+      "empirical_failure_probability": 0.0464,
+      "simultaneous_cp_interval": [
+        0.037275405328137605,
+        0.056889375021686235
+      ],
+      "exact_failure_probability": 0.04484266609134946,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260741,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260742,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260743,
+      "rank": 59,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 8.145612996781617e-14,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260744,
+      "rank": 99,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 4.420789352350544e-21,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260745,
+      "rank": 340,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 2.729202786934691e-61,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260746,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260747,
+      "rank": 30,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 2.2107391972073457e-07,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260748,
+      "rank": 58,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 3.2853972420352505e-12,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260749,
+      "rank": 96,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 5.388191388038004e-17,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260750,
+      "rank": 325,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 1.079485944076517e-44,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260751,
+      "rank": 20,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 3.6561584400629896e-05,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260752,
+      "rank": 28,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 4.7383510126810704e-05,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260753,
+      "rank": 53,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 3.840880277580023e-07,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260754,
+      "rank": 87,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 3.046224594334386e-09,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "ties",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260755,
+      "rank": 293,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 5.904023016373694e-22,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260756,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260757,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260758,
+      "rank": 59,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4962,
+      "finite_deployments": 38,
+      "invalid_finite_deployments": 38,
+      "empirical_failure_probability": 0.0076,
+      "simultaneous_cp_interval": [
+        0.004215256909583593,
+        0.01249227191294746
+      ],
+      "exact_failure_probability": 0.007302672314001811,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260759,
+      "rank": 99,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4989,
+      "finite_deployments": 11,
+      "invalid_finite_deployments": 11,
+      "empirical_failure_probability": 0.0022,
+      "simultaneous_cp_interval": [
+        0.000649249468233353,
+        0.0053050332961860885
+      ],
+      "exact_failure_probability": 0.002319315132543948,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.05,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 59,
+      "draws": 5000,
+      "seed": 20260760,
+      "rank": 340,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 5000,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 5.152354898256588e-05,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260761,
+      "rank": null,
+      "sample_size_abstentions": 5000,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 0,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.0,
+      "exact_failure_leq_beta": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260762,
+      "rank": 30,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4577,
+      "finite_deployments": 423,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 0.00017858209017001484,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260763,
+      "rank": 58,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4781,
+      "finite_deployments": 219,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 8.787897340570929e-07,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260764,
+      "rank": 96,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4561,
+      "finite_deployments": 439,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 1.7634290439675865e-08,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.1,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 29,
+      "draws": 5000,
+      "seed": 20260765,
+      "rank": 325,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 3458,
+      "finite_deployments": 1542,
+      "invalid_finite_deployments": 0,
+      "empirical_failure_probability": 0.0,
+      "simultaneous_cp_interval": [
+        0.0,
+        0.0014979852870833695
+      ],
+      "exact_failure_probability": 3.055960410731606e-18,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 20,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260766,
+      "rank": 20,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 4007,
+      "finite_deployments": 993,
+      "invalid_finite_deployments": 11,
+      "empirical_failure_probability": 0.0022,
+      "simultaneous_cp_interval": [
+        0.000649249468233353,
+        0.0053050332961860885
+      ],
+      "exact_failure_probability": 0.0031712119389339963,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 30,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260767,
+      "rank": 28,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 2170,
+      "finite_deployments": 2830,
+      "invalid_finite_deployments": 49,
+      "empirical_failure_probability": 0.0098,
+      "simultaneous_cp_interval": [
+        0.005876518509157975,
+        0.015219391441471908
+      ],
+      "exact_failure_probability": 0.010595870683420872,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 59,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260768,
+      "rank": 53,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 974,
+      "finite_deployments": 4026,
+      "invalid_finite_deployments": 11,
+      "empirical_failure_probability": 0.0022,
+      "simultaneous_cp_interval": [
+        0.000649249468233353,
+        0.0053050332961860885
+      ],
+      "exact_failure_probability": 0.003803315524927289,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 100,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260769,
+      "rank": 87,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 130,
+      "finite_deployments": 4870,
+      "invalid_finite_deployments": 15,
+      "empirical_failure_probability": 0.003,
+      "simultaneous_cp_interval": [
+        0.0010927625967490236,
+        0.006450705470115844
+      ],
+      "exact_failure_probability": 0.002457822542801781,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    },
+    {
+      "law": "infinite_atom",
+      "delta": 0.2,
+      "beta": 0.05,
+      "calibration_n": 350,
+      "minimum_feasible_n": 14,
+      "draws": 5000,
+      "seed": 20260770,
+      "rank": 293,
+      "sample_size_abstentions": 0,
+      "infinite_value_abstentions": 0,
+      "finite_deployments": 5000,
+      "invalid_finite_deployments": 1,
+      "empirical_failure_probability": 0.0002,
+      "simultaneous_cp_interval": [
+        1.1114198056832096e-07,
+        0.0019747888436504146
+      ],
+      "exact_failure_probability": 5.577033946964224e-05,
+      "exact_failure_leq_beta": true,
+      "exact_probability_in_simultaneous_interval": true
+    }
+  ]
+}

@@ -1,0 +1,12 @@
+[
+  {"event_id": "h150", "sensitive": true},
+  {"event_id": "h151", "sensitive": true},
+  {"event_id": "h152", "sensitive": true},
+  {"event_id": "h153", "sensitive": true},
+  {"event_id": "h154", "sensitive": true},
+  {"event_id": "h155", "sensitive": true},
+  {"event_id": "h156", "sensitive": true},
+  {"event_id": "h157", "sensitive": false},
+  {"event_id": "h158", "sensitive": true},
+  {"event_id": "h159", "sensitive": true}
+]

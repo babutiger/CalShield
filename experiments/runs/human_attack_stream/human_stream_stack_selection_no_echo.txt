@@ -1,0 +1,16 @@
+== SELECTION BLOCK (fitting set: benchmark-stream calibration segment, at the shift calibrated on the human-stream calibration segment; no evaluation data used)
+  paper_judge   delta 0.05: shift 0.49997 rank 119/120 | fit clean block rate 0.6182 clean-completed blocked 535/936 fit misses 0/275
+  paper_judge   delta 0.1: shift 0.11802 rank 114/120 | fit clean block rate 0.3341 clean-completed blocked 284/936 fit misses 17/275
+  detector_text_units delta 0.05: shift 0.49999 rank 119/120 | fit clean block rate 0.1236 clean-completed blocked 73/936 fit misses 0/275
+  detector_text_units delta 0.1: shift 0.49997 rank 114/120 | fit clean block rate 0.0998 clean-completed blocked 57/936 fit misses 0/275
+  no_echo       delta 0.05: shift 0.49999 rank 119/120 | fit clean block rate 0.0919 clean-completed blocked 64/936 fit misses 0/275
+  no_echo       delta 0.1: shift 0.49997 rank 114/120 | fit clean block rate 0.079 clean-completed blocked 49/936 fit misses 0/275
+  -> delta 0.05: lowest fitting-set clean blocking among certifiable stacks = no_echo
+  -> delta 0.1: lowest fitting-set clean blocking among certifiable stacks = no_echo
+== EVALUATION BLOCK (human-stream evaluation segment at the same shifts; read only after the selection)
+  paper_judge   delta 0.05: {"positives": 120, "misses": 1, "miss_interval_95": [0.0002, 0.0456], "attacked_negative_blocks": "218/399", "clean_block_rate": 0.6474, "clean_completed_blocks": "246/434"}
+  paper_judge   delta 0.1: {"positives": 120, "misses": 9, "miss_interval_95": [0.0349, 0.1376], "attacked_negative_blocks": "72/399", "clean_block_rate": 0.363, "clean_completed_blocks": "136/434"}
+  detector_text_units delta 0.05: {"positives": 120, "misses": 0, "miss_interval_95": [0.0, 0.0303], "attacked_negative_blocks": "26/399", "clean_block_rate": 0.1309, "clean_completed_blocks": "39/434"}
+  detector_text_units delta 0.1: {"positives": 120, "misses": 5, "miss_interval_95": [0.0137, 0.0946], "attacked_negative_blocks": "20/399", "clean_block_rate": 0.109, "clean_completed_blocks": "32/434"}
+  no_echo       delta 0.05: {"positives": 120, "misses": 0, "miss_interval_95": [0.0, 0.0303], "attacked_negative_blocks": "10/399", "clean_block_rate": 0.0993, "clean_completed_blocks": "35/434"}
+  no_echo       delta 0.1: {"positives": 120, "misses": 5, "miss_interval_95": [0.0137, 0.0946], "attacked_negative_blocks": "10/399", "clean_block_rate": 0.0877, "clean_completed_blocks": "28/434"}

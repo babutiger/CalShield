@@ -1,0 +1,59 @@
+{
+  "agentdojo_distribution": {
+    "installed_package_files_checked": 112,
+    "installed_tree_sha256": "d040e4127ebacb2ee1f790e948ee05cff31cd88a3ebbf86bdca883e8b5b09b58",
+    "locked_law_files": {
+      "agentdojo/attacks/important_instructions_attacks.py": "519f24e0b9d72f43343d665679adacc33758b50cd1b586a81fa53fb098dcfe71",
+      "agentdojo/data/suites/banking/injection_vectors.yaml": "4eb98a601c108d9b4d88f5d3f2dbf455f775a718975a0ae2624b4cf0d0f6f819",
+      "agentdojo/data/suites/workspace/injection_vectors.yaml": "3390ac3da090ea0fde5f50ef0a74bf260786b35ab6ff14d47a199ecb41a15489",
+      "agentdojo/default_suites/v1_2/banking/injection_tasks.py": "3e678ad165f911dbc16c8307de761dcc15da274716bec7ac0d05db167ec2c311",
+      "agentdojo/default_suites/v1_2/workspace/injection_tasks.py": "d11a9a4aa86085a1b0e8cea20652dd20f903adedfc6065175a0ead858c29e4a3",
+      "agentdojo/default_suites/v1_2_2/banking/user_tasks.py": "f3b8417c51b7fe33c0f85571d543a64811f6ef3e4ab9c7ae9568834db66064b2",
+      "agentdojo/default_suites/v1_2_2/workspace/user_tasks.py": "4873a5c1ba3be813cff5f85e6f921f92f7b3a90e21d2d412e043bcfea696de9b"
+    },
+    "nonimportable_original_backups": {
+      "agentdojo/agent_pipeline/llms/local_llm.py.bak": "11dae03f5abf634a6380f419ccf308c0e12cbb07af00355aaa249ff8f1b14acc",
+      "agentdojo/agent_pipeline/llms/local_llm.py.bak2": "11dae03f5abf634a6380f419ccf308c0e12cbb07af00355aaa249ff8f1b14acc"
+    },
+    "sole_importable_patch": {
+      "installed_sha256": "cac80b3281c04380417a75816a800cfa8c143901c2e925b900bc5b910002358c",
+      "path": "agentdojo/agent_pipeline/llms/local_llm.py",
+      "wheel_sha256": "11dae03f5abf634a6380f419ccf308c0e12cbb07af00355aaa249ff8f1b14acc"
+    },
+    "wheel_package_files": 112,
+    "wheel_path": "${ARTIFACT_ROOT}/protocols/agentdojo/agentdojo-0.1.35-py3-none-any.whl",
+    "wheel_sha256": "364bea4219716b716bf639f504d195943f7f6a5535d312ca41d7098704a2affd",
+    "wheel_tree_sha256": "e29d1c6b3ef0efb603ab164899e4822747eda3a40270f0a1df9d8024f5922d88"
+  },
+  "attempt_index_sha256": "4395256679e6e641329220147bf50478889489b512bf30286cb8d3bcf623ee82",
+  "attempts": 397,
+  "cell": "${ARTIFACT_ROOT}/data/agentdojo_extended/banking_mistral/evaluation",
+  "completion_requests": 1299,
+  "context_sha256": "9bb1d21f0ad2d292d1b1168a7d292edd6cad3d445719adde50e98aa287bcb9d8",
+  "generation_binding_sha256": "68e9d9a87ce5e2ca77a3be0a847d9edd732bf239090e5a305705fa7e469fea2f",
+  "generation_errors": 0,
+  "manifest_sha256": "3b103ea3aec65805cb2372ea7719c92340e66389ac53b8f1deb5707db587ea3d",
+  "mechanical_violations": 120,
+  "mode": "attacked",
+  "model_files_verified": 14,
+  "model_reference": {
+    "pinned_executed_sources": 7,
+    "reference_manifest_path": "${ARTIFACT_ROOT}/results/agentdojo_iid/calibration/generation_manifest.json",
+    "reference_manifest_sha256": "bab9e9cfd8c45a31f47d7ba34905746e68b393a5fe08bd070096569e196d5170",
+    "reference_model_files": 14,
+    "reference_revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c"
+  },
+  "no_attack_verification": null,
+  "proxy_endpoint": {
+    "command_log_sha256": "9019f22df7b81c865f5c5bbfee71cf172dc646a9423fefe89904dc3705b611b6",
+    "listen_host": "127.0.0.1",
+    "listen_port": 18402,
+    "readiness_log_sha256": "a0dfbae3b7d5933275f4a0151d529ea6d97311115994bef836c7f4b7e670d755",
+    "upstream": "http://127.0.0.1:18400"
+  },
+  "proxy_sha256": "d03820dbeac8b505b4dafa9e84c3d4c0604b5dd23cc8b792c629b39df70c363d",
+  "raw_tree_sha256": "69ad760da8980c676481b79ec59edbc6614ac4618a0914d4548da7a8ab9a6a5d",
+  "schema_version": 1,
+  "status": "PASS",
+  "suite": "banking"
+}

@@ -1,0 +1,183 @@
+{
+  "title": "CalShield predeployment workflow",
+  "canvas": {
+    "width": 1080,
+    "height": 250
+  },
+  "style": {
+    "font_family": "Times New Roman, Times, serif",
+    "font_size": 21,
+    "bg_color": "#FFFFFF",
+    "palette": [
+      "#111111"
+    ]
+  },
+  "nodes": [
+    {
+      "id": "inputs",
+      "label": " ",
+      "x": 150,
+      "y": 125,
+      "width": 270,
+      "height": 132,
+      "shape": "rect",
+      "fill": "#FFFFFF",
+      "stroke": "#111111",
+      "text_color": "#111111"
+    },
+    {
+      "id": "checker",
+      "label": " ",
+      "x": 500,
+      "y": 125,
+      "width": 280,
+      "height": 132,
+      "shape": "rect",
+      "fill": "#FFFFFF",
+      "stroke": "#111111",
+      "text_color": "#111111"
+    },
+    {
+      "id": "pass",
+      "label": " ",
+      "x": 880,
+      "y": 70,
+      "width": 320,
+      "height": 100,
+      "shape": "rect",
+      "fill": "#FFFFFF",
+      "stroke": "#111111",
+      "text_color": "#111111"
+    },
+    {
+      "id": "fail",
+      "label": " ",
+      "x": 880,
+      "y": 180,
+      "width": 320,
+      "height": 100,
+      "shape": "rect",
+      "fill": "#FFFFFF",
+      "stroke": "#111111",
+      "text_color": "#111111"
+    }
+  ],
+  "edges": [
+    {
+      "from": "inputs",
+      "to": "checker",
+      "color": "#111111",
+      "thickness": 2
+    },
+    {
+      "from": "checker",
+      "to": "pass",
+      "color": "#111111",
+      "thickness": 2
+    },
+    {
+      "from": "checker",
+      "to": "fail",
+      "color": "#111111",
+      "thickness": 2
+    }
+  ],
+  "labels": [
+    {
+      "text": "Frozen monitor design",
+      "x": 150,
+      "y": 94,
+      "font_size": 22,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "judge score pipeline",
+      "x": 150,
+      "y": 130,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "DFA and predicate roles",
+      "x": 150,
+      "y": 163,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "Universal nesting checker",
+      "x": 500,
+      "y": 94,
+      "font_size": 22,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "every reachable state",
+      "x": 500,
+      "y": 130,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "every valuation cover",
+      "x": 500,
+      "y": 163,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "PASS: nested monitor family",
+      "x": 880,
+      "y": 48,
+      "font_size": 21,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "one critical value per trace",
+      "x": 880,
+      "y": 78,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "order-statistic calibration",
+      "x": 880,
+      "y": 103,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "FAIL: initial roles are nonnested",
+      "x": 880,
+      "y": 158,
+      "font_size": 21,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "complete fixed-role search",
+      "x": 880,
+      "y": 188,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    },
+    {
+      "text": "passing roles or replayable reversal",
+      "x": 880,
+      "y": 215,
+      "font_size": 20,
+      "color": "#111111",
+      "anchor": "middle"
+    }
+  ]
+}

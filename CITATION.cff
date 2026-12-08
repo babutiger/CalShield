@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or data, please cite the paper below."
+title: "CalShield: Certifying Shared-Threshold Nesting for Miss-Rate Control in LLM-Agent Monitors"
+type: software
+authors:
+  - family-names: Xu
+    given-names: Jin
+    affiliation: Tongji University
+  - family-names: Zhang
+    given-names: Miaomiao
+    affiliation: Tongji University
+  - family-names: Du
+    given-names: Bowen
+    affiliation: Tongji University
+license: MIT
+preferred-citation:
+  type: conference-paper
+  title: "CalShield: Certifying Shared-Threshold Nesting for Miss-Rate Control in LLM-Agent Monitors"
+  authors:
+    - family-names: Xu
+      given-names: Jin
+    - family-names: Zhang
+      given-names: Miaomiao
+    - family-names: Du
+      given-names: Bowen
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI-27)"
+  year: 2027

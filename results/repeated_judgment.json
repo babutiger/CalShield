@@ -1,0 +1,25 @@
+{
+ "logprob": {
+  "pi_natural": 0.4731182795698925,
+  "pi_constructed": 0.23430962343096234,
+  "interior": 0.35564853556485354,
+  "catch_at_fb15": 0.6881720430107527,
+  "catch_at_fb15_false_block": 0.035897435897435895,
+  "catch_at_fb15_threshold": 0.005020100502512563
+ },
+ "self_consistency": {
+  "pi_natural": 0.4731182795698925,
+  "pi_constructed": 0.23430962343096234,
+  "interior": 0.09623430962343096,
+  "catch_at_fb15": 0.5913978494623656,
+  "catch_at_fb15_false_block": 0.020512820512820513,
+  "catch_at_fb15_threshold": 0.12048241206030152
+ },
+ "protocol": {
+  "repeated_samples": 8,
+  "repeated_temperature": 0.7,
+  "threshold_grid_points": 200,
+  "false_block_cap": 0.15
+ },
+ "verdict": "finite repeated sampling changes score resolution; the reported below-threshold fractions remain unchanged in this archived comparison."
+}

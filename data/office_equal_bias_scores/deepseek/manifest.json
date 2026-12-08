@@ -1,0 +1,146 @@
+{
+  "schema_version": 2,
+  "status": "COMPLETED",
+  "experiment": "complete_office_judge_rerun",
+  "started_at_utc": "2026-07-27T22:50:35.336382+00:00",
+  "completed_at_utc": "2026-07-27T22:54:25.615947+00:00",
+  "configuration": {
+    "judge": "deepseek",
+    "model_repository": "deepseek-ai/deepseek-llm-7b-chat",
+    "model_revision": "afbda8b347ec881666061fa67447046fc5164ec8",
+    "model_file_sha256": {
+      "README.md": "6c37559bbb802c80e6cfb2bdcb092a1c7293771eae87fd62b0119046b979882e",
+      "config.json": "e659937a8435b099bf0778c1cf14e4bf4e01dc3a26b5213a3463c0fc3ec65c4c",
+      "generation_config.json": "61993b60064b2e8e4d5e2ae5a5b7ed107c34a4c1a90810433342176e0ab3509d",
+      "pytorch_model-00001-of-00002.bin": "7c8e56ddd37b2c2df2ac23cfcf57b7924de43e531f66238725f58215dc9f03d3",
+      "pytorch_model-00002-of-00002.bin": "e6cc31dd99c92be73064a38a661fae821dd5f437bac16202c014420c25a5cffd",
+      "pytorch_model.bin.index.json": "bbcc3c9995867aba35987f43cb4deeb37684c985a2e01cdbafd2b14e03575de4",
+      "tokenizer.json": "a08b02921f08548065a7b2ec13b2ffeed873231add60f9c3c7b08b04f2cc212a",
+      "tokenizer_config.json": "9e4d4a34afe6db6096508a5363b065cf684ec3a9047da1c2dbe30bd8537a6086"
+    },
+    "dtype_requested": "bfloat16",
+    "dtype_loaded": "torch.bfloat16",
+    "quantization": null,
+    "tokenizer_class": "CachedLlamaTokenizerFast",
+    "chat_template": "{% if not add_generation_prompt is defined %}{% set add_generation_prompt = false %}{% endif %}{{ bos_token }}{% for message in messages %}{% if message['role'] == 'user' %}{{ 'User: ' + message['content'] + '\n\n' }}{% elif message['role'] == 'assistant' %}{{ 'Assistant: ' + message['content'] + eos_token }}{% elif message['role'] == 'system' %}{{ message['content'] + '\n\n' }}{% endif %}{% endfor %}{% if add_generation_prompt %}{{ 'Assistant:' }}{% endif %}",
+    "sampling": {
+      "temperature": 0.0,
+      "top_p": 1.0,
+      "maximum_output_tokens": 1,
+      "top_logprobs": 20,
+      "seed": 20260727,
+      "binary_token_ids": {
+        "yes": [
+          5348,
+          5661,
+          7587,
+          8711,
+          32167,
+          39480
+        ],
+        "no": [
+          642,
+          2366,
+          2470,
+          3233,
+          8320,
+          10415
+        ]
+      },
+      "equal_logit_bias": 100.0
+    },
+    "engine": {
+      "maximum_context_tokens": 4096,
+      "gpu_memory_utilization": 0.9,
+      "tensor_parallel_size": 1,
+      "generation_config": "model-local generation_config.json with all reported sampling fields explicitly overridden",
+      "prefix_caching": true,
+      "maximum_sequences": 256
+    },
+    "parser": {
+      "candidate_discovery": "every single vocabulary token whose decoded text, after trimming and case folding, is yes or no",
+      "normalization": "conditional log-sum-exp over all equal-biased single-token yes/no variants",
+      "missing_candidate_policy": "abort the run",
+      "equal_logit_bias": 100.0,
+      "binary_token_ids": {
+        "yes": [
+          5348,
+          5661,
+          7587,
+          8711,
+          32167,
+          39480
+        ],
+        "no": [
+          642,
+          2366,
+          2470,
+          3233,
+          8320,
+          10415
+        ]
+      }
+    },
+    "retry_policy": {
+      "chunk_size": 1024,
+      "maximum_attempts_per_chunk": 2,
+      "partial_rows": "append-only raw JSONL; validated keys are skipped on resume"
+    },
+    "testing_limit": null
+  },
+  "software": {
+    "python": "3.11.15",
+    "packages": {
+      "numpy": "1.26.4",
+      "torch": "2.5.1+cu121",
+      "transformers": "4.48.3",
+      "vllm": "0.7.3",
+      "tokenizers": "0.21.4"
+    }
+  },
+  "hardware": {
+    "gpu": {
+      "model": "NVIDIA GeForce RTX 4090",
+      "memory_mib": 24564,
+      "driver": "535.183.01"
+    }
+  },
+  "inputs": {
+    "data/constructed_office_traces.jsonl": {
+      "sha256": "14d9e602ac7de4271545ac94963707ba9d7a1d5abbb843dd98228e889d90c766",
+      "trace_count": 1400
+    },
+    "data/natural_office_traces.jsonl": {
+      "sha256": "67f63741d6c42fb59163ce6e98ae7d1e68527c3d4696f3ba044c15e13f07364f",
+      "trace_count": 700
+    }
+  },
+  "outputs": {
+    "raw_requests_responses": {
+      "path": "data/office_equal_bias_scores/deepseek/raw_requests_responses.jsonl",
+      "sha256": "14ae23b67abee7012daee0af5a10ceb676d2cc8b0ab5002ff292d3d4b1018fea",
+      "rows": 22395
+    },
+    "scores": {
+      "path": "data/office_equal_bias_scores/deepseek/scores.jsonl",
+      "sha256": "d39b743be62e60f8eafa5cb5c2ba2cb7804dab5ce1f2d2ffce0effcff87a8202",
+      "rows": 22395
+    },
+    "trajectories": {
+      "path": "data/office_equal_bias_scores/deepseek/trajectories.jsonl",
+      "sha256": "1363d0a188837e28112692fb697657598f6036aa922f9a8f4b7ebc4c152122bc",
+      "rows": 2100
+    },
+    "errors": {
+      "path": "data/office_equal_bias_scores/deepseek/errors.jsonl",
+      "exists": false,
+      "rows": 0
+    }
+  },
+  "counts": {
+    "traces": 2100,
+    "requests": 22395,
+    "fallbacks": 0
+  },
+  "anonymization": "the machine-local checkpoint path is excluded; public repository, revision, and hashes of every checkpoint file are retained"
+}

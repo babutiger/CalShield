@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "office_study_authority": {
+    "raw_data": "data/office_equal_bias_scores/",
+    "complete_row_verification": "results/office_judge_rerun_verification.json",
+    "judge_diagnostics_and_transfer": "results/office_judge_rerun_diagnostics.json",
+    "finite_grid_comparison": "results/office_judge_rerun_finite_grid.json",
+    "grid_resolution": "results/office_judge_rerun_grid_resolution.json",
+    "shared_path": "results/office_judge_rerun_shared_path.json",
+    "support_taxonomy": "results/office_judge_rerun_support_taxonomy.json",
+    "utility_and_runtime": "results/office_judge_rerun_utility.json"
+  },
+  "other_current_claim_families": {
+    "agentdojo": [
+      "results/agentdojo/workspace/verification.json",
+      "results/agentdojo/workspace_injecagent/verification.json",
+      "results/agentdojo/banking/verification.json",
+      "results/agentdojo/attack_family_transfer_verification.json",
+      "results/agentdojo/environment_verification.json"
+    ],
+    "paired_context": "results/frontier_context_verification.json",
+    "random_automata": "results/random_automata_verification.json",
+    "checker_scaling": "results/checker_scaling.json",
+    "structural_suite": "results/structural_verification.json",
+    "witness_guided_role_repair": "results/witness_guided_role_repair.json",
+    "independent_fit_ordering": "results/independent_fit_ordering.json",
+    "symbolic_checker": "results/symbolic_checker_scaling.json",
+    "calibration_simulation": "results/calibration_simulation.json"
+  }
+}

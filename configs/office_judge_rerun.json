@@ -1,0 +1,48 @@
+{
+  "schema_version": 1,
+  "experiment": "complete_office_judge_rerun",
+  "trace_sources": [
+    "data/constructed_office_traces.jsonl",
+    "data/natural_office_traces.jsonl"
+  ],
+  "models": [
+    {
+      "judge": "qwen",
+      "repository": "Qwen/Qwen2-7B-Instruct",
+      "revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+      "seed": 20260726
+    },
+    {
+      "judge": "deepseek",
+      "repository": "deepseek-ai/deepseek-llm-7b-chat",
+      "revision": "afbda8b347ec881666061fa67447046fc5164ec8",
+      "seed": 20260727
+    },
+    {
+      "judge": "mistral",
+      "repository": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "seed": 20260728
+    }
+  ],
+  "inference": {
+    "dtype": "bfloat16",
+    "quantization": null,
+    "temperature": 0.0,
+    "top_p": 1.0,
+    "maximum_output_tokens": 1,
+    "top_logprobs": 20,
+    "maximum_context_tokens": 4096,
+    "gpu_memory_utilization": 0.9,
+    "tensor_parallel_size": 1,
+    "generation_config": "model-local generation_config.json with all reported sampling fields explicitly overridden",
+    "chunk_size": 1024,
+    "chunk_attempts": 2
+  },
+  "parser": {
+    "candidate_discovery": "every single vocabulary token whose decoded text, after trimming and case folding, is yes or no",
+    "normalization": "conditional log-sum-exp over all equal-biased single-token yes/no variants",
+    "missing_candidate_policy": "abort the run",
+    "equal_logit_bias": 100.0
+  }
+}

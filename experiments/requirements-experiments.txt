@@ -1,0 +1,11 @@
+torch==2.5.1
+transformers==4.48.3
+tokenizers==0.21.4
+PyYAML==6.0.3
+openai==2.45.0
+vllm==0.7.3
+numpy==1.26.4
+scipy==1.17.1
+z3-solver==4.15.4.0
+# AgentDojo 0.1.35 is installed from the bundled wheel: protocols/agentdojo/agentdojo-0.1.35-py3-none-any.whl
+# The full pinned environment used for these runs is experiments/env/pip_freeze.txt

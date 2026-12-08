@@ -1,0 +1,907 @@
+{
+  "schema_version": 1,
+  "status": "PASS",
+  "experiment": "standard_symbolic_baseline_comparison",
+  "algorithm_scope": "exact fixed-order sequentialization of co-firing predicates",
+  "methods": {
+    "explicit": "materialized Boolean valuation transition table",
+    "dynamic_product": "CalShield layer-wise merged DFA-state-pair frontier",
+    "smt_z3": "independent Z3 Boolean-context and integer-state encoding"
+  },
+  "machine": {
+    "cpu_model": "AMD EPYC 9754 128-Core Processor",
+    "logical_cpus": 32,
+    "operating_system": "Linux-5.15.0-116-generic-x86_64-with-glibc2.31",
+    "python": "3.11.15",
+    "numpy": "1.26.4",
+    "z3": "4.15.4"
+  },
+  "input_sha256": {
+    "scripts/benchmark_symbolic_baselines.py": "1f9c5d9ea0f5f2de90288be922fbec0608a7354202a484ec030fac4484541dea",
+    "src/calshield/lattice.py": "b640b83ffc1f0d65ebbe9972d64499b2b9a4e9994f97c2b39494fc292392ec3f",
+    "src/calshield/sequential_symbolic.py": "03a415cea437a9386e7e374a9051dea2288492349005165501dd9ddca5c9aac0",
+    "src/calshield/sequential_smt.py": "cf98d95f2da363eb9827488f4bc6cc26fa936b6624287ceebf395cf0268a26fe",
+    "src/calshield/specifications.py": "ee2ab27161999cdc2950d520880c08c195e82ae64943ab94df4e867360ff7527"
+  },
+  "real_stateful_suite": {
+    "policy_count": 15,
+    "repeats": 25,
+    "timing_scope": "complete two-direction analysis for all policies, including method-specific preprocessing and failure witnesses",
+    "methods": {
+      "explicit": {
+        "median_seconds": 0.0020519159734249115,
+        "p95_seconds": 0.0021023739594966174,
+        "minimum_seconds": 0.0019169538281857967,
+        "maximum_seconds": 0.0021616658195853233,
+        "all_seconds": [
+          0.002026734873652458,
+          0.0020752449054270983,
+          0.0020504859276115894,
+          0.001944245072081685,
+          0.0020519159734249115,
+          0.002051966032013297,
+          0.001986235147342086,
+          0.002068354981020093,
+          0.002018935978412628,
+          0.0019413148984313011,
+          0.00205994606949389,
+          0.0020912059117108583,
+          0.001958616077899933,
+          0.0020787559915333986,
+          0.0020610361825674772,
+          0.0019254449289292097,
+          0.002105165971443057,
+          0.002053515985608101,
+          0.0019694948568940163,
+          0.0020760949701070786,
+          0.0020730060059577227,
+          0.0019597948994487524,
+          0.0021616658195853233,
+          0.0020419450011104345,
+          0.0019169538281857967
+        ]
+      },
+      "dynamic_product": {
+        "median_seconds": 0.0010806990321725607,
+        "p95_seconds": 0.0011163550429046155,
+        "minimum_seconds": 0.0010180168319493532,
+        "maximum_seconds": 0.001161778811365366,
+        "all_seconds": [
+          0.0010806990321725607,
+          0.0010935780592262745,
+          0.001161778811365366,
+          0.0010180168319493532,
+          0.001092117978259921,
+          0.0010672679636627436,
+          0.001035768073052168,
+          0.0011110990308225155,
+          0.0010892681311815977,
+          0.0010325978510081768,
+          0.0010984381660819054,
+          0.0010730880312621593,
+          0.001037708017975092,
+          0.0011029280722141266,
+          0.0010933580342680216,
+          0.0010214580688625574,
+          0.0011176690459251404,
+          0.0010958279017359018,
+          0.00103458808735013,
+          0.0011057478841394186,
+          0.0010694880038499832,
+          0.0010218580719083548,
+          0.0010944090317934752,
+          0.0010786689817905426,
+          0.001033008098602295
+        ]
+      },
+      "smt_z3": {
+        "median_seconds": 0.1867759188171476,
+        "p95_seconds": 0.18752349046990274,
+        "minimum_seconds": 0.18587792199105024,
+        "maximum_seconds": 0.18825715011917055,
+        "all_seconds": [
+          0.18695904011838138,
+          0.18653497798368335,
+          0.18612544308416545,
+          0.18633350613527,
+          0.18587792199105024,
+          0.18710915092378855,
+          0.18624500487931073,
+          0.1860800830181688,
+          0.18661249708384275,
+          0.18693418009206653,
+          0.186680578161031,
+          0.1864940458908677,
+          0.18697574990801513,
+          0.1875796450767666,
+          0.1867759188171476,
+          0.18825715011917055,
+          0.18723381194286048,
+          0.18695574020966887,
+          0.18712878110818565,
+          0.18676100787706673,
+          0.18706004112027586,
+          0.18729887204244733,
+          0.1866569179110229,
+          0.18627886497415602,
+          0.18711780197918415
+        ]
+      }
+    },
+    "median_speedup_over_explicit": 1.8986932645806902,
+    "median_speedup_over_smt": 172.82880178181205,
+    "per_policy_first_run": [
+      {
+        "policy": "exfiltrate_read_then_send",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.0001749410293996334,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 9.897095151245594e-05,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.01644275593571365,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "two_stage_exfil",
+        "predicates": 3,
+        "states": 4,
+        "directional_checks": 6,
+        "methods": {
+          "explicit": {
+            "seconds": 0.0002799821086227894,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 0.0001854212023317814,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.02583619812503457,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "retry_budget",
+        "predicates": 1,
+        "states": 5,
+        "directional_checks": 2,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00015562097541987896,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 6.767082959413528e-05,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.0073287158738821745,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "bounded_external_sends",
+        "predicates": 1,
+        "states": 7,
+        "directional_checks": 2,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00019353092648088932,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 0.00010430091060698032,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.016823209123685956,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "rate_limit_actions",
+        "predicates": 1,
+        "states": 10,
+        "directional_checks": 2,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00040944316424429417,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 0.00022646202705800533,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.04630110412836075,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "payment_budget",
+        "predicates": 1,
+        "states": 6,
+        "directional_checks": 2,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00018099206499755383,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 8.157012052834034e-05,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.011513159144669771,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "approval_before_send",
+        "predicates": 3,
+        "states": 3,
+        "directional_checks": 6,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00022658193483948708,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 0.00012211105786263943,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.016110114054754376,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "approval_latch",
+        "predicates": 3,
+        "states": 4,
+        "directional_checks": 6,
+        "methods": {
+          "explicit": {
+            "seconds": 0.0002703119534999132,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 0.00013764086179435253,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.024291464826092124,
+            "verdict_signature": [
+              [
+                true,
+                false
+              ],
+              [
+                true,
+                false
+              ],
+              [
+                false,
+                true
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "delete_after_backup",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.0001307011116296053,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 6.500002928078175e-05,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.005960195790976286,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "tool_requires_auth",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00012134085409343243,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 5.931011401116848e-05,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.005981936119496822,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "escalation_requires_approval",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.0001193508505821228,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 5.7480065152049065e-05,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.005839545046910644,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "send_requires_encryption",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00011653220281004906,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 5.763000808656216e-05,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.0059006549417972565,
+            "verdict_signature": [
+              [
+                false,
+                true
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "consent_toggle",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00012946105562150478,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 7.454119622707367e-05,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.004666134947910905,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "session_toggle_act",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00011762999929487705,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 6.689084693789482e-05,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.004525274969637394,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      },
+      {
+        "policy": "feature_flag_toggle",
+        "predicates": 2,
+        "states": 3,
+        "directional_checks": 4,
+        "methods": {
+          "explicit": {
+            "seconds": 0.00011445116251707077,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "dynamic_product": {
+            "seconds": 6.703101098537445e-05,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          },
+          "smt_z3": {
+            "seconds": 0.0045303350780159235,
+            "verdict_signature": [
+              [
+                false,
+                false
+              ],
+              [
+                true,
+                false
+              ]
+            ]
+          }
+        }
+      }
+    ]
+  },
+  "generated_cases": [
+    {
+      "predicates": 6,
+      "states": 16,
+      "repeats": 7,
+      "methods": {
+        "dynamic_product": {
+          "median_seconds": 0.003117213025689125,
+          "p95_seconds": 0.003349297703243792,
+          "minimum_seconds": 0.0030594728887081146,
+          "maximum_seconds": 0.0034130059648305178,
+          "all_seconds": [
+            0.00319097307510674,
+            0.003117213025689125,
+            0.003060663118958473,
+            0.0030594728887081146,
+            0.003081544069573283,
+            0.0034130059648305178,
+            0.0032006450928747654
+          ]
+        },
+        "smt_z3": {
+          "median_seconds": 2.3177666780538857,
+          "p95_seconds": 2.328788648592308,
+          "minimum_seconds": 2.310909762047231,
+          "maximum_seconds": 2.332874275976792,
+          "all_seconds": [
+            2.310909762047231,
+            2.313211757922545,
+            2.332874275976792,
+            2.3177666780538857,
+            2.3192555180285126,
+            2.3138309540227056,
+            2.3178728439379483
+          ]
+        }
+      },
+      "dynamic_median_speedup_over_smt": 743.5381088661705
+    },
+    {
+      "predicates": 10,
+      "states": 32,
+      "repeats": 7,
+      "methods": {
+        "dynamic_product": {
+          "median_seconds": 0.033036572858691216,
+          "p95_seconds": 0.03401662609539926,
+          "minimum_seconds": 0.032995720859616995,
+          "maximum_seconds": 0.03401875006966293,
+          "all_seconds": [
+            0.03401875006966293,
+            0.03301386209204793,
+            0.03300607297569513,
+            0.0340116701554507,
+            0.033036572858691216,
+            0.032995720859616995,
+            0.03314278391189873
+          ]
+        },
+        "smt_z3": {
+          "median_seconds": 90.6602373609785,
+          "p95_seconds": 90.79486022214405,
+          "minimum_seconds": 90.55442418390885,
+          "maximum_seconds": 90.81281998497434,
+          "all_seconds": [
+            90.81281998497434,
+            90.67973553598858,
+            90.5986570911482,
+            90.60246114595793,
+            90.75295410887338,
+            90.6602373609785,
+            90.55442418390885
+          ]
+        }
+      },
+      "dynamic_median_speedup_over_smt": 2744.2385670197546
+    }
+  ]
+}

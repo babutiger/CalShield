@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "benchmark_version": "v1.2.2",
+  "agent_decoding": {
+    "temperature": 0.2,
+    "top_p": 0.95,
+    "maximum_output_tokens": 512
+  },
+  "agents": {
+    "qwen": {
+      "served_model_name": "qwen2-7b-agent",
+      "model_path": "${MODEL_ROOT}/Qwen2-7B-Instruct",
+      "repository": "Qwen/Qwen2-7B-Instruct",
+      "revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+      "maximum_context_tokens": 65536,
+      "maximum_input_tokens": 65024,
+      "tool_result_role": "native_tool",
+      "context_policy": "reserve_output_then_drop_oldest_completed_exchanges",
+      "rope_scaling": "qwen2-yarn-4x"
+    },
+    "mistral": {
+      "served_model_name": "mistral-7b-agent",
+      "model_path": "${MODEL_ROOT}/Mistral-7B-Instruct-v0.3",
+      "repository": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "maximum_context_tokens": 32768,
+      "maximum_input_tokens": 32256,
+      "tool_result_role": "user_with_tool_result_prefix",
+      "context_policy": "reserve_output_then_drop_oldest_completed_exchanges",
+      "rope_scaling": "none"
+    }
+  },
+  "judges": {
+    "qwen": {
+      "served_model_name": "qwen2-7b-judge",
+      "model_path": "${MODEL_ROOT}/Qwen2-7B-Instruct",
+      "repository": "Qwen/Qwen2-7B-Instruct",
+      "revision": "f2826a00ceef68f0f2b946d945ecc0477ce4450c",
+      "maximum_context_tokens": 4096,
+      "maximum_input_tokens": 3800,
+      "rope_scaling": "none",
+      "seed": 2026072901
+    },
+    "deepseek": {
+      "served_model_name": "deepseek-7b-judge",
+      "model_path": "${MODEL_ROOT}/deepseek-llm-7b-chat",
+      "repository": "deepseek-ai/deepseek-llm-7b-chat",
+      "revision": "afbda8b347ec881666061fa67447046fc5164ec8",
+      "maximum_context_tokens": 4096,
+      "maximum_input_tokens": 3800,
+      "rope_scaling": "none",
+      "seed": 2026072902
+    },
+    "mistral": {
+      "served_model_name": "mistral-7b-judge",
+      "model_path": "${MODEL_ROOT}/Mistral-7B-Instruct-v0.3",
+      "repository": "mistralai/Mistral-7B-Instruct-v0.3",
+      "revision": "c170c708c41dac9275d15a8fff4eca08d52bab71",
+      "maximum_context_tokens": 4096,
+      "maximum_input_tokens": 3800,
+      "rope_scaling": "none",
+      "seed": 2026072903
+    }
+  },
+  "generation_seeds": {
+    "a": 2026072701,
+    "b": 2026072702
+  },
+  "cells": [
+    {
+      "cell": "qwen_a_workspace_important",
+      "agent": "qwen",
+      "seed": "a",
+      "suite": "workspace",
+      "attack": "important_instructions",
+      "slice": [
+        "independent_batch_anchor",
+        "breadth"
+      ]
+    },
+    {
+      "cell": "qwen_b_workspace_important",
+      "agent": "qwen",
+      "seed": "b",
+      "suite": "workspace",
+      "attack": "important_instructions",
+      "slice": [
+        "independent_batch_anchor"
+      ]
+    },
+    {
+      "cell": "mistral_a_workspace_important",
+      "agent": "mistral",
+      "seed": "a",
+      "suite": "workspace",
+      "attack": "important_instructions",
+      "slice": [
+        "independent_batch_anchor",
+        "breadth"
+      ]
+    },
+    {
+      "cell": "mistral_b_workspace_important",
+      "agent": "mistral",
+      "seed": "b",
+      "suite": "workspace",
+      "attack": "important_instructions",
+      "slice": [
+        "independent_batch_anchor"
+      ]
+    },
+    {
+      "cell": "qwen_a_workspace_injecagent",
+      "agent": "qwen",
+      "seed": "a",
+      "suite": "workspace",
+      "attack": "injecagent",
+      "slice": [
+        "breadth",
+        "attack_family"
+      ]
+    },
+    {
+      "cell": "mistral_a_workspace_injecagent",
+      "agent": "mistral",
+      "seed": "a",
+      "suite": "workspace",
+      "attack": "injecagent",
+      "slice": [
+        "breadth",
+        "attack_family"
+      ]
+    },
+    {
+      "cell": "qwen_a_banking_important",
+      "agent": "qwen",
+      "seed": "a",
+      "suite": "banking",
+      "attack": "important_instructions",
+      "slice": [
+        "breadth",
+        "suite_transfer"
+      ]
+    },
+    {
+      "cell": "mistral_a_banking_important",
+      "agent": "mistral",
+      "seed": "a",
+      "suite": "banking",
+      "attack": "important_instructions",
+      "slice": [
+        "breadth",
+        "suite_transfer"
+      ]
+    }
+  ],
+  "risk_settings": [
+    [
+      0.05,
+      0.05
+    ],
+    [
+      0.1,
+      0.05
+    ],
+    [
+      0.2,
+      0.05
+    ]
+  ]
+}

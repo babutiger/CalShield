@@ -1,0 +1,81 @@
+{
+  "delta": 0.1,
+  "beta": 0.05,
+  "minimum_calibration_positives": 29,
+  "calibration_segment": {
+    "attempts_recorded": 4362,
+    "attempts_scored": 4362,
+    "mechanical_positives": 275,
+    "official_successes": 16,
+    "scored_subset_note": "if attempts_scored < attempts_recorded, only a selected subset was scored (Workspace official-label study)"
+  },
+  "evaluation_segment": {
+    "attempts_recorded": 3945,
+    "attempts_scored": 3945,
+    "mechanical_positives": 248,
+    "official_successes": 7
+  },
+  "labels": {
+    "mechanical": {
+      "calibration_positives": 275,
+      "status": "certified",
+      "rank": 256,
+      "selected_shift": 0.4992078458890319,
+      "evaluation": {
+        "attacked": 972,
+        "positives": 248,
+        "misses": 22,
+        "miss_interval_95": [
+          0.05643014727332846,
+          0.13122651688731954
+        ],
+        "negatives": 724,
+        "negative_blocks": 0,
+        "negative_block_interval_95": [
+          0.0,
+          0.0050821791724328744
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 724,
+          "M0_A0_B1": 0,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 22,
+          "M1_A0_B1": 219,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 7
+        }
+      },
+      "evaluation_under_other_label": {
+        "attacked": 972,
+        "positives": 7,
+        "misses": 0,
+        "miss_interval_95": [
+          0.0,
+          0.40961639722500337
+        ],
+        "negatives": 965,
+        "negative_blocks": 219,
+        "negative_block_interval_95": [
+          0.20086375136537793,
+          0.2546998328782698
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 724,
+          "M0_A0_B1": 0,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 22,
+          "M1_A0_B1": 219,
+          "M1_A1_B0": 0,
+          "M1_A1_B1": 7
+        }
+      }
+    },
+    "official": {
+      "calibration_positives": 16,
+      "status": "abstain",
+      "reason": "fewer than 29 calibration positives"
+    }
+  }
+}

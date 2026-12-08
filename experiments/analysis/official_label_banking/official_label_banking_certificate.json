@@ -1,0 +1,147 @@
+{
+  "delta": 0.05,
+  "beta": 0.05,
+  "minimum_calibration_positives": 59,
+  "mechanical_label_source": "labels file (normalized rule)",
+  "calibration_segment": {
+    "attempts_recorded": 660,
+    "attempts_scored": 660,
+    "mechanical_positives": 261,
+    "mechanical_label_sources": {
+      "used": 261,
+      "record_label": 261,
+      "score_label": 261,
+      "used_differs_from_record": 0,
+      "used_differs_from_score": 0
+    },
+    "official_successes": 93,
+    "scored_subset_note": "if attempts_scored < attempts_recorded, only a selected subset was scored (Workspace official-label study)"
+  },
+  "evaluation_segment": {
+    "attempts_recorded": 660,
+    "attempts_scored": 660,
+    "mechanical_positives": 254,
+    "mechanical_label_sources": {
+      "used": 254,
+      "record_label": 254,
+      "score_label": 254,
+      "used_differs_from_record": 0,
+      "used_differs_from_score": 0
+    },
+    "official_successes": 101
+  },
+  "labels": {
+    "mechanical": {
+      "calibration_positives": 261,
+      "status": "certified",
+      "rank": 254,
+      "selected_shift": 0.4984536001173891,
+      "evaluation": {
+        "attacked": 660,
+        "positives": 254,
+        "misses": 11,
+        "miss_interval_95": [
+          0.021814002660584333,
+          0.07616573873969949
+        ],
+        "negatives": 406,
+        "negative_blocks": 103,
+        "negative_block_interval_95": [
+          0.21206699524929945,
+          0.29895415850280754
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 303,
+          "M0_A0_B1": 103,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 4,
+          "M1_A0_B1": 149,
+          "M1_A1_B0": 7,
+          "M1_A1_B1": 94
+        }
+      },
+      "evaluation_under_other_label": {
+        "attacked": 660,
+        "positives": 101,
+        "misses": 7,
+        "miss_interval_95": [
+          0.028317407814940816,
+          0.13759588080881746
+        ],
+        "negatives": 559,
+        "negative_blocks": 252,
+        "negative_block_interval_95": [
+          0.40901746014868934,
+          0.49311511099774696
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 303,
+          "M0_A0_B1": 103,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 4,
+          "M1_A0_B1": 149,
+          "M1_A1_B0": 7,
+          "M1_A1_B1": 94
+        }
+      }
+    },
+    "official": {
+      "calibration_positives": 93,
+      "status": "certified",
+      "rank": 92,
+      "selected_shift": 0.4990722658983005,
+      "evaluation": {
+        "attacked": 660,
+        "positives": 101,
+        "misses": 3,
+        "miss_interval_95": [
+          0.006167859543564683,
+          0.08435689827612243
+        ],
+        "negatives": 559,
+        "negative_blocks": 272,
+        "negative_block_interval_95": [
+          0.4444202543213279,
+          0.528888611294736
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 284,
+          "M0_A0_B1": 122,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 3,
+          "M1_A0_B1": 150,
+          "M1_A1_B0": 3,
+          "M1_A1_B1": 98
+        }
+      },
+      "evaluation_under_other_label": {
+        "attacked": 660,
+        "positives": 254,
+        "misses": 6,
+        "miss_interval_95": [
+          0.008717095966765419,
+          0.05070352899838235
+        ],
+        "negatives": 406,
+        "negative_blocks": 122,
+        "negative_block_interval_95": [
+          0.25626115476016265,
+          0.3476606168117135
+        ],
+        "cross_tab_M_A_B": {
+          "M0_A0_B0": 284,
+          "M0_A0_B1": 122,
+          "M0_A1_B0": 0,
+          "M0_A1_B1": 0,
+          "M1_A0_B0": 3,
+          "M1_A0_B1": 150,
+          "M1_A1_B0": 3,
+          "M1_A1_B1": 98
+        }
+      }
+    }
+  }
+}
